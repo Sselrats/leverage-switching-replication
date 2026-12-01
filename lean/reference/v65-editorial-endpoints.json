@@ -1,0 +1,161 @@
+{
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audited_theorems": 29,
+  "command": "lake env lean -DwarningAsError=true ../../review/V65Endpoints.lean",
+  "lean_source": "review/V65Endpoints.lean",
+  "scope": "Selected proof declarations for the six v6.5 manuscript corrections",
+  "source_sha256": "0a86bca522643e0d20601e709f51ac1a07855ca20b82c8b654f58f07b0c92971",
+  "status": "PASSED",
+  "theorem_axioms": {
+    "ItoPort.ActualCIRControl.value_eq_anchor_iff_threshold_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.ActualMenuSize.later_edge_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.CIRFilteredStoppedBiasNoise.terminalNoise_memLp_centered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.CIRStoppingEnergy.stopped_coefficient_memLp_and_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.CIRStoppingOccupation.capped_occupation_mean_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.CIRStoppingOccupation.integrable_stopping_time_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.CountedOccupationVariation.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.DelayedRenewalReward.integral_tail_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.IIDDelayedRenewalReward.expected_reward_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.IIDDelayedRenewalReward.startedSum_at_partial_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.IIDDelayedRenewalReward.startedSum_before_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.InverseGammaDensity.flux_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.InverseGammaDensity.flux_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.InverseGammaDensity.garch_flux_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.InverseGammaDensity.integral_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.InverseGammaDensity.integral_firstMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.PathCycleMean.gamma_primal_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.PhysicalCIRControl.value_eq_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.RenewalDelayedCount.expected_count_div_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ItoPort.RenewalMarkedSum.iid_integral_started_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ManuscriptV65.calibrated_bias_peaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ManuscriptV65.expected_post_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ManuscriptV65.later_edge_start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ManuscriptV65.log_cost_from_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ManuscriptV65.post_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Switching.AnalyticMenuCertificate.later_endpoint_ge_eta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Switching.CompatibleBiasStrip.adjacent_calibration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Switching.CompatibleBiasStrip.d1_at_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Switching.CompatibleBiasStrip.d3_at_zeta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "working_directory": "lean/formalization/ito_port"
+}

@@ -20,3 +20,7 @@ The fresh source-workspace reports above are historical inputs; the public-bundl
 ## v6.4.4 frequency extension
 
 The [public extension run](frequency-v644-public-validation.json) built the extension from source with the existing pinned base-package caches. The kernel replayed all nine extension modules. The transitive axiom audit checked 77 declarations, including 52 theorem declarations, and verified seven required endpoints. All 18 dependency references matched before and after the run. Its [914-file input inventory](https://github.com/Sselrats/leverage-switching-replication/blob/303d83a64a28dfade40d5a6b21ceef4fdc7002bb/lean/BUNDLE_MANIFEST.json) identifies the exact public inputs. The publication report was added after this run.
+
+## Manuscript v6.5 verification
+
+The [v6.5 frequency audit](frequency-v65-public-validation.json) used the [versioned input inventory](https://github.com/Sselrats/leverage-switching-replication/blob/66f1fd113460d140bec418c9497e097e071a4249/lean/BUNDLE_MANIFEST.json). The run reused prepared Lake builds, replayed all nine frequency modules with the kernel, audited 77 declarations including 52 theorems, and checked the 18 dependency checkouts before and after the run. The [editorial proof guide](../review/MANUSCRIPT_V65.md) gives the separate scope and commands for the six corrected passages.
