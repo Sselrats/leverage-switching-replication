@@ -1,0 +1,22 @@
+{
+  "version": "6.4.3",
+  "snapshot_kind": "working_tree",
+  "commit": null,
+  "workspace_head": "3c61f21edb8d14b83f8d0a6980ed69c65805f679",
+  "review_date": "2026-11-28",
+  "primary_manuscript": "draft/paper_switching_frequency_v6.4.3_submission.tex",
+  "supplement": "draft/paper_switching_frequency_v6.4.3_supplement.tex",
+  "sha256": {
+    "draft/paper_switching_frequency_v6.4.3.tex": "e84ea8d46b6a8f48fcc945149fe4ad5792aee06b99d6ea44b04198a3b0a6ac6a",
+    "draft/paper_switching_frequency_v6.4.3_submission.tex": "eedb7bc624097c2449a170d8f25ff42969c99f8f7b093d708df6cb9b1937eca2",
+    "draft/paper_switching_frequency_v6.4.3_supplement.tex": "4c12bd07a2f775340a6304a9cec24e586028c5407000218845c0bcaeca3825d5"
+  },
+  "artifact_verification": "artifacts/v643_submission/verification.json",
+  "correspondence_review": "MANUSCRIPT_V643.md",
+  "review_note": "Statement-level internal review; hash agreement is not an assertion that every manuscript claim is formalized. See the correspondence review for proved scopes and open claims.",
+  "previous_target": {
+    "version": "5.5",
+    "baseline": "../lean/source-baseline.json",
+    "main_audit_preserved": true
+  }
+}

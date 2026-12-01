@@ -1,0 +1,4311 @@
+{
+  "schema": "cir_round3_core_apis_v1",
+  "existing_core_count": 201,
+  "existing_core_apis_preserved": true,
+  "new_whole_aggregate": {
+    "status": "PASSED",
+    "finished_utc": "2026-12-01T14:02:50.695420+00:00",
+    "report_sha256": "d6a1ee19d2cf69bd92b5c0b15af69955fb5516d9e0f8dea4899c56fa203f3745"
+  },
+  "selection_note": "Final frozen high-level actual consumers plus useful generic foundations, preserving the existing 201 APIs. Numeric cell declarations are omitted from this selection; root all-source aggregate audits them. Exact declarations and all selected live source hashes statically checked; no reviewer builds. All inventoried mathematical groups are covered within stated scope. The whole aggregate PASSED on 2026-12-01; target-stage statuses below are retained as historical metadata.",
+  "frozen_core_apis": [
+    "ItoPort.ActualCIRNullOccupation.ae_path_occupation_null_all_horizons",
+    "ItoPort.ActualCIRNullOccupation.map_prod_absolutelyContinuous",
+    "ItoPort.BlockedIndependentMarks.block_iIndepFun",
+    "ItoPort.BlockedIndependentMarks.block_identDistrib",
+    "ItoPort.BranchedCyclePolicyPath.holding",
+    "ItoPort.BranchedCyclePolicyPath.return_count",
+    "ItoPort.BranchedCyclePolicyRegeneration.all_cycle_entries",
+    "ItoPort.BranchedCyclePolicyRegeneration.fromMark_eq",
+    "ItoPort.BranchedCyclePolicyReward.selected_eq_reward",
+    "ItoPort.BranchedMirrorMarkRegeneration.actual_cycles",
+    "ItoPort.BranchedMirrorMarkRegeneration.entrance_actual_cycles",
+    "ItoPort.BranchedMirrorPolicyPath.return_count",
+    "ItoPort.BranchedMirrorPolicyRegeneration.all_cycle_counts",
+    "ItoPort.BranchedMirrorPolicyRegeneration.all_cycle_entries",
+    "ItoPort.BranchedMirrorPolicyRegeneration.index_zero_boundary",
+    "ItoPort.BranchedMirrorPolicyReward.selected_eq_reward",
+    "ItoPort.BrownianStoppingRestartAE.future_hasLaw",
+    "ItoPort.BrownianStoppingRestartAE.indep_future",
+    "ItoPort.C11CIRBiasIto.exists_filtered_formula",
+    "ItoPort.C11CalibratedGain.actual_attainment",
+    "ItoPort.C11CanonicalComparison.canonical_middle_le",
+    "ItoPort.C11CompactIto.terminal_formula",
+    "ItoPort.C11Verification.actual_value_le",
+    "ItoPort.CIRBetweenStops.dynkin",
+    "ItoPort.CIRBetweenStops.noise_difference",
+    "ItoPort.CIRBetweenStopsOccupation.integrable_and_balance",
+    "ItoPort.CIRBetweenStopsOccupation.stopped_balance",
+    "ItoPort.CIRBranchedClock.clock_tendsto",
+    "ItoPort.CIRBranchedClock.prefix_length_eq",
+    "ItoPort.CIRBranchedClock.unbounded",
+    "ItoPort.CIRBranchedCycleMarkBounds.firstMark_abs_le",
+    "ItoPort.CIRBranchedCycleMarkBounds.mean_duration_pos",
+    "ItoPort.CIRBranchedCycleMarkedMoments.fromMark_stopped_measurable",
+    "ItoPort.CIRBranchedCycleMarkedMoments.integrable",
+    "ItoPort.CIRBranchedCycleMeans.duration_mean",
+    "ItoPort.CIRBranchedCycleMeans.mirror_mean",
+    "ItoPort.CIRBranchedCycleMeans.nonmirror_mean",
+    "ItoPort.CIRBranchedCycleRewards.integrable_mean",
+    "ItoPort.CIRBranchedCycleShift.returnFrom_shift",
+    "ItoPort.CIRBranchedCycleShift.return_duration_shift",
+    "ItoPort.CIRBranchedCycleTimes.lower_probability",
+    "ItoPort.CIRBranchedCycleTimes.returnFrom_stopping",
+    "ItoPort.CIRBranchedCycleTimes.return_finite_state",
+    "ItoPort.CIRBranchedCycleVariation.reward_abs_le",
+    "ItoPort.CIRBranchedEntranceCycle.mirror_mean",
+    "ItoPort.CIRBranchedEntranceCycle.nonmirror_mean",
+    "ItoPort.CIRBranchedEntranceMarks.all_finite_states",
+    "ItoPort.CIRBranchedEntranceMarks.integrable",
+    "ItoPort.CIRBranchedEntranceMarks.mean_mark_length_pos",
+    "ItoPort.CIRBranchedIndependentMarks.mark_indep_past",
+    "ItoPort.CIRBranchedIndependentMarks.marks_hasLaw",
+    "ItoPort.CIRBranchedIndependentMarks.marks_iIndepFun",
+    "ItoPort.CIRBranchedIndependentMarks.marks_integrable",
+    "ItoPort.CIRBranchedMarkShift.fromMark_shift",
+    "ItoPort.CIRBranchedMirrorRenewal.canonical_mirror_rate",
+    "ItoPort.CIRBranchedMirrorRenewal.canonical_mirror_tendsto",
+    "ItoPort.CIRBranchedMirrorRenewal.entryJump_pos",
+    "ItoPort.CIRBranchedMirrorRenewal.expected_netReward_tendsto",
+    "ItoPort.CIRBranchedMirrorRenewal.mean_length_eq",
+    "ItoPort.CIRBranchedPolicyRenewal.canonical_nonmirror_rate",
+    "ItoPort.CIRBranchedPolicyRenewal.canonical_nonmirror_tendsto",
+    "ItoPort.CIRBranchedPolicyRenewal.expected_netReward_tendsto",
+    "ItoPort.CIRBranchedPolicyRenewal.meanCycleLength_pos",
+    "ItoPort.CIRBranchedPolicyRenewal.mean_length_eq",
+    "ItoPort.CIRBranchedRegeneration.all_finite_states",
+    "ItoPort.CIRCanonicalHittingMean.lintegral_eq",
+    "ItoPort.CIRCanonicalMarkMoments.means",
+    "ItoPort.CIRCycleOccupation.atStop_measurable",
+    "ItoPort.CIRCycleOccupation.increment_measurable",
+    "ItoPort.CIRExitTrialCycles.exits_finite_state",
+    "ItoPort.CIRExitTrialCycles.starts_finite_state",
+    "ItoPort.CIRExitTrialMarks.marks_iIndepFun",
+    "ItoPort.CIRExitTrialMarks.marks_identDistrib",
+    "ItoPort.CIRExitTrialMoments.failure_count_integrable_and_integral",
+    "ItoPort.CIRExitTrialMoments.success_probability",
+    "ItoPort.CIRExitTrialReturnReward.accumulatedReturn_integrable_and_integral",
+    "ItoPort.CIRExitTrialReturnReward.failed_duration_integrable_and_integral",
+    "ItoPort.CIRExitTrialReturnReward.return_duration_on_event",
+    "ItoPort.CIRFeller.constructed_expectation",
+    "ItoPort.CIRFilteredStoppedBiasNoise.terminalNoise_memLp_centered",
+    "ItoPort.CIRFilteredStoppedDynkin.expected_identity",
+    "ItoPort.CIRFirstHitMarks.firstMark_integrable",
+    "ItoPort.CIRFirstHitMarks.firstMark_stopped_measurable",
+    "ItoPort.CIRFirstHitMarks.mean_reward_downward",
+    "ItoPort.CIRFirstHitMarks.mean_reward_upward",
+    "ItoPort.CIRFourThresholdCycleCount.cycleCount_integrable_and_integral",
+    "ItoPort.CIRFourThresholdCycleMeans.mean_duration",
+    "ItoPort.CIRFourThresholdCycleMeans.mean_high_mode",
+    "ItoPort.CIRFourThresholdCycleMeans.mean_low_mode",
+    "ItoPort.CIRFourThresholdCycleMeans.mean_middle_mode",
+    "ItoPort.CIRFourThresholdCycleMeans.modeOccupation_integrable",
+    "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_integrable",
+    "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_mean_count",
+    "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_mean_duration_pos",
+    "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_running_reward_integrable",
+    "ItoPort.CIRFourThresholdOccupation.actual_integrable_mean",
+    "ItoPort.CIRFourThresholdOccupation.high_expected",
+    "ItoPort.CIRFourThresholdRegeneration.mark_indep_past",
+    "ItoPort.CIRFourThresholdRegeneration.marks_iIndepFun",
+    "ItoPort.CIRFourThresholdRegeneration.marks_identDistrib",
+    "ItoPort.CIRFourThresholdRegeneration.marks_identDistrib_firstMark",
+    "ItoPort.CIRFourThresholdRenewal.high_mean_from_a",
+    "ItoPort.CIRFourThresholdRenewal.middle_expected",
+    "ItoPort.CIRFourThresholdRenewalReward.expected_netReward_firstCycle",
+    "ItoPort.CIRFourThresholdRenewalReward.expected_netReward_tendsto",
+    "ItoPort.CIRGammaInvariant.expected_reward_tendsto",
+    "ItoPort.CIRGammaInvariant.integral_transition",
+    "ItoPort.CIRGammaInvariant.integral_transition_real",
+    "ItoPort.CIRGreenOccupation.expected_reward_downward",
+    "ItoPort.CIRGreenOccupation.expected_reward_upward",
+    "ItoPort.CIRGreenOccupation.occupation_eq_downward",
+    "ItoPort.CIRGreenOccupation.occupation_eq_upward",
+    "ItoPort.CIRIndependentLegs.leg_identDistrib_firstMark",
+    "ItoPort.CIRIndependentLegs.leg_integrable",
+    "ItoPort.CIRIndependentLegs.legs_iIndepFun",
+    "ItoPort.CIRIntegrableFirstHitMarks.firstMark_integrable",
+    "ItoPort.CIRIntegrableFirstHitMarks.firstMark_means",
+    "ItoPort.CIRIntegrableRestartEvent.reward_on_event",
+    "ItoPort.CIRIntegrableRestartEvent.variation_on_event",
+    "ItoPort.CIRMarkov.actual_condExp",
+    "ItoPort.CIRMarkov.actual_integral",
+    "ItoPort.CIRPathCycleChargedMarks.marked_cycles",
+    "ItoPort.CIRPathCycleChargedMarks.mean_duration_pos",
+    "ItoPort.CIRPathCycleChargedMarks.mean_reward",
+    "ItoPort.CIRPathCycleChargedMarks.named_policy_cycle_payoff",
+    "ItoPort.CIRPathCycleFrequency.named_policy_expected_count",
+    "ItoPort.CIRPathCycleMarks.cycle_indep_past",
+    "ItoPort.CIRPathCycleMarks.cycle_means",
+    "ItoPort.CIRPathCycleMarks.marked_cycles",
+    "ItoPort.CIRPathCycleMarks.named_policy_cycle_payoff",
+    "ItoPort.CIRPathCycleRenewal.expected_netReward_green",
+    "ItoPort.CIRPathCycleRenewal.expected_netReward_tendsto",
+    "ItoPort.CIRPeriodicCycleMarks.cycle_means",
+    "ItoPort.CIRPeriodicCycleMarks.cycles_properties",
+    "ItoPort.CIRPeriodicCycleMarks.regeneration_state",
+    "ItoPort.CIRPeriodicCyclePast.cycle_indep_past",
+    "ItoPort.CIRPeriodicCyclePast.future_legs_indep_past",
+    "ItoPort.CIRRegenerativeFunctional.observable_hasLaw",
+    "ItoPort.CIRRegenerativeFunctional.observable_indepFun",
+    "ItoPort.CIRRegenerativeMarks.mark_eq_canonical",
+    "ItoPort.CIRRegenerativeMarks.mark_hasLaw",
+    "ItoPort.CIRRegenerativeMarks.mark_indepFun",
+    "ItoPort.CIRRegenerativeTimes.state_at_times",
+    "ItoPort.CIRRegenerativeTimes.times_all_finite",
+    "ItoPort.CIRStoppingRestart.path_hasLaw",
+    "ItoPort.CIRStoppingRestart.path_identification",
+    "ItoPort.CIRStoppingRestart.path_indepFun",
+    "ItoPort.CIRStoppingRestartEvent.expected_functional_on_event",
+    "ItoPort.CIRStrongMarkov.actual_condExp",
+    "ItoPort.CIRTwoPointCycles.cycles_iIndepFun",
+    "ItoPort.CIRTwoPointCycles.cycles_identDistrib",
+    "ItoPort.CIRTwoPointCycles.expected_reward_tendsto",
+    "ItoPort.CIRTwoPointCycles.mean_length",
+    "ItoPort.CIRTwoPointCycles.mean_reward",
+    "ItoPort.CIRTwoSidedExit.firstHit_probability",
+    "ItoPort.CIRTwoSidedOccupation.integrable_mean",
+    "ItoPort.CanonicalCycleReward.entrance_mirror_mean",
+    "ItoPort.CanonicalCycleReward.entrance_nonmirror_mean",
+    "ItoPort.CanonicalCycleReward.mirrorNetReward_eq_policy",
+    "ItoPort.CanonicalCycleReward.mirror_expected_reward",
+    "ItoPort.CanonicalCycleReward.mirror_mean",
+    "ItoPort.CanonicalCycleReward.nonmirrorNetReward_eq_policy",
+    "ItoPort.CanonicalCycleReward.nonmirror_expected_reward",
+    "ItoPort.CanonicalCycleReward.nonmirror_mean",
+    "ItoPort.CanonicalEntranceExample.exists_zero_entrance",
+    "ItoPort.CanonicalEntranceExample.gamma_zero",
+    "ItoPort.CanonicalFixedGainMiddle.entry_excess_eq",
+    "ItoPort.CanonicalFixedGainMiddle.maximumExcess_isGreatest",
+    "ItoPort.CanonicalFixedGainMiddle.middle_eq",
+    "ItoPort.CanonicalFixedGainMiddle.value_strict_of_area23",
+    "ItoPort.CanonicalFixedGainShooting.exists_unique_auxiliary",
+    "ItoPort.CanonicalFixedGainShooting.identifies_canonical",
+    "ItoPort.CertifiedPremiumContact.exists_control_transition",
+    "ItoPort.CertifiedPremiumContact.exists_unique_contact",
+    "ItoPort.CertifiedPremiumContact.physical_bracket",
+    "ItoPort.CountedOccupationVariation.bounds",
+    "ItoPort.EntranceCycleCertificate.delta_bounds",
+    "ItoPort.EntranceCycleCertificate.gain_increment_bounds",
+    "ItoPort.EntranceCycleControl.exists_improving_policy",
+    "ItoPort.EntranceCycleControl.mean_cycleDuration_bounds",
+    "ItoPort.EntranceCycleControl.policy_gain",
+    "ItoPort.EntranceCycleControl.selected_high_bias",
+    "ItoPort.ExplicitAdjacentControl.shape124",
+    "ItoPort.ExplicitAdjacentControl.shapeTwo",
+    "ItoPort.ExplicitAdjacentIntervals.shape124_endpoint_margin",
+    "ItoPort.FourLevelLengthCounterexample.full_gt_every_short",
+    "ItoPort.FourLevelLengthCounterexample.full_minus_short_bounds",
+    "ItoPort.FourLevelLengthCounterexample.threshold_eq_fullScore",
+    "ItoPort.FourThresholdCycleCount.cycle_count",
+    "ItoPort.FourThresholdCycleCount.cycle_count_eq_shifted_middle",
+    "ItoPort.FourThresholdCycleMarksPath.canonical_measurable",
+    "ItoPort.FourThresholdCycleMarksPath.mark_eq_firstMark_shift",
+    "ItoPort.FourThresholdCyclePath.return_is_actual_intervention",
+    "ItoPort.FourThresholdCycleRotation.exists_return_intervention",
+    "ItoPort.FourThresholdCycleRotation.return_is_next_intervention",
+    "ItoPort.FourThresholdCycleRotation.upper_is_actual_intervention",
+    "ItoPort.FourThresholdFailureCount.actual_counts_eq_geometric",
+    "ItoPort.FourThresholdFailureCount.failure_count_integrable_and_integral",
+    "ItoPort.FourThresholdFailureCount.intervention_count_integrable_and_integral",
+    "ItoPort.FourThresholdHistoryShift.count_shift",
+    "ItoPort.FourThresholdHistoryShift.history_shift",
+    "ItoPort.FourThresholdHistoryShift.process_shift",
+    "ItoPort.FourThresholdOccupationPath.first_switch_split",
+    "ItoPort.FourThresholdOccupationPath.occupation_measurable",
+    "ItoPort.FourThresholdOccupationRenewal.first_switch_renewal",
+    "ItoPort.FourThresholdOccupationRenewal.high_restart",
+    "ItoPort.FourThresholdOccupationRenewal.middle_failure",
+    "ItoPort.FourThresholdRegenerationPath.all_cycle_entries",
+    "ItoPort.FourThresholdRegenerationPath.cycleTimes_eq_twoPoint",
+    "ItoPort.FourThresholdRewardPath.primitive_shift",
+    "ItoPort.FourThresholdTrialPath.failureCount_at_success",
+    "ItoPort.FourThresholdTrialPath.first_upper_eq_success",
+    "ItoPort.GeometricR100Control.all_proper_inactive_and_strict_gap",
+    "ItoPort.GeometricR100Numerics.full_threshold_bounds",
+    "ItoPort.GeometricR100Numerics.max_anchored_threshold_bounds",
+    "ItoPort.GeometricTrialReward.expected_failureCount",
+    "ItoPort.GeometricTrialReward.first_success_ae",
+    "ItoPort.GeometricTrialReward.nnrealReward_integrable_and_integral",
+    "ItoPort.HighPremiumMenuControl.bestHolding_lt_value",
+    "ItoPort.HighPremiumMenuControl.exists_best_holding_lt_value",
+    "ItoPort.IIDDelayedRenewalReward.expected_reward_tendsto",
+    "ItoPort.InverseGammaDensity.flux_hasDerivAt",
+    "ItoPort.InverseGammaDensity.flux_tendsto_atTop",
+    "ItoPort.InverseGammaDensity.flux_tendsto_zero",
+    "ItoPort.InverseGammaDensity.garch_flux_eq",
+    "ItoPort.InverseGammaDensity.integral_density",
+    "ItoPort.InverseGammaDensity.integral_firstMoment",
+    "ItoPort.ItoClockScaling.continuousMod_smul",
+    "ItoPort.ItoClockScaling.terminal",
+    "ItoPort.MixedCycleControl.actual_average",
+    "ItoPort.MixedCycleControl.exists_improving_of_surplus",
+    "ItoPort.MixedCycleControl.exists_initialized",
+    "ItoPort.MixedCycleCosts.cutoff_lt_ceiling",
+    "ItoPort.MixedCycleCosts.cycleCost_eq",
+    "ItoPort.MixedCycleCosts.exists_positive_entry_iff",
+    "ItoPort.NestedHysteresis.high_implies_high",
+    "ItoPort.NestedHysteresisEncoding.process_value",
+    "ItoPort.NestedHysteresisEvents.not_simultaneous",
+    "ItoPort.NestedHysteresisJumpCount.intrinsicCount_eq_sum",
+    "ItoPort.NestedHysteresisJumpCount.jumpSet_eq_events",
+    "ItoPort.NominalLogCost.cost_bounds",
+    "ItoPort.NominalPremiumContact.actual_control_transition",
+    "ItoPort.NominalPremiumContact.actual_value_kink",
+    "ItoPort.NominalPremiumContact.exists_unique_contact",
+    "ItoPort.NominalPremiumContact.leverage_gap_bounds",
+    "ItoPort.NominalPremiumContact.physicalPremium_bounds",
+    "ItoPort.NominalPremiumContact.premium_bounds",
+    "ItoPort.NormalizedContactSlopes.gap_bounds",
+    "ItoPort.NormalizedContactSlopes.scaled_bounds",
+    "ItoPort.NormalizedContactSlopes.slopeGap_eq",
+    "ItoPort.NormalizedFourThresholdControl.adjacent_gain_lt_value",
+    "ItoPort.NormalizedFourThresholdControl.value_bounds",
+    "ItoPort.NormalizedFourThresholdControl.value_eq_and_attainment",
+    "ItoPort.OneSidedFubini.integrable_prod_of_integrable_upper_bound",
+    "ItoPort.PathDynamicProgrammingCost.decision_threshold_iff",
+    "ItoPort.PathDynamicProgrammingCost.decision_work_exact",
+    "ItoPort.PathDynamicProgrammingCost.decision_work_le",
+    "ItoPort.PathLengthDynamicProgrammingCost.program_threshold",
+    "ItoPort.PathLengthDynamicProgrammingCost.program_work_le",
+    "ItoPort.PathLengthDynamicProgrammingCost.threshold_work_le",
+    "ItoPort.PhysicalCIRControl.finiteGain_toPhysical",
+    "ItoPort.PhysicalCIRControl.gain_toPhysical",
+    "ItoPort.PhysicalCIRControl.value_eq_normalized",
+    "ItoPort.PhysicalCIRSDE.constructed_filtered",
+    "ItoPort.PhysicalCIRSDE.diffusionClass_coe",
+    "ItoPort.PolicyEndpointMarks.completedReward_eq_integral",
+    "ItoPort.PolicyEndpointMarks.completedReward_measurable",
+    "ItoPort.PolicyTimeChange.transport_count",
+    "ItoPort.PolicyTimeChange.transport_inverse",
+    "ItoPort.PolicyTimeChange.transport_process",
+    "ItoPort.PremiumContactRootBoxes.ordered_of_normalized_boxes",
+    "ItoPort.RationalGammaNormalization.inverse_normalization_124_45_bounds",
+    "ItoPort.RationalGammaNormalization.normalization_124_45_bounds",
+    "ItoPort.RecurrentDensityGeometry.Density.M_strictMonoOn",
+    "ItoPort.RecurrentDensityGeometry.Density.M_tendsto_mean",
+    "ItoPort.RecurrentDensityGeometry.Density.P_div_q",
+    "ItoPort.RecurrentDensityGeometry.Density.exists_unique_pair_residual_zero",
+    "ItoPort.RecurrentDensityGeometry.Density.pair_zeros_ordered",
+    "ItoPort.RegenerativeVariationBound.partialRewardBound",
+    "ItoPort.RegenerativeVariationRenewal.expected_reward_tendsto",
+    "ItoPort.RelaxedFourThresholdCyclePath.lower_cycle_count",
+    "ItoPort.RelaxedFourThresholdCyclePath.mirror_lower_cycle_count",
+    "ItoPort.RelaxedFourThresholdCyclePath.mirror_upper_cycle_count",
+    "ItoPort.RelaxedFourThresholdCyclePath.upper_cycle_count",
+    "ItoPort.RelaxedPolicyShift.count_shift",
+    "ItoPort.RelaxedPolicyShift.primitive_shift",
+    "ItoPort.RelaxedPolicyShift.process_shift",
+    "ItoPort.RenewalCountLimit.iid_expected_count_div_tendsto",
+    "ItoPort.RenewalDelayedCount.expected_count_div_tendsto",
+    "ItoPort.SequentialHoldingReward.integral_process_at_event",
+    "ItoPort.Shape124CanonicalCycle.cycle_mean",
+    "ItoPort.Shape124CanonicalCycle.entry_selects_upper",
+    "ItoPort.Shape124CanonicalCycle.expected_duration_bounds",
+    "ItoPort.Shape124CanonicalCycle.physical_policy_increment",
+    "ItoPort.Shape124CanonicalCycle.policy_gain",
+    "ItoPort.Shape124CanonicalTable.high_contacts",
+    "ItoPort.Shape124CanonicalTable.high_maximum",
+    "ItoPort.Shape124CanonicalTable.high_pairGap",
+    "ItoPort.Shape124CanonicalTable.high_specification",
+    "ItoPort.Shape124CanonicalTable.low_contacts",
+    "ItoPort.Shape124CanonicalTable.low_maximum",
+    "ItoPort.Shape124CanonicalTable.low_pairGap",
+    "ItoPort.Shape124CanonicalTable.low_specification",
+    "ItoPort.Shape124ContactStatistics.actual_cycle_statistics",
+    "ItoPort.Shape124ContactStatistics.actual_optimizers_with_leverages",
+    "ItoPort.Shape124ContactStatistics.contact_statistics",
+    "ItoPort.Shape124LowPremiumControl.outer_region",
+    "ItoPort.Shape124LowPremiumControl.physical_deletion_eq_zero",
+    "ItoPort.Shape124LowPremiumControl.value_eq_outer",
+    "ItoPort.Shape124NominalControl.adjacent_gap",
+    "ItoPort.Shape124NominalControl.attained",
+    "ItoPort.Shape124NominalControl.physical_deletion_bounds",
+    "ItoPort.Shape124NominalControl.value_bounds",
+    "ItoPort.Shape124NominalMargins.adjacent_bands_contain",
+    "ItoPort.Shape124NominalMargins.exists_calibrated_with_margins",
+    "ItoPort.Shape124NominalPairValues.adjacentSum_le",
+    "ItoPort.Shape124NominalPairValues.pair12_value_bounds",
+    "ItoPort.Shape124NominalPairValues.pair13_value_bounds",
+    "ItoPort.Shape124NominalPairValues.pair23_value_bounds",
+    "ItoPort.Shape124NominalPairs.pair12_tube",
+    "ItoPort.Shape124NominalPairs.pair13_tube",
+    "ItoPort.Shape124NominalPairs.pair23_tube",
+    "ItoPort.Shape124PreciseContact.actual_cycle_rounding",
+    "ItoPort.Shape124PreciseContact.contact_rounding",
+    "ItoPort.Shape124PreciseContact.premium_mem",
+    "ItoPort.Shape124PreciseContact.printed_point_rounding",
+    "ItoPort.ShapeTwoBandTouch.existsUnique_actual_touch",
+    "ItoPort.ShapeTwoGlobalOptimality.adjacent_optimal_iff",
+    "ItoPort.ShapeTwoGlobalOptimality.classification",
+    "ItoPort.ShapeTwoGlobalOptimality.contactCost_precise",
+    "ItoPort.ShapeTwoGlobalOptimality.exists_unique_global_transition",
+    "ItoPort.ShapeTwoGlobalOptimality.first_band_touch",
+    "ItoPort.ShapeTwoNNOverlapCover.adjacent_optimal_ae_driver",
+    "ItoPort.ShapeTwoSuccessorControl.adjacent_value_and_strict_gap",
+    "ItoPort.ShapeTwoSuccessorControl.value_and_named_attainment",
+    "ItoPort.ShapeTwoZeroAnchor.adjacent_optimal_ae_driver",
+    "ItoPort.ShiftedCompatibleUpper.outer_region_ae_driver",
+    "ItoPort.SigmaEndpoints.crossing_tendsto_zero",
+    "ItoPort.SigmaEndpoints.sigma_bijOn",
+    "ItoPort.SigmaEndpoints.sigma_second_tendsto_zero",
+    "ItoPort.SigmaImproperIntegral.crossing_log_bound",
+    "ItoPort.SigmaImproperIntegral.sigma_improper_tendsto",
+    "ItoPort.SigmaImproperIntegral.sigma_intervalIntegrable",
+    "ItoPort.SigmaImproperIntegral.sigma_log_bound",
+    "ItoPort.SigmaImproperIntegral.theta_exp_lower_paper",
+    "ItoPort.SigmaSmooth.crossing_contDiffOn",
+    "ItoPort.SigmaSmooth.sigma_contDiffOn",
+    "ItoPort.StoppedL2Limit.memLp_and_centered",
+    "ItoPort.ThetaAllDerivatives.iteratedDeriv_eq_integral",
+    "ItoPort.ThetaAllDerivatives.iteratedDeriv_pos",
+    "ItoPort.ThetaAllDerivatives.theta_contDiff",
+    "ItoPort.ThetaAllDerivatives.theta_tendsto_atTop",
+    "ItoPort.ThetaHypergeometric.gamma_ratio_eq_hypergeometric",
+    "ItoPort.ThetaHypergeometric.hypergeometric_radius",
+    "ItoPort.ThetaHypergeometric.theta_eq_gamma_mul_regularizedHGFun",
+    "ItoPort.ThetaHypergeometric.theta_hasSum",
+    "ItoPort.ThreeLevelStochasticExample.all_pairs_inactive_full_active",
+    "ItoPort.ThreeLevelStochasticExample.increment_not_submodular",
+    "ItoPort.ThreeLevelStochasticExample.policy_gain_enclosure",
+    "ItoPort.ThreeLevelStochasticExample.policy_gain_gt_printed"
+  ],
+  "frozen_api_metadata": [
+    {
+      "api": "ItoPort.ActualCIRNullOccupation.ae_path_occupation_null_all_horizons",
+      "module": "ItoPort.ActualCIRNullOccupation",
+      "source": "formalization/ito_port/ItoPort/ActualCIRNullOccupation.lean",
+      "sha256": "ffba24dd4d51d2aa17faeb711598a5c497dd9b5a425f7f8115cee1cd9b1bb8a7",
+      "claim_ids": [
+        "U07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ActualCIRNullOccupation.map_prod_absolutelyContinuous",
+      "module": "ItoPort.ActualCIRNullOccupation",
+      "source": "formalization/ito_port/ItoPort/ActualCIRNullOccupation.lean",
+      "sha256": "ffba24dd4d51d2aa17faeb711598a5c497dd9b5a425f7f8115cee1cd9b1bb8a7",
+      "claim_ids": [
+        "U07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BlockedIndependentMarks.block_iIndepFun",
+      "module": "ItoPort.BlockedIndependentMarks",
+      "source": "formalization/ito_port/ItoPort/BlockedIndependentMarks.lean",
+      "sha256": "64c8ffe73587678cb8ee0d3a2456add3f07cc0d654e3b3aba4e350e83301d71a",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BlockedIndependentMarks.block_identDistrib",
+      "module": "ItoPort.BlockedIndependentMarks",
+      "source": "formalization/ito_port/ItoPort/BlockedIndependentMarks.lean",
+      "sha256": "64c8ffe73587678cb8ee0d3a2456add3f07cc0d654e3b3aba4e350e83301d71a",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedCyclePolicyPath.holding",
+      "module": "ItoPort.BranchedCyclePolicyPath",
+      "source": "formalization/ito_port/ItoPort/BranchedCyclePolicyPath.lean",
+      "sha256": "1073168aa8f13bf61a1260bf3e95b32c8cdb2451bbd035fa06eb1125237c35f5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedCyclePolicyPath.return_count",
+      "module": "ItoPort.BranchedCyclePolicyPath",
+      "source": "formalization/ito_port/ItoPort/BranchedCyclePolicyPath.lean",
+      "sha256": "1073168aa8f13bf61a1260bf3e95b32c8cdb2451bbd035fa06eb1125237c35f5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedCyclePolicyRegeneration.all_cycle_entries",
+      "module": "ItoPort.BranchedCyclePolicyRegeneration",
+      "source": "formalization/ito_port/ItoPort/BranchedCyclePolicyRegeneration.lean",
+      "sha256": "273143de1eebf28c2c2bc287273c082ea64314a0d171927fb5676acc4d67b45e",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedCyclePolicyRegeneration.fromMark_eq",
+      "module": "ItoPort.BranchedCyclePolicyRegeneration",
+      "source": "formalization/ito_port/ItoPort/BranchedCyclePolicyRegeneration.lean",
+      "sha256": "273143de1eebf28c2c2bc287273c082ea64314a0d171927fb5676acc4d67b45e",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedCyclePolicyReward.selected_eq_reward",
+      "module": "ItoPort.BranchedCyclePolicyReward",
+      "source": "formalization/ito_port/ItoPort/BranchedCyclePolicyReward.lean",
+      "sha256": "14479f07a5a512ed65752232f2a1ec1e36ac6d7b6fdb726af91fbfa5638276e7",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedMirrorMarkRegeneration.actual_cycles",
+      "module": "ItoPort.BranchedMirrorMarkRegeneration",
+      "source": "formalization/ito_port/ItoPort/BranchedMirrorMarkRegeneration.lean",
+      "sha256": "cf31d3c865b2f81bb5baae4fd75556f73741bf44379343beed4b8449b330dd4e",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedMirrorMarkRegeneration.entrance_actual_cycles",
+      "module": "ItoPort.BranchedMirrorMarkRegeneration",
+      "source": "formalization/ito_port/ItoPort/BranchedMirrorMarkRegeneration.lean",
+      "sha256": "cf31d3c865b2f81bb5baae4fd75556f73741bf44379343beed4b8449b330dd4e",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedMirrorPolicyPath.return_count",
+      "module": "ItoPort.BranchedMirrorPolicyPath",
+      "source": "formalization/ito_port/ItoPort/BranchedMirrorPolicyPath.lean",
+      "sha256": "152ea66872052de7f7525c5890031008bf18ee9afeddcf9f18a9612989a30fee",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedMirrorPolicyRegeneration.all_cycle_counts",
+      "module": "ItoPort.BranchedMirrorPolicyRegeneration",
+      "source": "formalization/ito_port/ItoPort/BranchedMirrorPolicyRegeneration.lean",
+      "sha256": "bebbaeef7afc41a6df71c7ff95cad1db66e22cae9f21e7c81b23b1bda46e6577",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedMirrorPolicyRegeneration.all_cycle_entries",
+      "module": "ItoPort.BranchedMirrorPolicyRegeneration",
+      "source": "formalization/ito_port/ItoPort/BranchedMirrorPolicyRegeneration.lean",
+      "sha256": "bebbaeef7afc41a6df71c7ff95cad1db66e22cae9f21e7c81b23b1bda46e6577",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedMirrorPolicyRegeneration.index_zero_boundary",
+      "module": "ItoPort.BranchedMirrorPolicyRegeneration",
+      "source": "formalization/ito_port/ItoPort/BranchedMirrorPolicyRegeneration.lean",
+      "sha256": "bebbaeef7afc41a6df71c7ff95cad1db66e22cae9f21e7c81b23b1bda46e6577",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BranchedMirrorPolicyReward.selected_eq_reward",
+      "module": "ItoPort.BranchedMirrorPolicyReward",
+      "source": "formalization/ito_port/ItoPort/BranchedMirrorPolicyReward.lean",
+      "sha256": "442104ad95999d6033c58db14e737754b60d10e74211621f339d3a2149d3d354",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BrownianStoppingRestartAE.future_hasLaw",
+      "module": "ItoPort.BrownianStoppingRestartAE",
+      "source": "formalization/ito_port/ItoPort/BrownianStoppingRestartAE.lean",
+      "sha256": "f8d256e3c4dfab3cf9fc1cca4e3d81c87fd1403ef049847951d3e09c37bdcea4",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.BrownianStoppingRestartAE.indep_future",
+      "module": "ItoPort.BrownianStoppingRestartAE",
+      "source": "formalization/ito_port/ItoPort/BrownianStoppingRestartAE.lean",
+      "sha256": "f8d256e3c4dfab3cf9fc1cca4e3d81c87fd1403ef049847951d3e09c37bdcea4",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.C11CIRBiasIto.exists_filtered_formula",
+      "module": "ItoPort.C11CIRBiasIto",
+      "source": "formalization/ito_port/ItoPort/C11CIRBiasIto.lean",
+      "sha256": "a8feb0de10adb9bcd30a4e3690dd041817996941b526aa3c1009fd72594123e3",
+      "claim_ids": [
+        "U07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.C11CalibratedGain.actual_attainment",
+      "module": "ItoPort.C11CalibratedGain",
+      "source": "formalization/ito_port/ItoPort/C11CalibratedGain.lean",
+      "sha256": "b18439451d3babcab60e328ac7701211024e1edb7ff26ad09d0b3831b3baa43c",
+      "claim_ids": [
+        "N01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.C11CanonicalComparison.canonical_middle_le",
+      "module": "ItoPort.C11CanonicalComparison",
+      "source": "formalization/ito_port/ItoPort/C11CanonicalComparison.lean",
+      "sha256": "d9cc9daa38f058cea6a7c85854ddde43e0d492b8777092bb33f926d87d60cce5",
+      "claim_ids": [
+        "U09"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.C11CompactIto.terminal_formula",
+      "module": "ItoPort.C11CompactIto",
+      "source": "formalization/ito_port/ItoPort/C11CompactIto.lean",
+      "sha256": "fdba439215cd97be6ed1338217622b5c14720a4e9e4c96bb0f96195c0c07e2f2",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.C11Verification.actual_value_le",
+      "module": "ItoPort.C11Verification",
+      "source": "formalization/ito_port/ItoPort/C11Verification.lean",
+      "sha256": "1c3cf1affe6025fdc8a73ca60a12b1134c3c97af0fc4f6ce82550c1f5737c485",
+      "claim_ids": [
+        "N01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBetweenStops.dynkin",
+      "module": "ItoPort.CIRBetweenStops",
+      "source": "formalization/ito_port/ItoPort/CIRBetweenStops.lean",
+      "sha256": "0636d784ab05f948e3221b39c902c727f78932e9cc9f027b47bcd8a3cb644441",
+      "claim_ids": [
+        "U05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBetweenStops.noise_difference",
+      "module": "ItoPort.CIRBetweenStops",
+      "source": "formalization/ito_port/ItoPort/CIRBetweenStops.lean",
+      "sha256": "0636d784ab05f948e3221b39c902c727f78932e9cc9f027b47bcd8a3cb644441",
+      "claim_ids": [
+        "U05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBetweenStopsOccupation.integrable_and_balance",
+      "module": "ItoPort.CIRBetweenStopsOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRBetweenStopsOccupation.lean",
+      "sha256": "2b0814e52eb6b0b615c683de55ca6ff1c126902d6358d237be42fd8d033cbe80",
+      "claim_ids": [
+        "U05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBetweenStopsOccupation.stopped_balance",
+      "module": "ItoPort.CIRBetweenStopsOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRBetweenStopsOccupation.lean",
+      "sha256": "2b0814e52eb6b0b615c683de55ca6ff1c126902d6358d237be42fd8d033cbe80",
+      "claim_ids": [
+        "U05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedClock.clock_tendsto",
+      "module": "ItoPort.CIRBranchedClock",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedClock.lean",
+      "sha256": "a10f95d6b3c8b9e47d35e8506064adfabe5d4d030073c908dac54c2078af16d5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedClock.prefix_length_eq",
+      "module": "ItoPort.CIRBranchedClock",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedClock.lean",
+      "sha256": "a10f95d6b3c8b9e47d35e8506064adfabe5d4d030073c908dac54c2078af16d5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedClock.unbounded",
+      "module": "ItoPort.CIRBranchedClock",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedClock.lean",
+      "sha256": "a10f95d6b3c8b9e47d35e8506064adfabe5d4d030073c908dac54c2078af16d5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleMarkBounds.firstMark_abs_le",
+      "module": "ItoPort.CIRBranchedCycleMarkBounds",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleMarkBounds.lean",
+      "sha256": "a3208c94d2bee12d8d4b02ac6a348d00ee619ed3bbf9da7557068772c95c8f06",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleMarkBounds.mean_duration_pos",
+      "module": "ItoPort.CIRBranchedCycleMarkBounds",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleMarkBounds.lean",
+      "sha256": "a3208c94d2bee12d8d4b02ac6a348d00ee619ed3bbf9da7557068772c95c8f06",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleMarkedMoments.fromMark_stopped_measurable",
+      "module": "ItoPort.CIRBranchedCycleMarkedMoments",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleMarkedMoments.lean",
+      "sha256": "e1a3da77ba702d5fa5f6381d26b9de2cc6980bb163b5b6d94dae67f0e5c1c917",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleMarkedMoments.integrable",
+      "module": "ItoPort.CIRBranchedCycleMarkedMoments",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleMarkedMoments.lean",
+      "sha256": "e1a3da77ba702d5fa5f6381d26b9de2cc6980bb163b5b6d94dae67f0e5c1c917",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleMeans.duration_mean",
+      "module": "ItoPort.CIRBranchedCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleMeans.lean",
+      "sha256": "7c2f8ebf9aff7fe06c59cfab718142d5fbc55e35f1ee897c9c1c78177f77c43f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleMeans.mirror_mean",
+      "module": "ItoPort.CIRBranchedCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleMeans.lean",
+      "sha256": "7c2f8ebf9aff7fe06c59cfab718142d5fbc55e35f1ee897c9c1c78177f77c43f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleMeans.nonmirror_mean",
+      "module": "ItoPort.CIRBranchedCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleMeans.lean",
+      "sha256": "7c2f8ebf9aff7fe06c59cfab718142d5fbc55e35f1ee897c9c1c78177f77c43f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleRewards.integrable_mean",
+      "module": "ItoPort.CIRBranchedCycleRewards",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleRewards.lean",
+      "sha256": "a2d6a7dda94911cb6817d97f2e0fd27a6fcf7ac9c488f88d7be5dc79c464ae09",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleShift.returnFrom_shift",
+      "module": "ItoPort.CIRBranchedCycleShift",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleShift.lean",
+      "sha256": "aaca4f15f633c387c86a04a0bd087bf43293e2965cf138eb0a1e38f42dadbf2c",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleShift.return_duration_shift",
+      "module": "ItoPort.CIRBranchedCycleShift",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleShift.lean",
+      "sha256": "aaca4f15f633c387c86a04a0bd087bf43293e2965cf138eb0a1e38f42dadbf2c",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleTimes.lower_probability",
+      "module": "ItoPort.CIRBranchedCycleTimes",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleTimes.lean",
+      "sha256": "2a40f69a3103156b44e9b1f6d322a08dfa5d7975368a864311e019134024f613",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleTimes.returnFrom_stopping",
+      "module": "ItoPort.CIRBranchedCycleTimes",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleTimes.lean",
+      "sha256": "2a40f69a3103156b44e9b1f6d322a08dfa5d7975368a864311e019134024f613",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleTimes.return_finite_state",
+      "module": "ItoPort.CIRBranchedCycleTimes",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleTimes.lean",
+      "sha256": "2a40f69a3103156b44e9b1f6d322a08dfa5d7975368a864311e019134024f613",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedCycleVariation.reward_abs_le",
+      "module": "ItoPort.CIRBranchedCycleVariation",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedCycleVariation.lean",
+      "sha256": "22e9b5313b341076ac97b9084059aa3f5704fe37d4328dc81c4349fffd5515db",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedEntranceCycle.mirror_mean",
+      "module": "ItoPort.CIRBranchedEntranceCycle",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedEntranceCycle.lean",
+      "sha256": "85d26c2a4033571623cf452338438a0a51a5c3795dc84eb9d44efa678e3cbdbc",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedEntranceCycle.nonmirror_mean",
+      "module": "ItoPort.CIRBranchedEntranceCycle",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedEntranceCycle.lean",
+      "sha256": "85d26c2a4033571623cf452338438a0a51a5c3795dc84eb9d44efa678e3cbdbc",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedEntranceMarks.all_finite_states",
+      "module": "ItoPort.CIRBranchedEntranceMarks",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedEntranceMarks.lean",
+      "sha256": "dd82f53d5ec50f8bf0868270c03d17341e29b66becfa585504db8805138eded6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedEntranceMarks.integrable",
+      "module": "ItoPort.CIRBranchedEntranceMarks",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedEntranceMarks.lean",
+      "sha256": "dd82f53d5ec50f8bf0868270c03d17341e29b66becfa585504db8805138eded6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedEntranceMarks.mean_mark_length_pos",
+      "module": "ItoPort.CIRBranchedEntranceMarks",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedEntranceMarks.lean",
+      "sha256": "dd82f53d5ec50f8bf0868270c03d17341e29b66becfa585504db8805138eded6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedIndependentMarks.mark_indep_past",
+      "module": "ItoPort.CIRBranchedIndependentMarks",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedIndependentMarks.lean",
+      "sha256": "f2f1d2b4dabcd99394a1153d3970d238b8b12c884c591064044b9c17e33ef646",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedIndependentMarks.marks_hasLaw",
+      "module": "ItoPort.CIRBranchedIndependentMarks",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedIndependentMarks.lean",
+      "sha256": "f2f1d2b4dabcd99394a1153d3970d238b8b12c884c591064044b9c17e33ef646",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedIndependentMarks.marks_iIndepFun",
+      "module": "ItoPort.CIRBranchedIndependentMarks",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedIndependentMarks.lean",
+      "sha256": "f2f1d2b4dabcd99394a1153d3970d238b8b12c884c591064044b9c17e33ef646",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedIndependentMarks.marks_integrable",
+      "module": "ItoPort.CIRBranchedIndependentMarks",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedIndependentMarks.lean",
+      "sha256": "f2f1d2b4dabcd99394a1153d3970d238b8b12c884c591064044b9c17e33ef646",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedMarkShift.fromMark_shift",
+      "module": "ItoPort.CIRBranchedMarkShift",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedMarkShift.lean",
+      "sha256": "c9f90b883f98c65b609d2763e464db2b3925f5933a0078595f2ba4a63da6d67d",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedMirrorRenewal.canonical_mirror_rate",
+      "module": "ItoPort.CIRBranchedMirrorRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedMirrorRenewal.lean",
+      "sha256": "10cbb2131768e40609ecec912b62093eb115999e08f197412f6609413c4b3e7a",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedMirrorRenewal.canonical_mirror_tendsto",
+      "module": "ItoPort.CIRBranchedMirrorRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedMirrorRenewal.lean",
+      "sha256": "10cbb2131768e40609ecec912b62093eb115999e08f197412f6609413c4b3e7a",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedMirrorRenewal.entryJump_pos",
+      "module": "ItoPort.CIRBranchedMirrorRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedMirrorRenewal.lean",
+      "sha256": "10cbb2131768e40609ecec912b62093eb115999e08f197412f6609413c4b3e7a",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedMirrorRenewal.expected_netReward_tendsto",
+      "module": "ItoPort.CIRBranchedMirrorRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedMirrorRenewal.lean",
+      "sha256": "10cbb2131768e40609ecec912b62093eb115999e08f197412f6609413c4b3e7a",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedMirrorRenewal.mean_length_eq",
+      "module": "ItoPort.CIRBranchedMirrorRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedMirrorRenewal.lean",
+      "sha256": "10cbb2131768e40609ecec912b62093eb115999e08f197412f6609413c4b3e7a",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedPolicyRenewal.canonical_nonmirror_rate",
+      "module": "ItoPort.CIRBranchedPolicyRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedPolicyRenewal.lean",
+      "sha256": "741e7e75b7dc642247a9c061d0350e0a542cd1da8b51472224dbd53c2f54c8a6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedPolicyRenewal.canonical_nonmirror_tendsto",
+      "module": "ItoPort.CIRBranchedPolicyRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedPolicyRenewal.lean",
+      "sha256": "741e7e75b7dc642247a9c061d0350e0a542cd1da8b51472224dbd53c2f54c8a6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedPolicyRenewal.expected_netReward_tendsto",
+      "module": "ItoPort.CIRBranchedPolicyRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedPolicyRenewal.lean",
+      "sha256": "741e7e75b7dc642247a9c061d0350e0a542cd1da8b51472224dbd53c2f54c8a6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedPolicyRenewal.meanCycleLength_pos",
+      "module": "ItoPort.CIRBranchedPolicyRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedPolicyRenewal.lean",
+      "sha256": "741e7e75b7dc642247a9c061d0350e0a542cd1da8b51472224dbd53c2f54c8a6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedPolicyRenewal.mean_length_eq",
+      "module": "ItoPort.CIRBranchedPolicyRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedPolicyRenewal.lean",
+      "sha256": "741e7e75b7dc642247a9c061d0350e0a542cd1da8b51472224dbd53c2f54c8a6",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRBranchedRegeneration.all_finite_states",
+      "module": "ItoPort.CIRBranchedRegeneration",
+      "source": "formalization/ito_port/ItoPort/CIRBranchedRegeneration.lean",
+      "sha256": "53c6f01966fa08b4b60c184b9a0cb8cfdf60919c85455e58fe09ca3e4faa5a10",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRCanonicalHittingMean.lintegral_eq",
+      "module": "ItoPort.CIRCanonicalHittingMean",
+      "source": "formalization/ito_port/ItoPort/CIRCanonicalHittingMean.lean",
+      "sha256": "46d0b494b4e27a8eee0e5414d3036f18b963adc8204c1e02431ff82992d64d49",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRCanonicalMarkMoments.means",
+      "module": "ItoPort.CIRCanonicalMarkMoments",
+      "source": "formalization/ito_port/ItoPort/CIRCanonicalMarkMoments.lean",
+      "sha256": "c0fd609136b839175a87661b594f76b32a70c5e7f92956733cad14ebd5dfcb72",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRCycleOccupation.atStop_measurable",
+      "module": "ItoPort.CIRCycleOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRCycleOccupation.lean",
+      "sha256": "caddd3d2f18238f1b43767a39a6fa9aa503c849ce5a506a23b287f681439100c",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRCycleOccupation.increment_measurable",
+      "module": "ItoPort.CIRCycleOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRCycleOccupation.lean",
+      "sha256": "caddd3d2f18238f1b43767a39a6fa9aa503c849ce5a506a23b287f681439100c",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialCycles.exits_finite_state",
+      "module": "ItoPort.CIRExitTrialCycles",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialCycles.lean",
+      "sha256": "2670f502d7a12b8b7ef1db36617d361db0045cb904e08a7193658955ea307293",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialCycles.starts_finite_state",
+      "module": "ItoPort.CIRExitTrialCycles",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialCycles.lean",
+      "sha256": "2670f502d7a12b8b7ef1db36617d361db0045cb904e08a7193658955ea307293",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialMarks.marks_iIndepFun",
+      "module": "ItoPort.CIRExitTrialMarks",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialMarks.lean",
+      "sha256": "277c621f35c369dd3886f30c88ffe4c17264c9bae90bc7104c8e82b7f6d482d9",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialMarks.marks_identDistrib",
+      "module": "ItoPort.CIRExitTrialMarks",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialMarks.lean",
+      "sha256": "277c621f35c369dd3886f30c88ffe4c17264c9bae90bc7104c8e82b7f6d482d9",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialMoments.failure_count_integrable_and_integral",
+      "module": "ItoPort.CIRExitTrialMoments",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialMoments.lean",
+      "sha256": "4854a3f472c49f404fc1d8f9533123623f9addaa635139e860acf843e8a046e1",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialMoments.success_probability",
+      "module": "ItoPort.CIRExitTrialMoments",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialMoments.lean",
+      "sha256": "4854a3f472c49f404fc1d8f9533123623f9addaa635139e860acf843e8a046e1",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialReturnReward.accumulatedReturn_integrable_and_integral",
+      "module": "ItoPort.CIRExitTrialReturnReward",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialReturnReward.lean",
+      "sha256": "86db430d17d7cf39894bfcdfad48a2d937c32ead14cc34fdb4e7bea7249797bd",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialReturnReward.failed_duration_integrable_and_integral",
+      "module": "ItoPort.CIRExitTrialReturnReward",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialReturnReward.lean",
+      "sha256": "86db430d17d7cf39894bfcdfad48a2d937c32ead14cc34fdb4e7bea7249797bd",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRExitTrialReturnReward.return_duration_on_event",
+      "module": "ItoPort.CIRExitTrialReturnReward",
+      "source": "formalization/ito_port/ItoPort/CIRExitTrialReturnReward.lean",
+      "sha256": "86db430d17d7cf39894bfcdfad48a2d937c32ead14cc34fdb4e7bea7249797bd",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFeller.constructed_expectation",
+      "module": "ItoPort.CIRFeller",
+      "source": "formalization/ito_port/ItoPort/CIRFeller.lean",
+      "sha256": "9e368fe5a2c3f3d6f56122296803d416ec1bf967e2c1ab2fa883477b5288ee9f",
+      "claim_ids": [
+        "U02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFilteredStoppedBiasNoise.terminalNoise_memLp_centered",
+      "module": "ItoPort.CIRFilteredStoppedBiasNoise",
+      "source": "formalization/ito_port/ItoPort/CIRFilteredStoppedBiasNoise.lean",
+      "sha256": "4661209d3bb5fd8a8c007343a69aa8a2e487e2ac3f549745ded1fadfba77e26f",
+      "claim_ids": [
+        "U05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFilteredStoppedDynkin.expected_identity",
+      "module": "ItoPort.CIRFilteredStoppedDynkin",
+      "source": "formalization/ito_port/ItoPort/CIRFilteredStoppedDynkin.lean",
+      "sha256": "29e60373a8fe8819bc06bc42dfc556a87b36e9155cd84dfdce29ab94ec70ba40",
+      "claim_ids": [
+        "U05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFirstHitMarks.firstMark_integrable",
+      "module": "ItoPort.CIRFirstHitMarks",
+      "source": "formalization/ito_port/ItoPort/CIRFirstHitMarks.lean",
+      "sha256": "591c32af140983128e52c08c57237fcd99a0bcba72c93e99c7e4ed5ac8b9f43f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFirstHitMarks.firstMark_stopped_measurable",
+      "module": "ItoPort.CIRFirstHitMarks",
+      "source": "formalization/ito_port/ItoPort/CIRFirstHitMarks.lean",
+      "sha256": "591c32af140983128e52c08c57237fcd99a0bcba72c93e99c7e4ed5ac8b9f43f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFirstHitMarks.mean_reward_downward",
+      "module": "ItoPort.CIRFirstHitMarks",
+      "source": "formalization/ito_port/ItoPort/CIRFirstHitMarks.lean",
+      "sha256": "591c32af140983128e52c08c57237fcd99a0bcba72c93e99c7e4ed5ac8b9f43f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFirstHitMarks.mean_reward_upward",
+      "module": "ItoPort.CIRFirstHitMarks",
+      "source": "formalization/ito_port/ItoPort/CIRFirstHitMarks.lean",
+      "sha256": "591c32af140983128e52c08c57237fcd99a0bcba72c93e99c7e4ed5ac8b9f43f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdCycleCount.cycleCount_integrable_and_integral",
+      "module": "ItoPort.CIRFourThresholdCycleCount",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdCycleCount.lean",
+      "sha256": "1f659ed14140cf15e1ec2b3e326400d465d9594b03850de746109fee9a009a07",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdCycleMeans.mean_duration",
+      "module": "ItoPort.CIRFourThresholdCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdCycleMeans.lean",
+      "sha256": "618f4676f6bec0cace8b8423343eb0a80474b2a28948438edc58c6e95ea946bc",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdCycleMeans.mean_high_mode",
+      "module": "ItoPort.CIRFourThresholdCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdCycleMeans.lean",
+      "sha256": "618f4676f6bec0cace8b8423343eb0a80474b2a28948438edc58c6e95ea946bc",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdCycleMeans.mean_low_mode",
+      "module": "ItoPort.CIRFourThresholdCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdCycleMeans.lean",
+      "sha256": "618f4676f6bec0cace8b8423343eb0a80474b2a28948438edc58c6e95ea946bc",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdCycleMeans.mean_middle_mode",
+      "module": "ItoPort.CIRFourThresholdCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdCycleMeans.lean",
+      "sha256": "618f4676f6bec0cace8b8423343eb0a80474b2a28948438edc58c6e95ea946bc",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdCycleMeans.modeOccupation_integrable",
+      "module": "ItoPort.CIRFourThresholdCycleMeans",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdCycleMeans.lean",
+      "sha256": "618f4676f6bec0cace8b8423343eb0a80474b2a28948438edc58c6e95ea946bc",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_integrable",
+      "module": "ItoPort.CIRFourThresholdMarkIntegrability",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdMarkIntegrability.lean",
+      "sha256": "9105677843bdfb341bfa2be6966600601c3d2efef78c6680333cce97f3195e3e",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_mean_count",
+      "module": "ItoPort.CIRFourThresholdMarkIntegrability",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdMarkIntegrability.lean",
+      "sha256": "9105677843bdfb341bfa2be6966600601c3d2efef78c6680333cce97f3195e3e",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_mean_duration_pos",
+      "module": "ItoPort.CIRFourThresholdMarkIntegrability",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdMarkIntegrability.lean",
+      "sha256": "9105677843bdfb341bfa2be6966600601c3d2efef78c6680333cce97f3195e3e",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdMarkIntegrability.firstMark_running_reward_integrable",
+      "module": "ItoPort.CIRFourThresholdMarkIntegrability",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdMarkIntegrability.lean",
+      "sha256": "9105677843bdfb341bfa2be6966600601c3d2efef78c6680333cce97f3195e3e",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdOccupation.actual_integrable_mean",
+      "module": "ItoPort.CIRFourThresholdOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdOccupation.lean",
+      "sha256": "2d6c36f6231b4f493186e716426e4da6c842d66a6e33809ea194f880438e8d1b",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdOccupation.high_expected",
+      "module": "ItoPort.CIRFourThresholdOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdOccupation.lean",
+      "sha256": "2d6c36f6231b4f493186e716426e4da6c842d66a6e33809ea194f880438e8d1b",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRegeneration.mark_indep_past",
+      "module": "ItoPort.CIRFourThresholdRegeneration",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRegeneration.lean",
+      "sha256": "6d7eb878fb55ed25130a881f0bdc6dbc16ef589da13d5cc20cf91decc9f54582",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRegeneration.marks_iIndepFun",
+      "module": "ItoPort.CIRFourThresholdRegeneration",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRegeneration.lean",
+      "sha256": "6d7eb878fb55ed25130a881f0bdc6dbc16ef589da13d5cc20cf91decc9f54582",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRegeneration.marks_identDistrib",
+      "module": "ItoPort.CIRFourThresholdRegeneration",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRegeneration.lean",
+      "sha256": "6d7eb878fb55ed25130a881f0bdc6dbc16ef589da13d5cc20cf91decc9f54582",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRegeneration.marks_identDistrib_firstMark",
+      "module": "ItoPort.CIRFourThresholdRegeneration",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRegeneration.lean",
+      "sha256": "6d7eb878fb55ed25130a881f0bdc6dbc16ef589da13d5cc20cf91decc9f54582",
+      "claim_ids": [
+        "U20",
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRenewal.high_mean_from_a",
+      "module": "ItoPort.CIRFourThresholdRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRenewal.lean",
+      "sha256": "3308ad9cd1b9d3fa25704de2de154cd00eb1e4903fd390d6bdcb31b2895ece13",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRenewal.middle_expected",
+      "module": "ItoPort.CIRFourThresholdRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRenewal.lean",
+      "sha256": "3308ad9cd1b9d3fa25704de2de154cd00eb1e4903fd390d6bdcb31b2895ece13",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRenewalReward.expected_netReward_firstCycle",
+      "module": "ItoPort.CIRFourThresholdRenewalReward",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRenewalReward.lean",
+      "sha256": "8db59b037d936a2892d1c3bee6bcd1764990464ca08eed635575f88d70dc291c",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRFourThresholdRenewalReward.expected_netReward_tendsto",
+      "module": "ItoPort.CIRFourThresholdRenewalReward",
+      "source": "formalization/ito_port/ItoPort/CIRFourThresholdRenewalReward.lean",
+      "sha256": "8db59b037d936a2892d1c3bee6bcd1764990464ca08eed635575f88d70dc291c",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRGammaInvariant.expected_reward_tendsto",
+      "module": "ItoPort.CIRGammaInvariant",
+      "source": "formalization/ito_port/ItoPort/CIRGammaInvariant.lean",
+      "sha256": "ca72d566d77887b2a2eb31e7e20ba36ffb2810ea4ec9b4c05c8311c94ed595e8",
+      "claim_ids": [
+        "U02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRGammaInvariant.integral_transition",
+      "module": "ItoPort.CIRGammaInvariant",
+      "source": "formalization/ito_port/ItoPort/CIRGammaInvariant.lean",
+      "sha256": "ca72d566d77887b2a2eb31e7e20ba36ffb2810ea4ec9b4c05c8311c94ed595e8",
+      "claim_ids": [
+        "U02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRGammaInvariant.integral_transition_real",
+      "module": "ItoPort.CIRGammaInvariant",
+      "source": "formalization/ito_port/ItoPort/CIRGammaInvariant.lean",
+      "sha256": "ca72d566d77887b2a2eb31e7e20ba36ffb2810ea4ec9b4c05c8311c94ed595e8",
+      "claim_ids": [
+        "U02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRGreenOccupation.expected_reward_downward",
+      "module": "ItoPort.CIRGreenOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRGreenOccupation.lean",
+      "sha256": "3b604582b2e4fba97e567ece3cff6e7136e9846329ad2462380990c988fda1e0",
+      "claim_ids": [
+        "U04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRGreenOccupation.expected_reward_upward",
+      "module": "ItoPort.CIRGreenOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRGreenOccupation.lean",
+      "sha256": "3b604582b2e4fba97e567ece3cff6e7136e9846329ad2462380990c988fda1e0",
+      "claim_ids": [
+        "U04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRGreenOccupation.occupation_eq_downward",
+      "module": "ItoPort.CIRGreenOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRGreenOccupation.lean",
+      "sha256": "3b604582b2e4fba97e567ece3cff6e7136e9846329ad2462380990c988fda1e0",
+      "claim_ids": [
+        "U04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRGreenOccupation.occupation_eq_upward",
+      "module": "ItoPort.CIRGreenOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRGreenOccupation.lean",
+      "sha256": "3b604582b2e4fba97e567ece3cff6e7136e9846329ad2462380990c988fda1e0",
+      "claim_ids": [
+        "U04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRIndependentLegs.leg_identDistrib_firstMark",
+      "module": "ItoPort.CIRIndependentLegs",
+      "source": "formalization/ito_port/ItoPort/CIRIndependentLegs.lean",
+      "sha256": "defb8e36592c644e391338941c06b21abd398633385760a33e0813b5b627d2c5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRIndependentLegs.leg_integrable",
+      "module": "ItoPort.CIRIndependentLegs",
+      "source": "formalization/ito_port/ItoPort/CIRIndependentLegs.lean",
+      "sha256": "defb8e36592c644e391338941c06b21abd398633385760a33e0813b5b627d2c5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRIndependentLegs.legs_iIndepFun",
+      "module": "ItoPort.CIRIndependentLegs",
+      "source": "formalization/ito_port/ItoPort/CIRIndependentLegs.lean",
+      "sha256": "defb8e36592c644e391338941c06b21abd398633385760a33e0813b5b627d2c5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRIntegrableFirstHitMarks.firstMark_integrable",
+      "module": "ItoPort.CIRIntegrableFirstHitMarks",
+      "source": "formalization/ito_port/ItoPort/CIRIntegrableFirstHitMarks.lean",
+      "sha256": "c7bb705952cb1a785d3802986125e854525d7313aff7b16d1c07280bdd9dbac2",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRIntegrableFirstHitMarks.firstMark_means",
+      "module": "ItoPort.CIRIntegrableFirstHitMarks",
+      "source": "formalization/ito_port/ItoPort/CIRIntegrableFirstHitMarks.lean",
+      "sha256": "c7bb705952cb1a785d3802986125e854525d7313aff7b16d1c07280bdd9dbac2",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRIntegrableRestartEvent.reward_on_event",
+      "module": "ItoPort.CIRIntegrableRestartEvent",
+      "source": "formalization/ito_port/ItoPort/CIRIntegrableRestartEvent.lean",
+      "sha256": "f93cd62291063282b51ea3540a4fcc1df43f5f5bc5209ada66debc37cfdd1740",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRIntegrableRestartEvent.variation_on_event",
+      "module": "ItoPort.CIRIntegrableRestartEvent",
+      "source": "formalization/ito_port/ItoPort/CIRIntegrableRestartEvent.lean",
+      "sha256": "f93cd62291063282b51ea3540a4fcc1df43f5f5bc5209ada66debc37cfdd1740",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRMarkov.actual_condExp",
+      "module": "ItoPort.CIRMarkov",
+      "source": "formalization/ito_port/ItoPort/CIRMarkov.lean",
+      "sha256": "7758c54eeec4e0feec188595c33b1c09a885322a221eda14215e2523a3d5d742",
+      "claim_ids": [
+        "U02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRMarkov.actual_integral",
+      "module": "ItoPort.CIRMarkov",
+      "source": "formalization/ito_port/ItoPort/CIRMarkov.lean",
+      "sha256": "7758c54eeec4e0feec188595c33b1c09a885322a221eda14215e2523a3d5d742",
+      "claim_ids": [
+        "U02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleChargedMarks.marked_cycles",
+      "module": "ItoPort.CIRPathCycleChargedMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleChargedMarks.lean",
+      "sha256": "02f29a936d27db00971ad2a122caaa2559992844dee2d1ebe99595a8e22f7c7f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleChargedMarks.mean_duration_pos",
+      "module": "ItoPort.CIRPathCycleChargedMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleChargedMarks.lean",
+      "sha256": "02f29a936d27db00971ad2a122caaa2559992844dee2d1ebe99595a8e22f7c7f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleChargedMarks.mean_reward",
+      "module": "ItoPort.CIRPathCycleChargedMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleChargedMarks.lean",
+      "sha256": "02f29a936d27db00971ad2a122caaa2559992844dee2d1ebe99595a8e22f7c7f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleChargedMarks.named_policy_cycle_payoff",
+      "module": "ItoPort.CIRPathCycleChargedMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleChargedMarks.lean",
+      "sha256": "02f29a936d27db00971ad2a122caaa2559992844dee2d1ebe99595a8e22f7c7f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleFrequency.named_policy_expected_count",
+      "module": "ItoPort.CIRPathCycleFrequency",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleFrequency.lean",
+      "sha256": "22c1acbc16cace308de6f62d4f60a642c5922b6f5b33953d2590f54ec2f5dfd5",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleMarks.cycle_indep_past",
+      "module": "ItoPort.CIRPathCycleMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleMarks.lean",
+      "sha256": "4b56ea3c2bb426cc064246bfb2871a1c156580b5db07421cd9ce214c4a79d3bb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleMarks.cycle_means",
+      "module": "ItoPort.CIRPathCycleMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleMarks.lean",
+      "sha256": "4b56ea3c2bb426cc064246bfb2871a1c156580b5db07421cd9ce214c4a79d3bb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleMarks.marked_cycles",
+      "module": "ItoPort.CIRPathCycleMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleMarks.lean",
+      "sha256": "4b56ea3c2bb426cc064246bfb2871a1c156580b5db07421cd9ce214c4a79d3bb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleMarks.named_policy_cycle_payoff",
+      "module": "ItoPort.CIRPathCycleMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleMarks.lean",
+      "sha256": "4b56ea3c2bb426cc064246bfb2871a1c156580b5db07421cd9ce214c4a79d3bb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleRenewal.expected_netReward_green",
+      "module": "ItoPort.CIRPathCycleRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleRenewal.lean",
+      "sha256": "661449fc3b96d967f4656930f7b80f5ea90e77c144401f2d04d4c76f0159788d",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPathCycleRenewal.expected_netReward_tendsto",
+      "module": "ItoPort.CIRPathCycleRenewal",
+      "source": "formalization/ito_port/ItoPort/CIRPathCycleRenewal.lean",
+      "sha256": "661449fc3b96d967f4656930f7b80f5ea90e77c144401f2d04d4c76f0159788d",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPeriodicCycleMarks.cycle_means",
+      "module": "ItoPort.CIRPeriodicCycleMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPeriodicCycleMarks.lean",
+      "sha256": "bd6db6b0d47b2235a42071126622865dd5504179a813006cbeb08fef6e38b86f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPeriodicCycleMarks.cycles_properties",
+      "module": "ItoPort.CIRPeriodicCycleMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPeriodicCycleMarks.lean",
+      "sha256": "bd6db6b0d47b2235a42071126622865dd5504179a813006cbeb08fef6e38b86f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPeriodicCycleMarks.regeneration_state",
+      "module": "ItoPort.CIRPeriodicCycleMarks",
+      "source": "formalization/ito_port/ItoPort/CIRPeriodicCycleMarks.lean",
+      "sha256": "bd6db6b0d47b2235a42071126622865dd5504179a813006cbeb08fef6e38b86f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPeriodicCyclePast.cycle_indep_past",
+      "module": "ItoPort.CIRPeriodicCyclePast",
+      "source": "formalization/ito_port/ItoPort/CIRPeriodicCyclePast.lean",
+      "sha256": "ad520481ffc12d2ddb123d3b6297e64e605bf008c52de92d1a1641224cb815ef",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRPeriodicCyclePast.future_legs_indep_past",
+      "module": "ItoPort.CIRPeriodicCyclePast",
+      "source": "formalization/ito_port/ItoPort/CIRPeriodicCyclePast.lean",
+      "sha256": "ad520481ffc12d2ddb123d3b6297e64e605bf008c52de92d1a1641224cb815ef",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRRegenerativeFunctional.observable_hasLaw",
+      "module": "ItoPort.CIRRegenerativeFunctional",
+      "source": "formalization/ito_port/ItoPort/CIRRegenerativeFunctional.lean",
+      "sha256": "cdd88330b93be088eb4aba2e7befdc9599910d8254a4913684e847e44b71fd4f",
+      "claim_ids": [
+        "U06",
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRRegenerativeFunctional.observable_indepFun",
+      "module": "ItoPort.CIRRegenerativeFunctional",
+      "source": "formalization/ito_port/ItoPort/CIRRegenerativeFunctional.lean",
+      "sha256": "cdd88330b93be088eb4aba2e7befdc9599910d8254a4913684e847e44b71fd4f",
+      "claim_ids": [
+        "U06",
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRRegenerativeMarks.mark_eq_canonical",
+      "module": "ItoPort.CIRRegenerativeMarks",
+      "source": "formalization/ito_port/ItoPort/CIRRegenerativeMarks.lean",
+      "sha256": "57c67ad0e26629a3766a5e758e512819919b230652e137f22f5fb44ff19f85b4",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRRegenerativeMarks.mark_hasLaw",
+      "module": "ItoPort.CIRRegenerativeMarks",
+      "source": "formalization/ito_port/ItoPort/CIRRegenerativeMarks.lean",
+      "sha256": "57c67ad0e26629a3766a5e758e512819919b230652e137f22f5fb44ff19f85b4",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRRegenerativeMarks.mark_indepFun",
+      "module": "ItoPort.CIRRegenerativeMarks",
+      "source": "formalization/ito_port/ItoPort/CIRRegenerativeMarks.lean",
+      "sha256": "57c67ad0e26629a3766a5e758e512819919b230652e137f22f5fb44ff19f85b4",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRRegenerativeTimes.state_at_times",
+      "module": "ItoPort.CIRRegenerativeTimes",
+      "source": "formalization/ito_port/ItoPort/CIRRegenerativeTimes.lean",
+      "sha256": "df915183a37dc45710d9424610d74fda6c00c4d6e4a8335ab44b654da3f18003",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRRegenerativeTimes.times_all_finite",
+      "module": "ItoPort.CIRRegenerativeTimes",
+      "source": "formalization/ito_port/ItoPort/CIRRegenerativeTimes.lean",
+      "sha256": "df915183a37dc45710d9424610d74fda6c00c4d6e4a8335ab44b654da3f18003",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRStoppingRestart.path_hasLaw",
+      "module": "ItoPort.CIRStoppingRestart",
+      "source": "formalization/ito_port/ItoPort/CIRStoppingRestart.lean",
+      "sha256": "d775604184261f1e8c99e9a1bb2d75571cb84a8acb1ab0680b00b1dbc8c20226",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRStoppingRestart.path_identification",
+      "module": "ItoPort.CIRStoppingRestart",
+      "source": "formalization/ito_port/ItoPort/CIRStoppingRestart.lean",
+      "sha256": "d775604184261f1e8c99e9a1bb2d75571cb84a8acb1ab0680b00b1dbc8c20226",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRStoppingRestart.path_indepFun",
+      "module": "ItoPort.CIRStoppingRestart",
+      "source": "formalization/ito_port/ItoPort/CIRStoppingRestart.lean",
+      "sha256": "d775604184261f1e8c99e9a1bb2d75571cb84a8acb1ab0680b00b1dbc8c20226",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRStoppingRestartEvent.expected_functional_on_event",
+      "module": "ItoPort.CIRStoppingRestartEvent",
+      "source": "formalization/ito_port/ItoPort/CIRStoppingRestartEvent.lean",
+      "sha256": "ff3717801b1c062ee5914f6b4f63ed777ebc5bef8ccad1a5657c3e97ffa87d3f",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRStrongMarkov.actual_condExp",
+      "module": "ItoPort.CIRStrongMarkov",
+      "source": "formalization/ito_port/ItoPort/CIRStrongMarkov.lean",
+      "sha256": "f75fcb17c86cb42c5fe630aaa159edf77ad63444d6e4c0e0e25b90c71ca84274",
+      "claim_ids": [
+        "U02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRTwoPointCycles.cycles_iIndepFun",
+      "module": "ItoPort.CIRTwoPointCycles",
+      "source": "formalization/ito_port/ItoPort/CIRTwoPointCycles.lean",
+      "sha256": "7b99654a9669ed90b3089a6a658ea9b6f7d28ff1d83b0cc904a3bd8f983650cf",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRTwoPointCycles.cycles_identDistrib",
+      "module": "ItoPort.CIRTwoPointCycles",
+      "source": "formalization/ito_port/ItoPort/CIRTwoPointCycles.lean",
+      "sha256": "7b99654a9669ed90b3089a6a658ea9b6f7d28ff1d83b0cc904a3bd8f983650cf",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRTwoPointCycles.expected_reward_tendsto",
+      "module": "ItoPort.CIRTwoPointCycles",
+      "source": "formalization/ito_port/ItoPort/CIRTwoPointCycles.lean",
+      "sha256": "7b99654a9669ed90b3089a6a658ea9b6f7d28ff1d83b0cc904a3bd8f983650cf",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRTwoPointCycles.mean_length",
+      "module": "ItoPort.CIRTwoPointCycles",
+      "source": "formalization/ito_port/ItoPort/CIRTwoPointCycles.lean",
+      "sha256": "7b99654a9669ed90b3089a6a658ea9b6f7d28ff1d83b0cc904a3bd8f983650cf",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRTwoPointCycles.mean_reward",
+      "module": "ItoPort.CIRTwoPointCycles",
+      "source": "formalization/ito_port/ItoPort/CIRTwoPointCycles.lean",
+      "sha256": "7b99654a9669ed90b3089a6a658ea9b6f7d28ff1d83b0cc904a3bd8f983650cf",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRTwoSidedExit.firstHit_probability",
+      "module": "ItoPort.CIRTwoSidedExit",
+      "source": "formalization/ito_port/ItoPort/CIRTwoSidedExit.lean",
+      "sha256": "928e348e6b6f73238894340d5ea858353f06afe8e1c1343f94603d295a152b98",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CIRTwoSidedOccupation.integrable_mean",
+      "module": "ItoPort.CIRTwoSidedOccupation",
+      "source": "formalization/ito_port/ItoPort/CIRTwoSidedOccupation.lean",
+      "sha256": "3fc4b31482a5418cbeb9e60185bcb902211307b94757d31c5da75fe029474ba8",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.entrance_mirror_mean",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.entrance_nonmirror_mean",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.mirrorNetReward_eq_policy",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.mirror_expected_reward",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.mirror_mean",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.nonmirrorNetReward_eq_policy",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.nonmirror_expected_reward",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalCycleReward.nonmirror_mean",
+      "module": "ItoPort.CanonicalCycleReward",
+      "source": "formalization/ito_port/ItoPort/CanonicalCycleReward.lean",
+      "sha256": "fd0c25563480d270192d5e82719d36343038dca36bc0ac25967d213f641741cb",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalEntranceExample.exists_zero_entrance",
+      "module": "ItoPort.CanonicalEntranceExample",
+      "source": "formalization/ito_port/ItoPort/CanonicalEntranceExample.lean",
+      "sha256": "c7308ab12086a8db0a0dff8507e3c5a0e3041cc7573548a1ad7d4532cda57b7a",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalEntranceExample.gamma_zero",
+      "module": "ItoPort.CanonicalEntranceExample",
+      "source": "formalization/ito_port/ItoPort/CanonicalEntranceExample.lean",
+      "sha256": "c7308ab12086a8db0a0dff8507e3c5a0e3041cc7573548a1ad7d4532cda57b7a",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalFixedGainMiddle.entry_excess_eq",
+      "module": "ItoPort.CanonicalFixedGainMiddle",
+      "source": "formalization/ito_port/ItoPort/CanonicalFixedGainMiddle.lean",
+      "sha256": "736a0c1e47dead0f9e4cc20b6ed7cae01cb4e7390c84fe273222bedcfa1d2311",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalFixedGainMiddle.maximumExcess_isGreatest",
+      "module": "ItoPort.CanonicalFixedGainMiddle",
+      "source": "formalization/ito_port/ItoPort/CanonicalFixedGainMiddle.lean",
+      "sha256": "736a0c1e47dead0f9e4cc20b6ed7cae01cb4e7390c84fe273222bedcfa1d2311",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalFixedGainMiddle.middle_eq",
+      "module": "ItoPort.CanonicalFixedGainMiddle",
+      "source": "formalization/ito_port/ItoPort/CanonicalFixedGainMiddle.lean",
+      "sha256": "736a0c1e47dead0f9e4cc20b6ed7cae01cb4e7390c84fe273222bedcfa1d2311",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalFixedGainMiddle.value_strict_of_area23",
+      "module": "ItoPort.CanonicalFixedGainMiddle",
+      "source": "formalization/ito_port/ItoPort/CanonicalFixedGainMiddle.lean",
+      "sha256": "736a0c1e47dead0f9e4cc20b6ed7cae01cb4e7390c84fe273222bedcfa1d2311",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalFixedGainShooting.exists_unique_auxiliary",
+      "module": "ItoPort.CanonicalFixedGainShooting",
+      "source": "formalization/ito_port/ItoPort/CanonicalFixedGainShooting.lean",
+      "sha256": "5d0832fc921e0e6bc78bb8ea48d91e63807acf2d3d8080d1266685035d0e5bfc",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CanonicalFixedGainShooting.identifies_canonical",
+      "module": "ItoPort.CanonicalFixedGainShooting",
+      "source": "formalization/ito_port/ItoPort/CanonicalFixedGainShooting.lean",
+      "sha256": "5d0832fc921e0e6bc78bb8ea48d91e63807acf2d3d8080d1266685035d0e5bfc",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CertifiedPremiumContact.exists_control_transition",
+      "module": "ItoPort.CertifiedPremiumContact",
+      "source": "formalization/ito_port/ItoPort/CertifiedPremiumContact.lean",
+      "sha256": "44ad118f774da97d8561939e19f392c081431ddc8cc14423c14b634dc84fe547",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CertifiedPremiumContact.exists_unique_contact",
+      "module": "ItoPort.CertifiedPremiumContact",
+      "source": "formalization/ito_port/ItoPort/CertifiedPremiumContact.lean",
+      "sha256": "44ad118f774da97d8561939e19f392c081431ddc8cc14423c14b634dc84fe547",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CertifiedPremiumContact.physical_bracket",
+      "module": "ItoPort.CertifiedPremiumContact",
+      "source": "formalization/ito_port/ItoPort/CertifiedPremiumContact.lean",
+      "sha256": "44ad118f774da97d8561939e19f392c081431ddc8cc14423c14b634dc84fe547",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.CountedOccupationVariation.bounds",
+      "module": "ItoPort.CountedOccupationVariation",
+      "source": "formalization/ito_port/ItoPort/CountedOccupationVariation.lean",
+      "sha256": "1af8fe7bea8136f5b24a9be35f20d8c2406be1334fe2c16131f00cb98adc42ef",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.EntranceCycleCertificate.delta_bounds",
+      "module": "ItoPort.EntranceCycleCertificate",
+      "source": "formalization/ito_port/ItoPort/EntranceCycleCertificate.lean",
+      "sha256": "c99726e18814fcdad41eaafecc55a24f66ad9ce0edb5adfd66516272fa6511d4",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.EntranceCycleCertificate.gain_increment_bounds",
+      "module": "ItoPort.EntranceCycleCertificate",
+      "source": "formalization/ito_port/ItoPort/EntranceCycleCertificate.lean",
+      "sha256": "c99726e18814fcdad41eaafecc55a24f66ad9ce0edb5adfd66516272fa6511d4",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.EntranceCycleControl.exists_improving_policy",
+      "module": "ItoPort.EntranceCycleControl",
+      "source": "formalization/ito_port/ItoPort/EntranceCycleControl.lean",
+      "sha256": "7d59d96a1b1e667f125b25fac160d473d62a7aafdd67c297a391ba4775194606",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.EntranceCycleControl.mean_cycleDuration_bounds",
+      "module": "ItoPort.EntranceCycleControl",
+      "source": "formalization/ito_port/ItoPort/EntranceCycleControl.lean",
+      "sha256": "7d59d96a1b1e667f125b25fac160d473d62a7aafdd67c297a391ba4775194606",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.EntranceCycleControl.policy_gain",
+      "module": "ItoPort.EntranceCycleControl",
+      "source": "formalization/ito_port/ItoPort/EntranceCycleControl.lean",
+      "sha256": "7d59d96a1b1e667f125b25fac160d473d62a7aafdd67c297a391ba4775194606",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.EntranceCycleControl.selected_high_bias",
+      "module": "ItoPort.EntranceCycleControl",
+      "source": "formalization/ito_port/ItoPort/EntranceCycleControl.lean",
+      "sha256": "7d59d96a1b1e667f125b25fac160d473d62a7aafdd67c297a391ba4775194606",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ExplicitAdjacentControl.shape124",
+      "module": "ItoPort.ExplicitAdjacentControl",
+      "source": "formalization/ito_port/ItoPort/ExplicitAdjacentControl.lean",
+      "sha256": "5e7efdf10783b7e05a31f19826a66a49ed7a45ab0200e878016bdddfa92d09ad",
+      "claim_ids": [
+        "V04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ExplicitAdjacentControl.shapeTwo",
+      "module": "ItoPort.ExplicitAdjacentControl",
+      "source": "formalization/ito_port/ItoPort/ExplicitAdjacentControl.lean",
+      "sha256": "5e7efdf10783b7e05a31f19826a66a49ed7a45ab0200e878016bdddfa92d09ad",
+      "claim_ids": [
+        "V04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ExplicitAdjacentIntervals.shape124_endpoint_margin",
+      "module": "ItoPort.ExplicitAdjacentIntervals",
+      "source": "formalization/ito_port/ItoPort/ExplicitAdjacentIntervals.lean",
+      "sha256": "e62836e917986344a40f551d1798df8b4ee07051df640ea83f595f08008f02d2",
+      "claim_ids": [
+        "V04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourLevelLengthCounterexample.full_gt_every_short",
+      "module": "ItoPort.FourLevelLengthCounterexample",
+      "source": "formalization/ito_port/ItoPort/FourLevelLengthCounterexample.lean",
+      "sha256": "82be5f935e3efb30b8c0b23fadff2c29b8a98103cb34673f39111cabd6d5034e",
+      "claim_ids": [
+        "V02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourLevelLengthCounterexample.full_minus_short_bounds",
+      "module": "ItoPort.FourLevelLengthCounterexample",
+      "source": "formalization/ito_port/ItoPort/FourLevelLengthCounterexample.lean",
+      "sha256": "82be5f935e3efb30b8c0b23fadff2c29b8a98103cb34673f39111cabd6d5034e",
+      "claim_ids": [
+        "V02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourLevelLengthCounterexample.threshold_eq_fullScore",
+      "module": "ItoPort.FourLevelLengthCounterexample",
+      "source": "formalization/ito_port/ItoPort/FourLevelLengthCounterexample.lean",
+      "sha256": "82be5f935e3efb30b8c0b23fadff2c29b8a98103cb34673f39111cabd6d5034e",
+      "claim_ids": [
+        "V02"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCycleCount.cycle_count",
+      "module": "ItoPort.FourThresholdCycleCount",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCycleCount.lean",
+      "sha256": "c1eaae5bdc6219d567db2bfbe0592a663bf883c4c2774bc17fcdc4af9c70f4be",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCycleCount.cycle_count_eq_shifted_middle",
+      "module": "ItoPort.FourThresholdCycleCount",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCycleCount.lean",
+      "sha256": "c1eaae5bdc6219d567db2bfbe0592a663bf883c4c2774bc17fcdc4af9c70f4be",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCycleMarksPath.canonical_measurable",
+      "module": "ItoPort.FourThresholdCycleMarksPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCycleMarksPath.lean",
+      "sha256": "4d27f70e3138b5aae1293c0512460a0b68c4d2a6e760548a1ad326aed03f7cc5",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCycleMarksPath.mark_eq_firstMark_shift",
+      "module": "ItoPort.FourThresholdCycleMarksPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCycleMarksPath.lean",
+      "sha256": "4d27f70e3138b5aae1293c0512460a0b68c4d2a6e760548a1ad326aed03f7cc5",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCyclePath.return_is_actual_intervention",
+      "module": "ItoPort.FourThresholdCyclePath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCyclePath.lean",
+      "sha256": "fecc96ccb41ff17c7a325e68bd689d392df3b747528a42fa44ee27108168afc8",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCycleRotation.exists_return_intervention",
+      "module": "ItoPort.FourThresholdCycleRotation",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCycleRotation.lean",
+      "sha256": "272a9be52d43e6a6d9452d58f077571bb427bdf378cac2a892938a198b956fa8",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCycleRotation.return_is_next_intervention",
+      "module": "ItoPort.FourThresholdCycleRotation",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCycleRotation.lean",
+      "sha256": "272a9be52d43e6a6d9452d58f077571bb427bdf378cac2a892938a198b956fa8",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdCycleRotation.upper_is_actual_intervention",
+      "module": "ItoPort.FourThresholdCycleRotation",
+      "source": "formalization/ito_port/ItoPort/FourThresholdCycleRotation.lean",
+      "sha256": "272a9be52d43e6a6d9452d58f077571bb427bdf378cac2a892938a198b956fa8",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdFailureCount.actual_counts_eq_geometric",
+      "module": "ItoPort.FourThresholdFailureCount",
+      "source": "formalization/ito_port/ItoPort/FourThresholdFailureCount.lean",
+      "sha256": "66b29da3dbbf5e4e4264d7eae003ae8dbe21c50e854e268d12de0b249f1c62b2",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdFailureCount.failure_count_integrable_and_integral",
+      "module": "ItoPort.FourThresholdFailureCount",
+      "source": "formalization/ito_port/ItoPort/FourThresholdFailureCount.lean",
+      "sha256": "66b29da3dbbf5e4e4264d7eae003ae8dbe21c50e854e268d12de0b249f1c62b2",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdFailureCount.intervention_count_integrable_and_integral",
+      "module": "ItoPort.FourThresholdFailureCount",
+      "source": "formalization/ito_port/ItoPort/FourThresholdFailureCount.lean",
+      "sha256": "66b29da3dbbf5e4e4264d7eae003ae8dbe21c50e854e268d12de0b249f1c62b2",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdHistoryShift.count_shift",
+      "module": "ItoPort.FourThresholdHistoryShift",
+      "source": "formalization/ito_port/ItoPort/FourThresholdHistoryShift.lean",
+      "sha256": "5df3c64de0e463a583a5e55db0340b14703bb4ac3a26637cba9acd4a45d2f842",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdHistoryShift.history_shift",
+      "module": "ItoPort.FourThresholdHistoryShift",
+      "source": "formalization/ito_port/ItoPort/FourThresholdHistoryShift.lean",
+      "sha256": "5df3c64de0e463a583a5e55db0340b14703bb4ac3a26637cba9acd4a45d2f842",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdHistoryShift.process_shift",
+      "module": "ItoPort.FourThresholdHistoryShift",
+      "source": "formalization/ito_port/ItoPort/FourThresholdHistoryShift.lean",
+      "sha256": "5df3c64de0e463a583a5e55db0340b14703bb4ac3a26637cba9acd4a45d2f842",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdOccupationPath.first_switch_split",
+      "module": "ItoPort.FourThresholdOccupationPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdOccupationPath.lean",
+      "sha256": "b170f1678f5f4fa809ab1718f48716b7cf2f2f722a638c03abc9a2b4990e2eb7",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdOccupationPath.occupation_measurable",
+      "module": "ItoPort.FourThresholdOccupationPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdOccupationPath.lean",
+      "sha256": "b170f1678f5f4fa809ab1718f48716b7cf2f2f722a638c03abc9a2b4990e2eb7",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdOccupationRenewal.first_switch_renewal",
+      "module": "ItoPort.FourThresholdOccupationRenewal",
+      "source": "formalization/ito_port/ItoPort/FourThresholdOccupationRenewal.lean",
+      "sha256": "a4e4b4a4f7d36e22fb40c189dbb7a04ed45acc33eb04e2478f60e14819c23dae",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdOccupationRenewal.high_restart",
+      "module": "ItoPort.FourThresholdOccupationRenewal",
+      "source": "formalization/ito_port/ItoPort/FourThresholdOccupationRenewal.lean",
+      "sha256": "a4e4b4a4f7d36e22fb40c189dbb7a04ed45acc33eb04e2478f60e14819c23dae",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdOccupationRenewal.middle_failure",
+      "module": "ItoPort.FourThresholdOccupationRenewal",
+      "source": "formalization/ito_port/ItoPort/FourThresholdOccupationRenewal.lean",
+      "sha256": "a4e4b4a4f7d36e22fb40c189dbb7a04ed45acc33eb04e2478f60e14819c23dae",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdRegenerationPath.all_cycle_entries",
+      "module": "ItoPort.FourThresholdRegenerationPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdRegenerationPath.lean",
+      "sha256": "b2c1ad5c7e9b4225f3623c89ff120989b352a2dc6bcdfb2c3ac64237eb63d514",
+      "claim_ids": [
+        "U06",
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdRegenerationPath.cycleTimes_eq_twoPoint",
+      "module": "ItoPort.FourThresholdRegenerationPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdRegenerationPath.lean",
+      "sha256": "b2c1ad5c7e9b4225f3623c89ff120989b352a2dc6bcdfb2c3ac64237eb63d514",
+      "claim_ids": [
+        "U06",
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdRewardPath.primitive_shift",
+      "module": "ItoPort.FourThresholdRewardPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdRewardPath.lean",
+      "sha256": "703489ea5e3b4a0a8f82e8da348da75eca0be50d5814b1e866682f2d68e62497",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdTrialPath.failureCount_at_success",
+      "module": "ItoPort.FourThresholdTrialPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdTrialPath.lean",
+      "sha256": "2a7079de9a26fc70bf56e113557d7e72814817dac862e7a6a657a00918c526cd",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.FourThresholdTrialPath.first_upper_eq_success",
+      "module": "ItoPort.FourThresholdTrialPath",
+      "source": "formalization/ito_port/ItoPort/FourThresholdTrialPath.lean",
+      "sha256": "2a7079de9a26fc70bf56e113557d7e72814817dac862e7a6a657a00918c526cd",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.GeometricR100Control.all_proper_inactive_and_strict_gap",
+      "module": "ItoPort.GeometricR100Control",
+      "source": "formalization/ito_port/ItoPort/GeometricR100Control.lean",
+      "sha256": "b9091bb48807b725ca74b39f17095485272c407606b63b6299538cb997037d4c",
+      "claim_ids": [
+        "V03"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.GeometricR100Numerics.full_threshold_bounds",
+      "module": "ItoPort.GeometricR100Numerics",
+      "source": "formalization/ito_port/ItoPort/GeometricR100Numerics.lean",
+      "sha256": "2834eebbd48e5825228adcf1494306928cf8f7ed23a1ad5476718ff3f7802911",
+      "claim_ids": [
+        "V03"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.GeometricR100Numerics.max_anchored_threshold_bounds",
+      "module": "ItoPort.GeometricR100Numerics",
+      "source": "formalization/ito_port/ItoPort/GeometricR100Numerics.lean",
+      "sha256": "2834eebbd48e5825228adcf1494306928cf8f7ed23a1ad5476718ff3f7802911",
+      "claim_ids": [
+        "V03"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.GeometricTrialReward.expected_failureCount",
+      "module": "ItoPort.GeometricTrialReward",
+      "source": "formalization/ito_port/ItoPort/GeometricTrialReward.lean",
+      "sha256": "28db0b1497bd7d71dc9dfcf26dd360c2a29c0f08d90dc42f3f4e012391221d8d",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.GeometricTrialReward.first_success_ae",
+      "module": "ItoPort.GeometricTrialReward",
+      "source": "formalization/ito_port/ItoPort/GeometricTrialReward.lean",
+      "sha256": "28db0b1497bd7d71dc9dfcf26dd360c2a29c0f08d90dc42f3f4e012391221d8d",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.GeometricTrialReward.nnrealReward_integrable_and_integral",
+      "module": "ItoPort.GeometricTrialReward",
+      "source": "formalization/ito_port/ItoPort/GeometricTrialReward.lean",
+      "sha256": "28db0b1497bd7d71dc9dfcf26dd360c2a29c0f08d90dc42f3f4e012391221d8d",
+      "claim_ids": [
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.HighPremiumMenuControl.bestHolding_lt_value",
+      "module": "ItoPort.HighPremiumMenuControl",
+      "source": "formalization/ito_port/ItoPort/HighPremiumMenuControl.lean",
+      "sha256": "082aed7b1f5ab91c2b088dff07daf378e77244456e19d2c92e2343cf0f380403",
+      "claim_ids": [
+        "U11"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.HighPremiumMenuControl.exists_best_holding_lt_value",
+      "module": "ItoPort.HighPremiumMenuControl",
+      "source": "formalization/ito_port/ItoPort/HighPremiumMenuControl.lean",
+      "sha256": "082aed7b1f5ab91c2b088dff07daf378e77244456e19d2c92e2343cf0f380403",
+      "claim_ids": [
+        "U11"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.IIDDelayedRenewalReward.expected_reward_tendsto",
+      "module": "ItoPort.IIDDelayedRenewalReward",
+      "source": "formalization/ito_port/ItoPort/IIDDelayedRenewalReward.lean",
+      "sha256": "10058fa1f440e39dcf7be06f6771f283dce7462e89f4ad14aa4c8d46faacf996",
+      "claim_ids": [
+        "N18"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.InverseGammaDensity.flux_hasDerivAt",
+      "module": "ItoPort.InverseGammaDensity",
+      "source": "formalization/ito_port/ItoPort/InverseGammaDensity.lean",
+      "sha256": "3354e32208a90a136bc75915e7d3aa90c0f41efa833a26c06469adcc68220742",
+      "claim_ids": [
+        "Discussion"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.InverseGammaDensity.flux_tendsto_atTop",
+      "module": "ItoPort.InverseGammaDensity",
+      "source": "formalization/ito_port/ItoPort/InverseGammaDensity.lean",
+      "sha256": "3354e32208a90a136bc75915e7d3aa90c0f41efa833a26c06469adcc68220742",
+      "claim_ids": [
+        "Discussion"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.InverseGammaDensity.flux_tendsto_zero",
+      "module": "ItoPort.InverseGammaDensity",
+      "source": "formalization/ito_port/ItoPort/InverseGammaDensity.lean",
+      "sha256": "3354e32208a90a136bc75915e7d3aa90c0f41efa833a26c06469adcc68220742",
+      "claim_ids": [
+        "Discussion"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.InverseGammaDensity.garch_flux_eq",
+      "module": "ItoPort.InverseGammaDensity",
+      "source": "formalization/ito_port/ItoPort/InverseGammaDensity.lean",
+      "sha256": "3354e32208a90a136bc75915e7d3aa90c0f41efa833a26c06469adcc68220742",
+      "claim_ids": [
+        "Discussion"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.InverseGammaDensity.integral_density",
+      "module": "ItoPort.InverseGammaDensity",
+      "source": "formalization/ito_port/ItoPort/InverseGammaDensity.lean",
+      "sha256": "3354e32208a90a136bc75915e7d3aa90c0f41efa833a26c06469adcc68220742",
+      "claim_ids": [
+        "Discussion"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.InverseGammaDensity.integral_firstMoment",
+      "module": "ItoPort.InverseGammaDensity",
+      "source": "formalization/ito_port/ItoPort/InverseGammaDensity.lean",
+      "sha256": "3354e32208a90a136bc75915e7d3aa90c0f41efa833a26c06469adcc68220742",
+      "claim_ids": [
+        "Discussion"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ItoClockScaling.continuousMod_smul",
+      "module": "ItoPort.ItoClockScaling",
+      "source": "formalization/ito_port/ItoPort/ItoClockScaling.lean",
+      "sha256": "d1b3fb9ee869df098b1715e391b2c49519dc9ef7970c9509646a6c7c57e8da9c",
+      "claim_ids": [
+        "U01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ItoClockScaling.terminal",
+      "module": "ItoPort.ItoClockScaling",
+      "source": "formalization/ito_port/ItoPort/ItoClockScaling.lean",
+      "sha256": "d1b3fb9ee869df098b1715e391b2c49519dc9ef7970c9509646a6c7c57e8da9c",
+      "claim_ids": [
+        "U01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.MixedCycleControl.actual_average",
+      "module": "ItoPort.MixedCycleControl",
+      "source": "formalization/ito_port/ItoPort/MixedCycleControl.lean",
+      "sha256": "1ea0b224c16637587a0bf6a58996540d84301e2cde9c16fd5bdbbd4255ce3e09",
+      "claim_ids": [
+        "U14"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.MixedCycleControl.exists_improving_of_surplus",
+      "module": "ItoPort.MixedCycleControl",
+      "source": "formalization/ito_port/ItoPort/MixedCycleControl.lean",
+      "sha256": "1ea0b224c16637587a0bf6a58996540d84301e2cde9c16fd5bdbbd4255ce3e09",
+      "claim_ids": [
+        "U14"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.MixedCycleControl.exists_initialized",
+      "module": "ItoPort.MixedCycleControl",
+      "source": "formalization/ito_port/ItoPort/MixedCycleControl.lean",
+      "sha256": "1ea0b224c16637587a0bf6a58996540d84301e2cde9c16fd5bdbbd4255ce3e09",
+      "claim_ids": [
+        "U14"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.MixedCycleCosts.cutoff_lt_ceiling",
+      "module": "ItoPort.MixedCycleCosts",
+      "source": "formalization/ito_port/ItoPort/MixedCycleCosts.lean",
+      "sha256": "129581281bf529406f51ca8e09feb17a10f0d8f1ac915396fbfa56ae57501cb9",
+      "claim_ids": [
+        "U14"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.MixedCycleCosts.cycleCost_eq",
+      "module": "ItoPort.MixedCycleCosts",
+      "source": "formalization/ito_port/ItoPort/MixedCycleCosts.lean",
+      "sha256": "129581281bf529406f51ca8e09feb17a10f0d8f1ac915396fbfa56ae57501cb9",
+      "claim_ids": [
+        "U14"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.MixedCycleCosts.exists_positive_entry_iff",
+      "module": "ItoPort.MixedCycleCosts",
+      "source": "formalization/ito_port/ItoPort/MixedCycleCosts.lean",
+      "sha256": "129581281bf529406f51ca8e09feb17a10f0d8f1ac915396fbfa56ae57501cb9",
+      "claim_ids": [
+        "U14"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NestedHysteresis.high_implies_high",
+      "module": "ItoPort.NestedHysteresis",
+      "source": "formalization/ito_port/ItoPort/NestedHysteresis.lean",
+      "sha256": "19cdb52915493fb6f8c48a2e7f76efb50db22ff7126f4373badb87b12ee5c90e",
+      "claim_ids": [
+        "U15"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NestedHysteresisEncoding.process_value",
+      "module": "ItoPort.NestedHysteresisEncoding",
+      "source": "formalization/ito_port/ItoPort/NestedHysteresisEncoding.lean",
+      "sha256": "5e565d14c946ff948f721550a860473d5d954373e15e9fac93c49908bf418ef7",
+      "claim_ids": [
+        "U15"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NestedHysteresisEvents.not_simultaneous",
+      "module": "ItoPort.NestedHysteresisEvents",
+      "source": "formalization/ito_port/ItoPort/NestedHysteresisEvents.lean",
+      "sha256": "921acf6a19aa813bcdbcbcbf1c6066be05d350c39865ce60149d13d7e2666bf5",
+      "claim_ids": [
+        "U15"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NestedHysteresisJumpCount.intrinsicCount_eq_sum",
+      "module": "ItoPort.NestedHysteresisJumpCount",
+      "source": "formalization/ito_port/ItoPort/NestedHysteresisJumpCount.lean",
+      "sha256": "0a2267a76d6b0b165367c56a8fd42e18fd99c0a5014505eba4ad2673d28ad6ae",
+      "claim_ids": [
+        "U15"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NestedHysteresisJumpCount.jumpSet_eq_events",
+      "module": "ItoPort.NestedHysteresisJumpCount",
+      "source": "formalization/ito_port/ItoPort/NestedHysteresisJumpCount.lean",
+      "sha256": "0a2267a76d6b0b165367c56a8fd42e18fd99c0a5014505eba4ad2673d28ad6ae",
+      "claim_ids": [
+        "U15"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NominalLogCost.cost_bounds",
+      "module": "ItoPort.NominalLogCost",
+      "source": "formalization/ito_port/ItoPort/NominalLogCost.lean",
+      "sha256": "b66b2aff2e5a17a6766d2d9b9199a974771edc0b345f9073a363229b078532d7",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NominalPremiumContact.actual_control_transition",
+      "module": "ItoPort.NominalPremiumContact",
+      "source": "formalization/ito_port/ItoPort/NominalPremiumContact.lean",
+      "sha256": "11a4896381afbc862cad29c4d68be1ccced864f4f96c933632f87dbebada75fa",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NominalPremiumContact.actual_value_kink",
+      "module": "ItoPort.NominalPremiumContact",
+      "source": "formalization/ito_port/ItoPort/NominalPremiumContact.lean",
+      "sha256": "11a4896381afbc862cad29c4d68be1ccced864f4f96c933632f87dbebada75fa",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NominalPremiumContact.exists_unique_contact",
+      "module": "ItoPort.NominalPremiumContact",
+      "source": "formalization/ito_port/ItoPort/NominalPremiumContact.lean",
+      "sha256": "11a4896381afbc862cad29c4d68be1ccced864f4f96c933632f87dbebada75fa",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NominalPremiumContact.leverage_gap_bounds",
+      "module": "ItoPort.NominalPremiumContact",
+      "source": "formalization/ito_port/ItoPort/NominalPremiumContact.lean",
+      "sha256": "11a4896381afbc862cad29c4d68be1ccced864f4f96c933632f87dbebada75fa",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NominalPremiumContact.physicalPremium_bounds",
+      "module": "ItoPort.NominalPremiumContact",
+      "source": "formalization/ito_port/ItoPort/NominalPremiumContact.lean",
+      "sha256": "11a4896381afbc862cad29c4d68be1ccced864f4f96c933632f87dbebada75fa",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NominalPremiumContact.premium_bounds",
+      "module": "ItoPort.NominalPremiumContact",
+      "source": "formalization/ito_port/ItoPort/NominalPremiumContact.lean",
+      "sha256": "11a4896381afbc862cad29c4d68be1ccced864f4f96c933632f87dbebada75fa",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NormalizedContactSlopes.gap_bounds",
+      "module": "ItoPort.NormalizedContactSlopes",
+      "source": "formalization/ito_port/ItoPort/NormalizedContactSlopes.lean",
+      "sha256": "952e40dad848e7d8b282437011181ac1894ffb1e0a934c1865f779e6298db307",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NormalizedContactSlopes.scaled_bounds",
+      "module": "ItoPort.NormalizedContactSlopes",
+      "source": "formalization/ito_port/ItoPort/NormalizedContactSlopes.lean",
+      "sha256": "952e40dad848e7d8b282437011181ac1894ffb1e0a934c1865f779e6298db307",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NormalizedContactSlopes.slopeGap_eq",
+      "module": "ItoPort.NormalizedContactSlopes",
+      "source": "formalization/ito_port/ItoPort/NormalizedContactSlopes.lean",
+      "sha256": "952e40dad848e7d8b282437011181ac1894ffb1e0a934c1865f779e6298db307",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NormalizedFourThresholdControl.adjacent_gain_lt_value",
+      "module": "ItoPort.NormalizedFourThresholdControl",
+      "source": "formalization/ito_port/ItoPort/NormalizedFourThresholdControl.lean",
+      "sha256": "9a7fa121d2184da98129b6383647013aaf8817c176e35c0b5cfc660ed16fbc4e",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NormalizedFourThresholdControl.value_bounds",
+      "module": "ItoPort.NormalizedFourThresholdControl",
+      "source": "formalization/ito_port/ItoPort/NormalizedFourThresholdControl.lean",
+      "sha256": "9a7fa121d2184da98129b6383647013aaf8817c176e35c0b5cfc660ed16fbc4e",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.NormalizedFourThresholdControl.value_eq_and_attainment",
+      "module": "ItoPort.NormalizedFourThresholdControl",
+      "source": "formalization/ito_port/ItoPort/NormalizedFourThresholdControl.lean",
+      "sha256": "9a7fa121d2184da98129b6383647013aaf8817c176e35c0b5cfc660ed16fbc4e",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.OneSidedFubini.integrable_prod_of_integrable_upper_bound",
+      "module": "ItoPort.OneSidedFubini",
+      "source": "formalization/ito_port/ItoPort/OneSidedFubini.lean",
+      "sha256": "8b75e8be84f96f9979e31568f2efd07c08325e9b949ae904a616364d2712416d",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PathDynamicProgrammingCost.decision_threshold_iff",
+      "module": "ItoPort.PathDynamicProgrammingCost",
+      "source": "formalization/ito_port/ItoPort/PathDynamicProgrammingCost.lean",
+      "sha256": "15948764ec6ec84bcff465353dd9712be3bdab5e951fdb6bd3d9ce6a56d669b0",
+      "claim_ids": [
+        "U10"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PathDynamicProgrammingCost.decision_work_exact",
+      "module": "ItoPort.PathDynamicProgrammingCost",
+      "source": "formalization/ito_port/ItoPort/PathDynamicProgrammingCost.lean",
+      "sha256": "15948764ec6ec84bcff465353dd9712be3bdab5e951fdb6bd3d9ce6a56d669b0",
+      "claim_ids": [
+        "U10"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PathDynamicProgrammingCost.decision_work_le",
+      "module": "ItoPort.PathDynamicProgrammingCost",
+      "source": "formalization/ito_port/ItoPort/PathDynamicProgrammingCost.lean",
+      "sha256": "15948764ec6ec84bcff465353dd9712be3bdab5e951fdb6bd3d9ce6a56d669b0",
+      "claim_ids": [
+        "U10"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PathLengthDynamicProgrammingCost.program_threshold",
+      "module": "ItoPort.PathLengthDynamicProgrammingCost",
+      "source": "formalization/ito_port/ItoPort/PathLengthDynamicProgrammingCost.lean",
+      "sha256": "8c4cde04dd5882a3a6c742cc87612eaa75ea1bf95b7386bf1109e791e878d584",
+      "claim_ids": [
+        "U10"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PathLengthDynamicProgrammingCost.program_work_le",
+      "module": "ItoPort.PathLengthDynamicProgrammingCost",
+      "source": "formalization/ito_port/ItoPort/PathLengthDynamicProgrammingCost.lean",
+      "sha256": "8c4cde04dd5882a3a6c742cc87612eaa75ea1bf95b7386bf1109e791e878d584",
+      "claim_ids": [
+        "U10"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PathLengthDynamicProgrammingCost.threshold_work_le",
+      "module": "ItoPort.PathLengthDynamicProgrammingCost",
+      "source": "formalization/ito_port/ItoPort/PathLengthDynamicProgrammingCost.lean",
+      "sha256": "8c4cde04dd5882a3a6c742cc87612eaa75ea1bf95b7386bf1109e791e878d584",
+      "claim_ids": [
+        "U10"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PhysicalCIRControl.finiteGain_toPhysical",
+      "module": "ItoPort.PhysicalCIRControl",
+      "source": "formalization/ito_port/ItoPort/PhysicalCIRControl.lean",
+      "sha256": "c57e5e8ecf1b5c17c7f4ece8cd790facecee1f7e1b08ceedd054596e83dd14e3",
+      "claim_ids": [
+        "U01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PhysicalCIRControl.gain_toPhysical",
+      "module": "ItoPort.PhysicalCIRControl",
+      "source": "formalization/ito_port/ItoPort/PhysicalCIRControl.lean",
+      "sha256": "c57e5e8ecf1b5c17c7f4ece8cd790facecee1f7e1b08ceedd054596e83dd14e3",
+      "claim_ids": [
+        "U01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PhysicalCIRControl.value_eq_normalized",
+      "module": "ItoPort.PhysicalCIRControl",
+      "source": "formalization/ito_port/ItoPort/PhysicalCIRControl.lean",
+      "sha256": "c57e5e8ecf1b5c17c7f4ece8cd790facecee1f7e1b08ceedd054596e83dd14e3",
+      "claim_ids": [
+        "U01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PhysicalCIRSDE.constructed_filtered",
+      "module": "ItoPort.PhysicalCIRSDE",
+      "source": "formalization/ito_port/ItoPort/PhysicalCIRSDE.lean",
+      "sha256": "3686356db60ef30639ab1f6e5e3ff98ffb216af71cc0934bde1ba09dc5fcccf0",
+      "claim_ids": [
+        "U01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PhysicalCIRSDE.diffusionClass_coe",
+      "module": "ItoPort.PhysicalCIRSDE",
+      "source": "formalization/ito_port/ItoPort/PhysicalCIRSDE.lean",
+      "sha256": "3686356db60ef30639ab1f6e5e3ff98ffb216af71cc0934bde1ba09dc5fcccf0",
+      "claim_ids": [
+        "U01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PolicyEndpointMarks.completedReward_eq_integral",
+      "module": "ItoPort.PolicyEndpointMarks",
+      "source": "formalization/ito_port/ItoPort/PolicyEndpointMarks.lean",
+      "sha256": "93c425eb8ad0242e74d03c4a38ef4ebe7b73e650635c6bf989528ed31a006f0f",
+      "claim_ids": [
+        "U06",
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PolicyEndpointMarks.completedReward_measurable",
+      "module": "ItoPort.PolicyEndpointMarks",
+      "source": "formalization/ito_port/ItoPort/PolicyEndpointMarks.lean",
+      "sha256": "93c425eb8ad0242e74d03c4a38ef4ebe7b73e650635c6bf989528ed31a006f0f",
+      "claim_ids": [
+        "U06",
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PolicyTimeChange.transport_count",
+      "module": "ItoPort.PolicyTimeChange",
+      "source": "formalization/ito_port/ItoPort/PolicyTimeChange.lean",
+      "sha256": "e9c05e5123524cf8f32909120497b05165240f5ddd4e67f21d8080a8295ce1ee",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PolicyTimeChange.transport_inverse",
+      "module": "ItoPort.PolicyTimeChange",
+      "source": "formalization/ito_port/ItoPort/PolicyTimeChange.lean",
+      "sha256": "e9c05e5123524cf8f32909120497b05165240f5ddd4e67f21d8080a8295ce1ee",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PolicyTimeChange.transport_process",
+      "module": "ItoPort.PolicyTimeChange",
+      "source": "formalization/ito_port/ItoPort/PolicyTimeChange.lean",
+      "sha256": "e9c05e5123524cf8f32909120497b05165240f5ddd4e67f21d8080a8295ce1ee",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.PremiumContactRootBoxes.ordered_of_normalized_boxes",
+      "module": "ItoPort.PremiumContactRootBoxes",
+      "source": "formalization/ito_port/ItoPort/PremiumContactRootBoxes.lean",
+      "sha256": "9c1ab94d4ab091ccd5cbd041829bd1fad76c879453480d61ef580f5abc15157c",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RationalGammaNormalization.inverse_normalization_124_45_bounds",
+      "module": "ItoPort.RationalGammaNormalization",
+      "source": "formalization/ito_port/ItoPort/RationalGammaNormalization.lean",
+      "sha256": "153c8c397616463c1890cc573a5c34783be42d7d631f62233bf7a5b40365fbe3",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RationalGammaNormalization.normalization_124_45_bounds",
+      "module": "ItoPort.RationalGammaNormalization",
+      "source": "formalization/ito_port/ItoPort/RationalGammaNormalization.lean",
+      "sha256": "153c8c397616463c1890cc573a5c34783be42d7d631f62233bf7a5b40365fbe3",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RecurrentDensityGeometry.Density.M_strictMonoOn",
+      "module": "ItoPort.RecurrentDensityGeometry",
+      "source": "formalization/ito_port/ItoPort/RecurrentDensityGeometry.lean",
+      "sha256": "5dff38b2b83c31ee7e6d76e1452a4eaa9bc648e4e3ae84ca2bdfc6089e38987e",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RecurrentDensityGeometry.Density.M_tendsto_mean",
+      "module": "ItoPort.RecurrentDensityGeometry",
+      "source": "formalization/ito_port/ItoPort/RecurrentDensityGeometry.lean",
+      "sha256": "5dff38b2b83c31ee7e6d76e1452a4eaa9bc648e4e3ae84ca2bdfc6089e38987e",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RecurrentDensityGeometry.Density.P_div_q",
+      "module": "ItoPort.RecurrentDensityGeometry",
+      "source": "formalization/ito_port/ItoPort/RecurrentDensityGeometry.lean",
+      "sha256": "5dff38b2b83c31ee7e6d76e1452a4eaa9bc648e4e3ae84ca2bdfc6089e38987e",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RecurrentDensityGeometry.Density.exists_unique_pair_residual_zero",
+      "module": "ItoPort.RecurrentDensityGeometry",
+      "source": "formalization/ito_port/ItoPort/RecurrentDensityGeometry.lean",
+      "sha256": "5dff38b2b83c31ee7e6d76e1452a4eaa9bc648e4e3ae84ca2bdfc6089e38987e",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RecurrentDensityGeometry.Density.pair_zeros_ordered",
+      "module": "ItoPort.RecurrentDensityGeometry",
+      "source": "formalization/ito_port/ItoPort/RecurrentDensityGeometry.lean",
+      "sha256": "5dff38b2b83c31ee7e6d76e1452a4eaa9bc648e4e3ae84ca2bdfc6089e38987e",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RegenerativeVariationBound.partialRewardBound",
+      "module": "ItoPort.RegenerativeVariationBound",
+      "source": "formalization/ito_port/ItoPort/RegenerativeVariationBound.lean",
+      "sha256": "a3edfb4f6f2cd359e0a6f0ed6d472ee4df51bf0428eb141a7c30e61ff3a83e6e",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RegenerativeVariationRenewal.expected_reward_tendsto",
+      "module": "ItoPort.RegenerativeVariationRenewal",
+      "source": "formalization/ito_port/ItoPort/RegenerativeVariationRenewal.lean",
+      "sha256": "3e684f1f541f35ea5d79eb0833b7590ddd247b160927e6938a009bcf7d58f686",
+      "claim_ids": [
+        "U06",
+        "U20"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RelaxedFourThresholdCyclePath.lower_cycle_count",
+      "module": "ItoPort.RelaxedFourThresholdCyclePath",
+      "source": "formalization/ito_port/ItoPort/RelaxedFourThresholdCyclePath.lean",
+      "sha256": "5b030da7c9018071f07fb5d3dfbcf7185e35182ccbcb53b2022059ba0e0279da",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RelaxedFourThresholdCyclePath.mirror_lower_cycle_count",
+      "module": "ItoPort.RelaxedFourThresholdCyclePath",
+      "source": "formalization/ito_port/ItoPort/RelaxedFourThresholdCyclePath.lean",
+      "sha256": "5b030da7c9018071f07fb5d3dfbcf7185e35182ccbcb53b2022059ba0e0279da",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RelaxedFourThresholdCyclePath.mirror_upper_cycle_count",
+      "module": "ItoPort.RelaxedFourThresholdCyclePath",
+      "source": "formalization/ito_port/ItoPort/RelaxedFourThresholdCyclePath.lean",
+      "sha256": "5b030da7c9018071f07fb5d3dfbcf7185e35182ccbcb53b2022059ba0e0279da",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RelaxedFourThresholdCyclePath.upper_cycle_count",
+      "module": "ItoPort.RelaxedFourThresholdCyclePath",
+      "source": "formalization/ito_port/ItoPort/RelaxedFourThresholdCyclePath.lean",
+      "sha256": "5b030da7c9018071f07fb5d3dfbcf7185e35182ccbcb53b2022059ba0e0279da",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RelaxedPolicyShift.count_shift",
+      "module": "ItoPort.RelaxedPolicyShift",
+      "source": "formalization/ito_port/ItoPort/RelaxedPolicyShift.lean",
+      "sha256": "c2709c6d7dc81dce8c081ffb36f1cb174f9f4eed77671abeb8fb52c751d6334d",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RelaxedPolicyShift.primitive_shift",
+      "module": "ItoPort.RelaxedPolicyShift",
+      "source": "formalization/ito_port/ItoPort/RelaxedPolicyShift.lean",
+      "sha256": "c2709c6d7dc81dce8c081ffb36f1cb174f9f4eed77671abeb8fb52c751d6334d",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RelaxedPolicyShift.process_shift",
+      "module": "ItoPort.RelaxedPolicyShift",
+      "source": "formalization/ito_port/ItoPort/RelaxedPolicyShift.lean",
+      "sha256": "c2709c6d7dc81dce8c081ffb36f1cb174f9f4eed77671abeb8fb52c751d6334d",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RenewalCountLimit.iid_expected_count_div_tendsto",
+      "module": "ItoPort.RenewalCountLimit",
+      "source": "formalization/ito_port/ItoPort/RenewalCountLimit.lean",
+      "sha256": "13c3e19b304adb7d8e60caaf1f42e062754eed8863120ed7429c3059916b0366",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.RenewalDelayedCount.expected_count_div_tendsto",
+      "module": "ItoPort.RenewalDelayedCount",
+      "source": "formalization/ito_port/ItoPort/RenewalDelayedCount.lean",
+      "sha256": "1215c94cb96ec59bb06265b2ba184ffc9aadf5b573ef60771b3e6ca3eca6168d",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SequentialHoldingReward.integral_process_at_event",
+      "module": "ItoPort.SequentialHoldingReward",
+      "source": "formalization/ito_port/ItoPort/SequentialHoldingReward.lean",
+      "sha256": "0b310e7d53e1fd3c071bab211774ba0f5c93e7a47ac73e79bbd47149373fbdaf",
+      "claim_ids": [
+        "U06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalCycle.cycle_mean",
+      "module": "ItoPort.Shape124CanonicalCycle",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalCycle.lean",
+      "sha256": "4f33dd66c587acdc24829815808711572bba4e2c2b152106559800c747d0612f",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalCycle.entry_selects_upper",
+      "module": "ItoPort.Shape124CanonicalCycle",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalCycle.lean",
+      "sha256": "4f33dd66c587acdc24829815808711572bba4e2c2b152106559800c747d0612f",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalCycle.expected_duration_bounds",
+      "module": "ItoPort.Shape124CanonicalCycle",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalCycle.lean",
+      "sha256": "4f33dd66c587acdc24829815808711572bba4e2c2b152106559800c747d0612f",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalCycle.physical_policy_increment",
+      "module": "ItoPort.Shape124CanonicalCycle",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalCycle.lean",
+      "sha256": "4f33dd66c587acdc24829815808711572bba4e2c2b152106559800c747d0612f",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalCycle.policy_gain",
+      "module": "ItoPort.Shape124CanonicalCycle",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalCycle.lean",
+      "sha256": "4f33dd66c587acdc24829815808711572bba4e2c2b152106559800c747d0612f",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.high_contacts",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.high_maximum",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.high_pairGap",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.high_specification",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.low_contacts",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.low_maximum",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.low_pairGap",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124CanonicalTable.low_specification",
+      "module": "ItoPort.Shape124CanonicalTable",
+      "source": "formalization/ito_port/ItoPort/Shape124CanonicalTable.lean",
+      "sha256": "253a0ae9d7e8c1cdb1e8ecb318bd9e83f837d45c7b3e9b9376725ada2b011711",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124ContactStatistics.actual_cycle_statistics",
+      "module": "ItoPort.Shape124ContactStatistics",
+      "source": "formalization/ito_port/ItoPort/Shape124ContactStatistics.lean",
+      "sha256": "3ac3c4867e502c5b0a11c3bfee642b7a595ffd208d057fd457f828378f923bf0",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124ContactStatistics.actual_optimizers_with_leverages",
+      "module": "ItoPort.Shape124ContactStatistics",
+      "source": "formalization/ito_port/ItoPort/Shape124ContactStatistics.lean",
+      "sha256": "3ac3c4867e502c5b0a11c3bfee642b7a595ffd208d057fd457f828378f923bf0",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124ContactStatistics.contact_statistics",
+      "module": "ItoPort.Shape124ContactStatistics",
+      "source": "formalization/ito_port/ItoPort/Shape124ContactStatistics.lean",
+      "sha256": "3ac3c4867e502c5b0a11c3bfee642b7a595ffd208d057fd457f828378f923bf0",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124LowPremiumControl.outer_region",
+      "module": "ItoPort.Shape124LowPremiumControl",
+      "source": "formalization/ito_port/ItoPort/Shape124LowPremiumControl.lean",
+      "sha256": "2a8dbf05423c0fd5b8ef75c88e78b4d6d03e0a00bb34b033a7a4c3dc6db7c23c",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124LowPremiumControl.physical_deletion_eq_zero",
+      "module": "ItoPort.Shape124LowPremiumControl",
+      "source": "formalization/ito_port/ItoPort/Shape124LowPremiumControl.lean",
+      "sha256": "2a8dbf05423c0fd5b8ef75c88e78b4d6d03e0a00bb34b033a7a4c3dc6db7c23c",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124LowPremiumControl.value_eq_outer",
+      "module": "ItoPort.Shape124LowPremiumControl",
+      "source": "formalization/ito_port/ItoPort/Shape124LowPremiumControl.lean",
+      "sha256": "2a8dbf05423c0fd5b8ef75c88e78b4d6d03e0a00bb34b033a7a4c3dc6db7c23c",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalControl.adjacent_gap",
+      "module": "ItoPort.Shape124NominalControl",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalControl.lean",
+      "sha256": "bff062a9ff57c052cbafdd39420c6bf2cf39845e68027a13ad57315732d4ba90",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalControl.attained",
+      "module": "ItoPort.Shape124NominalControl",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalControl.lean",
+      "sha256": "bff062a9ff57c052cbafdd39420c6bf2cf39845e68027a13ad57315732d4ba90",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalControl.physical_deletion_bounds",
+      "module": "ItoPort.Shape124NominalControl",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalControl.lean",
+      "sha256": "bff062a9ff57c052cbafdd39420c6bf2cf39845e68027a13ad57315732d4ba90",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalControl.value_bounds",
+      "module": "ItoPort.Shape124NominalControl",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalControl.lean",
+      "sha256": "bff062a9ff57c052cbafdd39420c6bf2cf39845e68027a13ad57315732d4ba90",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalMargins.adjacent_bands_contain",
+      "module": "ItoPort.Shape124NominalMargins",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalMargins.lean",
+      "sha256": "97f82166513a85548cb401a64976b18eaa4689f5673c4f8fbab8c5882a56279b",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalMargins.exists_calibrated_with_margins",
+      "module": "ItoPort.Shape124NominalMargins",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalMargins.lean",
+      "sha256": "97f82166513a85548cb401a64976b18eaa4689f5673c4f8fbab8c5882a56279b",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalPairValues.adjacentSum_le",
+      "module": "ItoPort.Shape124NominalPairValues",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalPairValues.lean",
+      "sha256": "4079e975d01d843c2b2b06e6c4436d1a6ae2fb7215290859a1da99078cd52106",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalPairValues.pair12_value_bounds",
+      "module": "ItoPort.Shape124NominalPairValues",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalPairValues.lean",
+      "sha256": "4079e975d01d843c2b2b06e6c4436d1a6ae2fb7215290859a1da99078cd52106",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalPairValues.pair13_value_bounds",
+      "module": "ItoPort.Shape124NominalPairValues",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalPairValues.lean",
+      "sha256": "4079e975d01d843c2b2b06e6c4436d1a6ae2fb7215290859a1da99078cd52106",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalPairValues.pair23_value_bounds",
+      "module": "ItoPort.Shape124NominalPairValues",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalPairValues.lean",
+      "sha256": "4079e975d01d843c2b2b06e6c4436d1a6ae2fb7215290859a1da99078cd52106",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalPairs.pair12_tube",
+      "module": "ItoPort.Shape124NominalPairs",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalPairs.lean",
+      "sha256": "38124f59ecac9be7929827bd1bb195c7628cabcc71e9337c0e1bd74c5544e0ff",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalPairs.pair13_tube",
+      "module": "ItoPort.Shape124NominalPairs",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalPairs.lean",
+      "sha256": "38124f59ecac9be7929827bd1bb195c7628cabcc71e9337c0e1bd74c5544e0ff",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124NominalPairs.pair23_tube",
+      "module": "ItoPort.Shape124NominalPairs",
+      "source": "formalization/ito_port/ItoPort/Shape124NominalPairs.lean",
+      "sha256": "38124f59ecac9be7929827bd1bb195c7628cabcc71e9337c0e1bd74c5544e0ff",
+      "claim_ids": [
+        "V05"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124PreciseContact.actual_cycle_rounding",
+      "module": "ItoPort.Shape124PreciseContact",
+      "source": "formalization/ito_port/ItoPort/Shape124PreciseContact.lean",
+      "sha256": "e1679b477d2d753ad666e8f9dc1425de0a9e9104c9756c045b6b7116cd2957e0",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124PreciseContact.contact_rounding",
+      "module": "ItoPort.Shape124PreciseContact",
+      "source": "formalization/ito_port/ItoPort/Shape124PreciseContact.lean",
+      "sha256": "e1679b477d2d753ad666e8f9dc1425de0a9e9104c9756c045b6b7116cd2957e0",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124PreciseContact.premium_mem",
+      "module": "ItoPort.Shape124PreciseContact",
+      "source": "formalization/ito_port/ItoPort/Shape124PreciseContact.lean",
+      "sha256": "e1679b477d2d753ad666e8f9dc1425de0a9e9104c9756c045b6b7116cd2957e0",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.Shape124PreciseContact.printed_point_rounding",
+      "module": "ItoPort.Shape124PreciseContact",
+      "source": "formalization/ito_port/ItoPort/Shape124PreciseContact.lean",
+      "sha256": "e1679b477d2d753ad666e8f9dc1425de0a9e9104c9756c045b6b7116cd2957e0",
+      "claim_ids": [
+        "V08"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoBandTouch.existsUnique_actual_touch",
+      "module": "ItoPort.ShapeTwoBandTouch",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoBandTouch.lean",
+      "sha256": "000cee7bafe6c04d2ac9069ae607c2f6c4661488cca13efa07040cde6fab4394",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoGlobalOptimality.adjacent_optimal_iff",
+      "module": "ItoPort.ShapeTwoGlobalOptimality",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoGlobalOptimality.lean",
+      "sha256": "1842f3d70e9374e039145744b9e9663550e3b61dd39fb623427dbef88c3a589a",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoGlobalOptimality.classification",
+      "module": "ItoPort.ShapeTwoGlobalOptimality",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoGlobalOptimality.lean",
+      "sha256": "1842f3d70e9374e039145744b9e9663550e3b61dd39fb623427dbef88c3a589a",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoGlobalOptimality.contactCost_precise",
+      "module": "ItoPort.ShapeTwoGlobalOptimality",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoGlobalOptimality.lean",
+      "sha256": "1842f3d70e9374e039145744b9e9663550e3b61dd39fb623427dbef88c3a589a",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoGlobalOptimality.exists_unique_global_transition",
+      "module": "ItoPort.ShapeTwoGlobalOptimality",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoGlobalOptimality.lean",
+      "sha256": "1842f3d70e9374e039145744b9e9663550e3b61dd39fb623427dbef88c3a589a",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoGlobalOptimality.first_band_touch",
+      "module": "ItoPort.ShapeTwoGlobalOptimality",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoGlobalOptimality.lean",
+      "sha256": "1842f3d70e9374e039145744b9e9663550e3b61dd39fb623427dbef88c3a589a",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoNNOverlapCover.adjacent_optimal_ae_driver",
+      "module": "ItoPort.ShapeTwoNNOverlapCover",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoNNOverlapCover.lean",
+      "sha256": "65c541c670e842ba90e3bd9896ba9a9b37af2e6723c53f7e14862c2ff7b90b7f",
+      "claim_ids": [
+        "N11"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoSuccessorControl.adjacent_value_and_strict_gap",
+      "module": "ItoPort.ShapeTwoSuccessorControl",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoSuccessorControl.lean",
+      "sha256": "619efde429729ac22b347e23084e1a4e77b0296009c04dfcb45e541f85a0bca9",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoSuccessorControl.value_and_named_attainment",
+      "module": "ItoPort.ShapeTwoSuccessorControl",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoSuccessorControl.lean",
+      "sha256": "619efde429729ac22b347e23084e1a4e77b0296009c04dfcb45e541f85a0bca9",
+      "claim_ids": [
+        "N11",
+        "V07"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShapeTwoZeroAnchor.adjacent_optimal_ae_driver",
+      "module": "ItoPort.ShapeTwoZeroAnchor",
+      "source": "formalization/ito_port/ItoPort/ShapeTwoZeroAnchor.lean",
+      "sha256": "e85fb1d9e04caf8b18f64bde1faaf282c9f3ca1593f1454777b9928de6488256",
+      "claim_ids": [
+        "N11"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ShiftedCompatibleUpper.outer_region_ae_driver",
+      "module": "ItoPort.ShiftedCompatibleUpper",
+      "source": "formalization/ito_port/ItoPort/ShiftedCompatibleUpper.lean",
+      "sha256": "cce46792abe0a615b4ec49d20bd22731fe4d0298758f351625c8a530bb8b49e5",
+      "claim_ids": [
+        "V06"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaEndpoints.crossing_tendsto_zero",
+      "module": "ItoPort.SigmaEndpoints",
+      "source": "formalization/ito_port/ItoPort/SigmaEndpoints.lean",
+      "sha256": "ecff2ff796941cd0fe1ce1cf297344c38b1af33251f52457b00c712ba5489179",
+      "claim_ids": [
+        "U12"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaEndpoints.sigma_bijOn",
+      "module": "ItoPort.SigmaEndpoints",
+      "source": "formalization/ito_port/ItoPort/SigmaEndpoints.lean",
+      "sha256": "ecff2ff796941cd0fe1ce1cf297344c38b1af33251f52457b00c712ba5489179",
+      "claim_ids": [
+        "U12"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaEndpoints.sigma_second_tendsto_zero",
+      "module": "ItoPort.SigmaEndpoints",
+      "source": "formalization/ito_port/ItoPort/SigmaEndpoints.lean",
+      "sha256": "ecff2ff796941cd0fe1ce1cf297344c38b1af33251f52457b00c712ba5489179",
+      "claim_ids": [
+        "U12"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaImproperIntegral.crossing_log_bound",
+      "module": "ItoPort.SigmaImproperIntegral",
+      "source": "formalization/ito_port/ItoPort/SigmaImproperIntegral.lean",
+      "sha256": "16eb723049c02b6510f599b2b55951b097be594d47b298f25f88e152a1aff4ea",
+      "claim_ids": [
+        "U13"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaImproperIntegral.sigma_improper_tendsto",
+      "module": "ItoPort.SigmaImproperIntegral",
+      "source": "formalization/ito_port/ItoPort/SigmaImproperIntegral.lean",
+      "sha256": "16eb723049c02b6510f599b2b55951b097be594d47b298f25f88e152a1aff4ea",
+      "claim_ids": [
+        "U13"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaImproperIntegral.sigma_intervalIntegrable",
+      "module": "ItoPort.SigmaImproperIntegral",
+      "source": "formalization/ito_port/ItoPort/SigmaImproperIntegral.lean",
+      "sha256": "16eb723049c02b6510f599b2b55951b097be594d47b298f25f88e152a1aff4ea",
+      "claim_ids": [
+        "U13"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaImproperIntegral.sigma_log_bound",
+      "module": "ItoPort.SigmaImproperIntegral",
+      "source": "formalization/ito_port/ItoPort/SigmaImproperIntegral.lean",
+      "sha256": "16eb723049c02b6510f599b2b55951b097be594d47b298f25f88e152a1aff4ea",
+      "claim_ids": [
+        "U13"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaImproperIntegral.theta_exp_lower_paper",
+      "module": "ItoPort.SigmaImproperIntegral",
+      "source": "formalization/ito_port/ItoPort/SigmaImproperIntegral.lean",
+      "sha256": "16eb723049c02b6510f599b2b55951b097be594d47b298f25f88e152a1aff4ea",
+      "claim_ids": [
+        "U13"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaSmooth.crossing_contDiffOn",
+      "module": "ItoPort.SigmaSmooth",
+      "source": "formalization/ito_port/ItoPort/SigmaSmooth.lean",
+      "sha256": "3165917d2c3a31bc0b974dd84462b4b5a4763f05a421a4a81f286a72c029db19",
+      "claim_ids": [
+        "U12"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.SigmaSmooth.sigma_contDiffOn",
+      "module": "ItoPort.SigmaSmooth",
+      "source": "formalization/ito_port/ItoPort/SigmaSmooth.lean",
+      "sha256": "3165917d2c3a31bc0b974dd84462b4b5a4763f05a421a4a81f286a72c029db19",
+      "claim_ids": [
+        "U12"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.StoppedL2Limit.memLp_and_centered",
+      "module": "ItoPort.StoppedL2Limit",
+      "source": "formalization/ito_port/ItoPort/StoppedL2Limit.lean",
+      "sha256": "dae678084a578a84b04948a0feedcde66384de83c84d71aa4fa0582ceaaa420b",
+      "claim_ids": [],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaAllDerivatives.iteratedDeriv_eq_integral",
+      "module": "ItoPort.ThetaAllDerivatives",
+      "source": "formalization/ito_port/ItoPort/ThetaAllDerivatives.lean",
+      "sha256": "9a8365b1b4117779315cd0a7a08d4c968675757d997e2f2ac1633bf789becf26",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaAllDerivatives.iteratedDeriv_pos",
+      "module": "ItoPort.ThetaAllDerivatives",
+      "source": "formalization/ito_port/ItoPort/ThetaAllDerivatives.lean",
+      "sha256": "9a8365b1b4117779315cd0a7a08d4c968675757d997e2f2ac1633bf789becf26",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaAllDerivatives.theta_contDiff",
+      "module": "ItoPort.ThetaAllDerivatives",
+      "source": "formalization/ito_port/ItoPort/ThetaAllDerivatives.lean",
+      "sha256": "9a8365b1b4117779315cd0a7a08d4c968675757d997e2f2ac1633bf789becf26",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaAllDerivatives.theta_tendsto_atTop",
+      "module": "ItoPort.ThetaAllDerivatives",
+      "source": "formalization/ito_port/ItoPort/ThetaAllDerivatives.lean",
+      "sha256": "9a8365b1b4117779315cd0a7a08d4c968675757d997e2f2ac1633bf789becf26",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaHypergeometric.gamma_ratio_eq_hypergeometric",
+      "module": "ItoPort.ThetaHypergeometric",
+      "source": "formalization/ito_port/ItoPort/ThetaHypergeometric.lean",
+      "sha256": "8c8074e740fc6283a8d8d58b974abc5ed9112740590da6651065737757aff4f2",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaHypergeometric.hypergeometric_radius",
+      "module": "ItoPort.ThetaHypergeometric",
+      "source": "formalization/ito_port/ItoPort/ThetaHypergeometric.lean",
+      "sha256": "8c8074e740fc6283a8d8d58b974abc5ed9112740590da6651065737757aff4f2",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaHypergeometric.theta_eq_gamma_mul_regularizedHGFun",
+      "module": "ItoPort.ThetaHypergeometric",
+      "source": "formalization/ito_port/ItoPort/ThetaHypergeometric.lean",
+      "sha256": "8c8074e740fc6283a8d8d58b974abc5ed9112740590da6651065737757aff4f2",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThetaHypergeometric.theta_hasSum",
+      "module": "ItoPort.ThetaHypergeometric",
+      "source": "formalization/ito_port/ItoPort/ThetaHypergeometric.lean",
+      "sha256": "8c8074e740fc6283a8d8d58b974abc5ed9112740590da6651065737757aff4f2",
+      "claim_ids": [
+        "N19"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThreeLevelStochasticExample.all_pairs_inactive_full_active",
+      "module": "ItoPort.ThreeLevelStochasticExample",
+      "source": "formalization/ito_port/ItoPort/ThreeLevelStochasticExample.lean",
+      "sha256": "dbccef8456746b7ca24ac84777f0f9d8a6fcbe85147a72319f9f7dadfc6f3fb6",
+      "claim_ids": [
+        "N04",
+        "V01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThreeLevelStochasticExample.increment_not_submodular",
+      "module": "ItoPort.ThreeLevelStochasticExample",
+      "source": "formalization/ito_port/ItoPort/ThreeLevelStochasticExample.lean",
+      "sha256": "dbccef8456746b7ca24ac84777f0f9d8a6fcbe85147a72319f9f7dadfc6f3fb6",
+      "claim_ids": [
+        "N04",
+        "V01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThreeLevelStochasticExample.policy_gain_enclosure",
+      "module": "ItoPort.ThreeLevelStochasticExample",
+      "source": "formalization/ito_port/ItoPort/ThreeLevelStochasticExample.lean",
+      "sha256": "dbccef8456746b7ca24ac84777f0f9d8a6fcbe85147a72319f9f7dadfc6f3fb6",
+      "claim_ids": [
+        "N04",
+        "V01"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    },
+    {
+      "api": "ItoPort.ThreeLevelStochasticExample.policy_gain_gt_printed",
+      "module": "ItoPort.ThreeLevelStochasticExample",
+      "source": "formalization/ito_port/ItoPort/ThreeLevelStochasticExample.lean",
+      "sha256": "dbccef8456746b7ca24ac84777f0f9d8a6fcbe85147a72319f9f7dadfc6f3fb6",
+      "claim_ids": [
+        "N04"
+      ],
+      "historical_target_status": "owner_target_PASS_frozen; aggregate_pending",
+      "status": "aggregate_verified"
+    }
+  ],
+  "pending_expected_apis": [],
+  "pending_families_without_final_api": []
+}

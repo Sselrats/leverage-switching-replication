@@ -1,0 +1,1177 @@
+{
+  "scope": "Predictable L2 Ito integration, continuous local martingales, small-horizon Lipschitz SDE fixed points, and proved bounded-factor/time-locality subsets; separate Lean 4.34 port",
+  "date": "2026-10-01",
+  "projects": {
+    "MathFin": {
+      "url": "https://github.com/formal-applied-math/formal-mathfin",
+      "commit": "3559d7afc6f708f03dca11a4f36fd8894f06f166",
+      "license": "Apache-2.0",
+      "license_file": "third_party/MathFin/LICENSE"
+    },
+    "BrownianMotion": {
+      "url": "https://github.com/RemyDegenne/brownian-motion",
+      "commit": "314f04a34ff75e18fd383917ae7fe7d77beb1b6f",
+      "license": "Apache-2.0",
+      "license_file": "third_party/BrownianMotion/LICENSE"
+    },
+    "KolmogorovExtension4": {
+      "url": "https://github.com/RemyDegenne/kolmogorov_extension4",
+      "commit": "7d76e184c3d2138a2741baf923b57e9a01b9cf25",
+      "license": "Apache-2.0",
+      "license_file": "third_party/KolmogorovExtension4/LICENSE"
+    }
+  },
+  "files": {
+    "BrownianMotion/Auxiliary/Adapted.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Adapted.lean",
+      "upstream_sha256": "79d1d7fff2272c9f7ce7b148ef992559ba6e748ed394459b4f6e6e6904ff5faa",
+      "ported_sha256": "7878f6b084d143ffe9e4a181d08aab8413444ef070e001860485065835429b43",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/Algebra.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Algebra.lean",
+      "upstream_sha256": "ff7a39360ac8213105b113f9c1dbd761b45e8ed3cad2f8d65af7c8c4f30a40da",
+      "changes": [
+        "Reuse Set.indicator_apply_apply now supplied by pinned mathlib."
+      ],
+      "ported_sha256": "8e46f795b67b332685220544b8c4c824dcf55768e454a65f68e627fbe91b953c",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/Auxiliary/Analysis.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Analysis.lean",
+      "upstream_sha256": "2e1cd784cd7502d3cb372d23c55c7ff110088b933d5a5b08a11d0b19896d7ffe",
+      "ported_sha256": "f85d754333640c3c1a42d771b9eff9d0d321767e55c47d48e465e49cc1b0205e",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Updated deprecated if_pos/if_neg/dif_pos/dif_neg proof lemma names to ite/dite equality APIs.",
+        "Updated lpNorm_congr for the current unconditional lpNorm definition via eLpNorm_congr_ae."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/ContinuousBilinForm.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/ContinuousBilinForm.lean",
+      "upstream_sha256": "6a2092c753f4236b1199eb1ac422c195ba053b18958e38ecd9677f49d4e5fd91",
+      "changes": [],
+      "ported_sha256": "6a2092c753f4236b1199eb1ac422c195ba053b18958e38ecd9677f49d4e5fd91"
+    },
+    "BrownianMotion/Auxiliary/DenseCountable.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/DenseCountable.lean",
+      "upstream_sha256": "a80476377e6c0e2b573816f728db930ccbd8bc2469709ea3b7f03615474c8b58",
+      "changes": [],
+      "ported_sha256": "a80476377e6c0e2b573816f728db930ccbd8bc2469709ea3b7f03615474c8b58"
+    },
+    "BrownianMotion/Auxiliary/ENNReal.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/ENNReal.lean",
+      "upstream_sha256": "45e32bb046b5e29dc428795644c1e24bdfb22f46d1b7a53d71a0db823caebd10",
+      "changes": [],
+      "ported_sha256": "45e32bb046b5e29dc428795644c1e24bdfb22f46d1b7a53d71a0db823caebd10"
+    },
+    "BrownianMotion/Auxiliary/Filtration.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Filtration.lean",
+      "upstream_sha256": "42fdbab526514d1b7cf81797f79c3ee3b3e41f4114047313eef30afb28075f13",
+      "ported_sha256": "604057e3b1e24872f76e2acf1d2040a85bf4cacdeff74fed5b6cc70866d37ad6",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/FiniteInf.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/FiniteInf.lean",
+      "upstream_sha256": "5731080f16cb712effaffa72739ff36d4a4835f9385e5bbb8e06d88c6617425d",
+      "changes": [],
+      "ported_sha256": "5731080f16cb712effaffa72739ff36d4a4835f9385e5bbb8e06d88c6617425d"
+    },
+    "BrownianMotion/Auxiliary/HasLaw.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/HasLaw.lean",
+      "upstream_sha256": "8990633ee9f46231cad43abc0b9db39c45a30c53b7d6b27e4020badf160b6a3a",
+      "changes": [
+        "Reuse ProbabilityTheory.hasLaw_map now supplied by pinned mathlib."
+      ],
+      "ported_sha256": "7ffa87d2b794c23ea2031f636a23f4697631262de0f06fc50d80ca3b6149c985",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/Auxiliary/Indistinguishable.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Indistinguishable.lean",
+      "upstream_sha256": "c9fd45be312983cd78cecc9739ee00030bf864e2915aa5c818dcdbf9e4e3b7b0",
+      "changes": [],
+      "ported_sha256": "c9fd45be312983cd78cecc9739ee00030bf864e2915aa5c818dcdbf9e4e3b7b0"
+    },
+    "BrownianMotion/Auxiliary/IsStoppingTime.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/IsStoppingTime.lean",
+      "upstream_sha256": "0321baa14b4854cca145b670feb7f4b8eee949fe929fd575d2158f27c96c2b15",
+      "ported_sha256": "b9d8b457852ee1a186387b74231aeef751a284c2700e7178e583346c54a52ac5",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/Jensen.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Jensen.lean",
+      "upstream_sha256": "db25e62e2300e0393773aa4fb8e5046ad1ba61b7b539da24aa9fd543fda4f106",
+      "ported_sha256": "910438738ee2332bc04b08f02507560740586fda749dee53a7fb749137472265",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Adapted MemLp proofs to its current eLpNorm-finiteness definition and derived measurability API.",
+        "Adapted the completed conditional-expectation uniform-integrability proof to current ENNReal cutoffs, including the infinite-cutoff case; proof pattern follows pinned mathlib Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.lean Integrable.uniformIntegrable_condExp, generalized using strongly-measurable norm sets without adding hypotheses."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/LimitProcess.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/LimitProcess.lean",
+      "upstream_sha256": "fb714deff4f676368a11f4aec3b597768daa6900fbb72645676c614bafe92cf9",
+      "ported_sha256": "ce5c85b417ac83944c82b50ecdc557abdbff59183ae31b2997bf25d3540bcbba",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Updated deprecated if_pos/if_neg/dif_pos/dif_neg proof lemma names to ite/dite equality APIs.",
+        "Updated the scalar-limit proof to the current Tendsto.const_smul simplification and removed discharged conversion goals."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/LinearAlgebra.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/LinearAlgebra.lean",
+      "upstream_sha256": "9d01184f8cbf9b79e29a7fa28f0ddd73c2d5dc3cbda690a02a7fd90ea7594a64",
+      "changes": [],
+      "ported_sha256": "9d01184f8cbf9b79e29a7fa28f0ddd73c2d5dc3cbda690a02a7fd90ea7594a64"
+    },
+    "BrownianMotion/Auxiliary/Martingale.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Martingale.lean",
+      "upstream_sha256": "8a1687959b082e9ff517300154cc5cb538e5b89c4fa717faea8e9c0cdbdb72c7",
+      "ported_sha256": "3e7f8a5e733f0310cb41283d77344cd4719be16e352a5d4a04fa04008c87fbe2",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/MeanInequalities.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/MeanInequalities.lean",
+      "upstream_sha256": "396701f3112dea060898d6e5c3e979786f0f541618e22f290118251b00b2106e",
+      "changes": [],
+      "ported_sha256": "396701f3112dea060898d6e5c3e979786f0f541618e22f290118251b00b2106e"
+    },
+    "BrownianMotion/Auxiliary/MeasureTheory.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/MeasureTheory.lean",
+      "upstream_sha256": "6792d2d55e8d05aa83b0faadd256092129bf834c64c483c76d74af9b7ea46f94",
+      "changes": [],
+      "ported_sha256": "6792d2d55e8d05aa83b0faadd256092129bf834c64c483c76d74af9b7ea46f94"
+    },
+    "BrownianMotion/Auxiliary/Metric.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Metric.lean",
+      "upstream_sha256": "13f5040961175788f8631ba4551a00ef4671a0c172ba85f145c57b025f7b7d9e",
+      "changes": [],
+      "ported_sha256": "13f5040961175788f8631ba4551a00ef4671a0c172ba85f145c57b025f7b7d9e"
+    },
+    "BrownianMotion/Auxiliary/NNReal.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/NNReal.lean",
+      "upstream_sha256": "92dbb17acfc90d8544d9021074814bbba164de8c85b4796603a261237bd87336",
+      "changes": [
+        "Use the renamed Mathlib.Basic.NNReal.Basic import."
+      ],
+      "ported_sha256": "9974328cc1b95a7f7cde30bc3f71486c47b6eca18d486ec4f0ecee6e99bc811b",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/Auxiliary/Nat.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Nat.lean",
+      "upstream_sha256": "637f1fa12fb1cd584ce886f06b9a5167b5a7e96415740112e0ed60157916be10",
+      "changes": [],
+      "ported_sha256": "637f1fa12fb1cd584ce886f06b9a5167b5a7e96415740112e0ed60157916be10"
+    },
+    "BrownianMotion/Auxiliary/StoppedProcess.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/StoppedProcess.lean",
+      "upstream_sha256": "7971e977fe2c8d28dfa6e23bdac8ff7104925ffd7361873b36d19359eed66c47",
+      "changes": [],
+      "ported_sha256": "7971e977fe2c8d28dfa6e23bdac8ff7104925ffd7361873b36d19359eed66c47"
+    },
+    "BrownianMotion/Auxiliary/StoppedValue.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/StoppedValue.lean",
+      "upstream_sha256": "385c44365cfad552d4e82d1b4ef45baf1c554010556890af0d3e0d2e7f9ad052",
+      "ported_sha256": "6f5704047ac94fbd71f2796dd5c45400973e1e51825def204c4ca76c72bb5df8",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Updated deprecated if_pos/if_neg/dif_pos/dif_neg proof lemma names to ite/dite equality APIs."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/StronglyMeasurablePath.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/StronglyMeasurablePath.lean",
+      "upstream_sha256": "627b70bb8e3a6253e93b0b08d677057479d66ec7a3bf513805b9aa8883e8b5fa",
+      "ported_sha256": "c0561753dc4005dc79a5d620420d3c217d64f9ad430d28b789e1da16c12db281",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/Auxiliary/Topology.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Auxiliary/Topology.lean",
+      "upstream_sha256": "ce23e4180f97416196f30f05f52756ecc46c99737ec9bb674c9ed3f16014e2b6",
+      "changes": [
+        "Replace letI with let in proposition proofs for the new style linter."
+      ],
+      "ported_sha256": "7a3f7e5c0118174166ca2f182b8882da0850513ab51d5a32c70e125f7d39cbb6",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/Continuity/Chaining.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Continuity/Chaining.lean",
+      "upstream_sha256": "705bf609ae98ad8227985830f9f50fdfef86a01cdc0c925142bbcca4507a047b",
+      "changes": [
+        "Update deprecated conditional rewrite names; adapt convert goals and make supremum witnesses explicit."
+      ],
+      "ported_sha256": "8c42eaff403b41c611b3f9caf78edb57847ec92b73c86d3352a588558f2f2d38",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/Continuity/CoveringNumber.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Continuity/CoveringNumber.lean",
+      "upstream_sha256": "0a066df0cd9ef5fd55f453578de9866672baea986d65ea86f2fdc4d18e4867ea",
+      "changes": [],
+      "ported_sha256": "0a066df0cd9ef5fd55f453578de9866672baea986d65ea86f2fdc4d18e4867ea"
+    },
+    "BrownianMotion/Continuity/HasBoundedInternalCoveringNumber.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Continuity/HasBoundedInternalCoveringNumber.lean",
+      "upstream_sha256": "15f6f69cf00a294c826ccef692e3eaa43a4f9261031609f3d23c1ca443171d3a",
+      "changes": [],
+      "ported_sha256": "15f6f69cf00a294c826ccef692e3eaa43a4f9261031609f3d23c1ca443171d3a"
+    },
+    "BrownianMotion/Continuity/IsKolmogorovProcess.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Continuity/IsKolmogorovProcess.lean",
+      "upstream_sha256": "e2ab3360724b02661981dc8d46164ed943d52fbf96b85b5586481077bf90b02f",
+      "changes": [],
+      "ported_sha256": "e2ab3360724b02661981dc8d46164ed943d52fbf96b85b5586481077bf90b02f"
+    },
+    "BrownianMotion/Continuity/KolmogorovChentsov.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Continuity/KolmogorovChentsov.lean",
+      "upstream_sha256": "0814a0012d92a1c80ac8681247c106ef6604bffd747b26bb54010d4144283c5b",
+      "changes": [
+        "Make ambient subtype distance arguments explicit; update deprecated conditional rewrite names."
+      ],
+      "ported_sha256": "f74ffc0db29c27d31235136053eeb6ac81c3343c58b17cc8fdf946554a0c07b1",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/Continuity/KolmogorovChentsovInequality.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Continuity/KolmogorovChentsovInequality.lean",
+      "upstream_sha256": "0b3a8d9ecaea562ff2a39d4a5a50ba0177cad1934c864ca1904d4dec7b17b2a7",
+      "changes": [],
+      "ported_sha256": "0b3a8d9ecaea562ff2a39d4a5a50ba0177cad1934c864ca1904d4dec7b17b2a7"
+    },
+    "BrownianMotion/Continuity/LimitModification.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Continuity/LimitModification.lean",
+      "upstream_sha256": "971828f61f311578c0a88233e82504ea7838cdc818bb50a00f26678c0c97868e",
+      "changes": [],
+      "ported_sha256": "971828f61f311578c0a88233e82504ea7838cdc818bb50a00f26678c0c97868e"
+    },
+    "BrownianMotion/Gaussian/BrownianMotion.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Gaussian/BrownianMotion.lean",
+      "upstream_sha256": "19c7759e0cbc4959a77bc8db9c2fccb0aa84f6740362a874645cf80293922a19",
+      "changes": [
+        "Reuse upstream Gaussian-process independent-increments theorem and increment construction; the old incrementsToRestrict_increments_ofFin'_ae_eq_restrict helper API is not retained.",
+        "Adapt measurable function API and make ambient sigma-algebra and time type explicit; update deprecated names and line wrapping."
+      ],
+      "ported_sha256": "99e62b27e12a4ea17d3cb4c5f25e51e1ad8b0b3790b4a622c974f4c1c2b339bf",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/Gaussian/CovMatrix.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Gaussian/CovMatrix.lean",
+      "upstream_sha256": "89ec93a4bbf3671bc6eb34803c1000777ec00a600732b878d4623cd0457d7ea8",
+      "changes": [],
+      "ported_sha256": "89ec93a4bbf3671bc6eb34803c1000777ec00a600732b878d4623cd0457d7ea8"
+    },
+    "BrownianMotion/Gaussian/Gaussian.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Gaussian/Gaussian.lean",
+      "upstream_sha256": "7970de8c7bceb385a286a4dc9b5ddbf377102fdd9943c68baf852a12b66f7a64",
+      "changes": [],
+      "ported_sha256": "7970de8c7bceb385a286a4dc9b5ddbf377102fdd9943c68baf852a12b66f7a64"
+    },
+    "BrownianMotion/Gaussian/GaussianProcess.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Gaussian/GaussianProcess.lean",
+      "upstream_sha256": "0a51f1274533938eb90b61d2f038ce6edf1fe5000f883cfbae45542eda123dfe",
+      "changes": [],
+      "ported_sha256": "0a51f1274533938eb90b61d2f038ce6edf1fe5000f883cfbae45542eda123dfe"
+    },
+    "BrownianMotion/Gaussian/Moment.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Gaussian/Moment.lean",
+      "upstream_sha256": "1ec420407465231b2bdee35a8923b5786c22336ca4c7efcf07cef05eab9fbb3c",
+      "changes": [],
+      "ported_sha256": "1ec420407465231b2bdee35a8923b5786c22336ca4c7efcf07cef05eab9fbb3c"
+    },
+    "BrownianMotion/Gaussian/ProjectiveLimit.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Gaussian/ProjectiveLimit.lean",
+      "upstream_sha256": "0383e10ef62ec0f3aaff30cfd64ec9a90c1ab78fbb64f7f23668d693e8e97840",
+      "changes": [],
+      "ported_sha256": "0383e10ef62ec0f3aaff30cfd64ec9a90c1ab78fbb64f7f23668d693e8e97840"
+    },
+    "BrownianMotion/Gaussian/StochasticProcesses.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/Gaussian/StochasticProcesses.lean",
+      "upstream_sha256": "c5fc98b72eb3044fe49add5b47ce10ec8a9aeb1e47aa11aa32a91a2e0c393f81",
+      "changes": [],
+      "ported_sha256": "c5fc98b72eb3044fe49add5b47ce10ec8a9aeb1e47aa11aa32a91a2e0c393f81"
+    },
+    "BrownianMotion/StochasticIntegral/ApproxSeq.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/ApproxSeq.lean",
+      "upstream_sha256": "4ad2ae12467f28431e67c024ece07dc8dfdbd5a201f015a2b1a0ebd0b1ccd06e",
+      "ported_sha256": "5906b01c2460660485d539467fdb44b3807fdd0d4a5a3e6ad90a640fb6d6c5d2",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Use UniformIntegrable.unifIntegrable instead of the old nested projection; removed obsolete measurability arguments from tendstoInMeasure_of_tendsto_eLpNorm."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/StochasticIntegral/Cadlag.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/Cadlag.lean",
+      "upstream_sha256": "b82b52211c6ee33436a0b26cd4aa81e54aa8b9c5a7eacca295576f767e1ff16b",
+      "changes": [
+        "Use upstream equivalent IsRightContinuous and IsCadlag definitions and closure lemmas; retain old projection names as compatibility lemmas and local boundedness alias."
+      ],
+      "ported_sha256": "3c12111167f4390b8aaa83f1c237fcc81f0fa50475b8b7488ff8cf6ecf58721e",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/StochasticIntegral/DoobLp.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/DoobLp.lean",
+      "upstream_sha256": "9928b2d502d3cbd7f9774e12eb7936be3e09ff392d0f10765bd6c250dece569c",
+      "ported_sha256": "7262e58205b1a7c13746dfdfef28552d6aa4b86a91b4420562b08bfc6623946e",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Omitted declarations with incomplete proof bodies or dependencies, unused by retained target proofs; exact API inventory is in omitted_apis.",
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Updated AddLeftCancelMonoid.add_eq_zero to the current add_eq_zero theorem and removed no-op change tactics."
+      ],
+      "omitted_apis": [
+        "ProbabilityTheory.integral_iSup_le_norm_rpow_le",
+        "ProbabilityTheory.integral_iSup_norm_rpow_le"
+      ],
+      "omission_details": [
+        {
+          "name": "ProbabilityTheory.integral_iSup_le_norm_rpow_le",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        },
+        {
+          "name": "ProbabilityTheory.integral_iSup_norm_rpow_le",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        }
+      ]
+    },
+    "BrownianMotion/StochasticIntegral/L2M.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/L2M.lean",
+      "upstream_sha256": "6e599c1d17a99067a126b1ee75502a69ac9ea55a1e3014a99cc5d7f67da5c870",
+      "changes": [],
+      "ported_sha256": "6e599c1d17a99067a126b1ee75502a69ac9ea55a1e3014a99cc5d7f67da5c870"
+    },
+    "BrownianMotion/StochasticIntegral/LocalMartingale.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/LocalMartingale.lean",
+      "upstream_sha256": "5ea5530e706b8c1c88a1cbf297b8786885fe3dd89da07c85d5a3ec8ac3a2ffb6",
+      "ported_sha256": "20289335ea5e4694d095d72165eb640d2bf526aa7ab8a82433d76b84a918f228",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Omitted declarations with incomplete proof bodies or dependencies, unused by retained target proofs; exact API inventory is in omitted_apis.",
+        "Added a dated port modification notice; original copyright and license statements retained."
+      ],
+      "omitted_apis": [
+        "ProbabilityTheory.isStable_submartingale"
+      ],
+      "omission_details": [
+        {
+          "name": "ProbabilityTheory.isStable_submartingale",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        }
+      ]
+    },
+    "BrownianMotion/StochasticIntegral/LocalizingSequence.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/LocalizingSequence.lean",
+      "upstream_sha256": "524864204c6432683d3f55ac86e8205bd22138ab176e550e4a0804d7c195b643",
+      "ported_sha256": "ac0fd8030c23ad2d80ba4be3e807a2a8396a333afa4e542394ce1cf64c73f766",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Updated deprecated if_pos/if_neg/dif_pos/dif_neg proof lemma names to ite/dite equality APIs."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/StochasticIntegral/Locally.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/Locally.lean",
+      "upstream_sha256": "ccec6fa5c3967b3a8990f528506f386e8ef1978908a41085204c8a8a6f4fc497",
+      "ported_sha256": "a913a18ef79e54fb930b07131e257569f31c070bea2f98406267d5bd8b8d5779",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Updated deprecated if_pos/if_neg/dif_pos/dif_neg proof lemma names to ite/dite equality APIs.",
+        "Updated the negative indicator branch to use the current right-continuity constant theorem.",
+        "Provided the product measurable-space annotation and an explicit measurable preimage for the stopping-time indicator."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "BrownianMotion/StochasticIntegral/OptionalSampling.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/OptionalSampling.lean",
+      "upstream_sha256": "e0c6619113faf1b7d6f3382ce6c30f1c70b75dca5bd6ffcb06b2ea34e70cf367",
+      "ported_sha256": "f8795d586267fe10aa589182cace8d4c01a055717705d6a4a63fde85ad595dc6",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Omitted declarations with incomplete proof bodies or dependencies, unused by retained target proofs; exact API inventory is in omitted_apis.",
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Removed obsolete measurability arguments from the current tendsto_setIntegral_of_L1' API."
+      ],
+      "omitted_apis": [
+        "MeasureTheory.Submartingale.stoppedValue_min_ae_le_condExp"
+      ],
+      "omission_details": [
+        {
+          "name": "MeasureTheory.Submartingale.stoppedValue_min_ae_le_condExp",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        }
+      ]
+    },
+    "BrownianMotion/StochasticIntegral/Predictable.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/Predictable.lean",
+      "upstream_sha256": "7feab2f83f51778d4d7ebea035b4acc14d8b8550f434d851ba9c4eacabf438c6",
+      "changes": [
+        "Replace letI with let in a proposition proof for the new style linter."
+      ],
+      "ported_sha256": "f2619cb03a8eb918c1f350caa6cda8f45c270f49af97e4cee7842ac682777803",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/StochasticIntegral/SimpleProcess.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/SimpleProcess.lean",
+      "upstream_sha256": "1335ebf37d84177364cfc9ffcc4301a1f5e4b810e865c9f73c88754ebbc7d48b",
+      "changes": [
+        "Replace deprecated if_pos with ite_eq_left."
+      ],
+      "ported_sha256": "fe79595fca7cd1d334e09de0cc8fc0d1a83e2dabae8a949a7b6221f530b4246b",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "BrownianMotion/StochasticIntegral/UniformIntegrable.lean": {
+      "project": "BrownianMotion",
+      "upstream_path": "BrownianMotion/StochasticIntegral/UniformIntegrable.lean",
+      "upstream_sha256": "7259b32e1d8ca78e1b7d7a79c04050a173888af9e82fa066beeb4702f0befc18",
+      "ported_sha256": "01c1a4f9599d8204db14cfa4e1d38a1666f81e832d5783c17c03b9cc6f0cf82a",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Omitted declarations with incomplete proof bodies or dependencies, unused by retained target proofs; exact API inventory is in omitted_apis.",
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Adapted UniformIntegrable from the old measurability/uniformity/bound triple to current UnifIntegrable limit plus bound; all retained theorem statements and hypotheses are unchanged.",
+        "Adapted UnifIntegrable estimates using the current restricted-measure characterizations and ENNReal epsilon/delta; finite and infinite cases are handled explicitly.",
+        "Added the now-required measurability arguments to eLpNorm monotonicity and integral identities, and adapted MemLp finiteness projections.",
+        "Adapted Holder/indicator APIs and supplied the a.e.-limit measurability argument required by Lp.eLpNorm_lim_le_liminf_eLpNorm.",
+        "Reuse MeasureTheory.UnifIntegrable.comp now supplied by pinned mathlib rather than redeclaring the same API."
+      ],
+      "omitted_apis": [
+        "MeasureTheory.Submartingale.uniformIntegrable_stoppedValue",
+        "MeasureTheory.Martingale.ae_tendsto_limitProcess",
+        "MeasureTheory.Martingale.limitProcess_add",
+        "MeasureTheory.Martingale.limitProcess_fun_add",
+        "MeasureTheory.Martingale.limitProcess_sub",
+        "MeasureTheory.Martingale.limitProcess_fun_sub",
+        "MeasureTheory.Martingale.condExp_limitProcess_ae_eq",
+        "MeasureTheory.Martingale.condExp_limitProcess_ae_eq'",
+        "MeasureTheory.iSup_eLpNorm_le_eLpNorm_limitProcess",
+        "MeasureTheory.Filtration.limitProcess_stoppedProcess"
+      ],
+      "omission_details": [
+        {
+          "name": "MeasureTheory.Submartingale.uniformIntegrable_stoppedValue",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        },
+        {
+          "name": "MeasureTheory.Martingale.ae_tendsto_limitProcess",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        },
+        {
+          "name": "MeasureTheory.Martingale.limitProcess_add",
+          "reason": "Upstream completed proof or generated to_fun alias depends transitively on an omitted unfinished declaration; not used by any retained proof.",
+          "depends_on": [
+            "MeasureTheory.Martingale.ae_tendsto_limitProcess"
+          ],
+          "generated_alias": false
+        },
+        {
+          "name": "MeasureTheory.Martingale.limitProcess_fun_add",
+          "reason": "Upstream completed proof or generated to_fun alias depends transitively on an omitted unfinished declaration; not used by any retained proof.",
+          "depends_on": [
+            "MeasureTheory.Martingale.limitProcess_add"
+          ],
+          "generated_alias": true
+        },
+        {
+          "name": "MeasureTheory.Martingale.limitProcess_sub",
+          "reason": "Upstream completed proof or generated to_fun alias depends transitively on an omitted unfinished declaration; not used by any retained proof.",
+          "depends_on": [
+            "MeasureTheory.Martingale.ae_tendsto_limitProcess"
+          ],
+          "generated_alias": false
+        },
+        {
+          "name": "MeasureTheory.Martingale.limitProcess_fun_sub",
+          "reason": "Upstream completed proof or generated to_fun alias depends transitively on an omitted unfinished declaration; not used by any retained proof.",
+          "depends_on": [
+            "MeasureTheory.Martingale.limitProcess_sub"
+          ],
+          "generated_alias": true
+        },
+        {
+          "name": "MeasureTheory.Martingale.condExp_limitProcess_ae_eq",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        },
+        {
+          "name": "MeasureTheory.Martingale.condExp_limitProcess_ae_eq'",
+          "reason": "Upstream declaration has an explicit unfinished proof (sorry); not used by any retained proof.",
+          "depends_on": [],
+          "generated_alias": false
+        },
+        {
+          "name": "MeasureTheory.iSup_eLpNorm_le_eLpNorm_limitProcess",
+          "reason": "Upstream completed proof or generated to_fun alias depends transitively on an omitted unfinished declaration; not used by any retained proof.",
+          "depends_on": [
+            "MeasureTheory.Martingale.condExp_limitProcess_ae_eq"
+          ],
+          "generated_alias": false
+        },
+        {
+          "name": "MeasureTheory.Filtration.limitProcess_stoppedProcess",
+          "reason": "Upstream completed proof or generated to_fun alias depends transitively on an omitted unfinished declaration; not used by any retained proof.",
+          "depends_on": [
+            "MeasureTheory.Martingale.ae_tendsto_limitProcess"
+          ],
+          "generated_alias": false
+        }
+      ],
+      "apis_reused_from_mathlib": [
+        "MeasureTheory.UnifIntegrable.comp"
+      ]
+    },
+    "KolmogorovExtension4/CompactSystem.lean": {
+      "project": "KolmogorovExtension4",
+      "upstream_path": "KolmogorovExtension4/CompactSystem.lean",
+      "upstream_sha256": "e7356efc8317663f1c2edd7bed857faa424e898ee04c35ed6510c3d06444195b",
+      "changes": [
+        "Replace deprecated if_pos/if_neg with ite_eq_left/ite_eq_right."
+      ],
+      "ported_sha256": "830d4b54b00fed002d9888c94a03d11fc31c3f65e64650888d1017d314c08d3d",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "KolmogorovExtension4/KolmogorovExtension.lean": {
+      "project": "KolmogorovExtension4",
+      "upstream_path": "KolmogorovExtension4/KolmogorovExtension.lean",
+      "upstream_sha256": "dc357744898a33480b9605d4f7c4cfe9a23282329f982c902bf0e3a1a9872e14",
+      "changes": [
+        "Explicitly import Mathlib.Topology.MetricSpace.Polish; theorem statements unchanged."
+      ],
+      "ported_sha256": "f301617802975f63c13d72514fb3ff250db9a135f58fccb604d09bbc022db504",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "KolmogorovExtension4/RegularContent.lean": {
+      "project": "KolmogorovExtension4",
+      "upstream_path": "KolmogorovExtension4/RegularContent.lean",
+      "upstream_sha256": "fbd5badca4a85ef33655e8a9051183b3158ad38dbae5e24b49f6699be20c1a6b",
+      "changes": [],
+      "ported_sha256": "fbd5badca4a85ef33655e8a9051183b3158ad38dbae5e24b49f6699be20c1a6b"
+    },
+    "MathFin/Foundations/DriftProcessModification.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/DriftProcessModification.lean",
+      "upstream_sha256": "31573a141d4832fc7203b7e6d658526d7cfd304db2266da826ff0f61ca9c0e95",
+      "ported_sha256": "76d35842946ac7984d87b8c23e37d1d27edd3e3d398220ce9de52bd884d6be5f",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added dated port modification notice; original copyright and Apache-2.0 license statement retained.",
+        "Adapted product-measure MemLp proofs and measurability projections to current mathlib.",
+        "Adapted eLpNorm integral identities and removed obsolete measurability arguments from convergence-in-measure APIs.",
+        "Changed proof-local haveI/letI declarations to have/let for the current style linter."
+      ],
+      "omitted_apis": []
+    },
+    "MathFin/Foundations/DriftProcessPredictable.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/DriftProcessPredictable.lean",
+      "upstream_sha256": "1e6a59704133f2ce8047365f7c310a399dd9ea86a23bd0cbdec2f381672702d2",
+      "ported_sha256": "7093209a6c9a5c399aefff51918718eec3f959dfe5a0cf3e528de5e3f37cf543",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added dated port modification notice; original copyright and Apache-2.0 license statement retained.",
+        "Adapted product-measure MemLp proofs to the current eLpNorm-finiteness definition.",
+        "Changed proof-local letI declarations to let for the current style linter."
+      ],
+      "omitted_apis": []
+    },
+    "MathFin/Foundations/ExtendOfNormIsometry.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ExtendOfNormIsometry.lean",
+      "upstream_sha256": "45023f8e37f3fb1e71bf552eebc2847ec6a049956c37ec9d644c4cc7295041c7",
+      "changes": [],
+      "ported_sha256": "45023f8e37f3fb1e71bf552eebc2847ec6a049956c37ec9d644c4cc7295041c7"
+    },
+    "MathFin/Foundations/FiniteMeasureCauchySchwarz.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/FiniteMeasureCauchySchwarz.lean",
+      "upstream_sha256": "7a9c7a534de0487fc2846475acfca6a56d3ef497c16b119b494c56e7d2d7889d",
+      "ported_sha256": "741458b48bf13a23362076ab2f4bf0d269cf3eaafb30657ebe5e8826d4ea1bff",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added dated port modification notice; original copyright and Apache-2.0 license statement retained."
+      ],
+      "omitted_apis": []
+    },
+    "MathFin/Foundations/ItoIntegralBrownian.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralBrownian.lean",
+      "upstream_sha256": "db256cd4ce4d0848b7c57daceed67170c0fcc761876f5a584761ee892d6391b4",
+      "ported_sha256": "5a7dac7abddd85a308740c2af93dc1a004ddf691da66d65c638b327451a92d63",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2026 Raphael Coelho. All rights reserved.",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "retained_upstream_ranges": [
+        [
+          84,
+          116
+        ],
+        [
+          165,
+          173
+        ]
+      ],
+      "omitted_apis": [
+        {
+          "name": "MathFin.ItoIntegralBrownian.clampM",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.clampM_abs_le",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.measurable_clampM",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.measurable_clampM_comp",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.unifPart_mono",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.unifPart_le_T",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.measurable_eval_natFiltration",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.truncStep",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.truncRiemannFn",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.itoSimple_truncStep",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.memLp_eval",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.adaptedAt_clampM",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.clampM_eq_self",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.clampM_sub_self_abs_le",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.tendsto_clampM_sub_sq_integral",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.riemannFn",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.memLp_truncRiemannFn",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.memLp_riemannFn",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.itoIntegralCLM_T_truncStep",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.truncRiemannFn_sub_riemannFn",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.integral_truncRiemann_sub_sq",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.tendsto_integral_truncRiemann_sub_sq",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.eval_zero_ae",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.memLp_halfD",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.lp_dist_sq",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.tendsto_norm_toLp_sub",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.ItoIntegralBrownian.itoIntegralCLM_T_brownian",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        }
+      ],
+      "changes": [
+        "Added dated modification notice, preserved original copyright and Apache notice.",
+        "Extracted selected proved declarations with their original signatures and hypotheses.",
+        "Replaced module documentation to describe only retained scope.",
+        "Removed ItoFormulaSquaredL2 import and unrelated namespace openings; retained only the three finite-simple-process APIs."
+      ],
+      "omitted_upstream_ranges": [
+        [
+          63,
+          83
+        ],
+        [
+          117,
+          164
+        ],
+        [
+          174,
+          448
+        ]
+      ],
+      "metadata_replaced": "Original module overview and import/open scaffolding replaced to describe the selected scope; original copyright and Apache notice preserved.",
+      "license_scope": "Retained Raphael Coelho source only. No DiscreteIto or Nagy-derived content/imports retained.",
+      "upstream_commit": "3559d7afc6f708f03dca11a4f36fd8894f06f166",
+      "upstream_license_path": "/tmp/cir-formal-mathfin-review-20261001/LICENSE"
+    },
+    "MathFin/Foundations/ItoIntegralCLM.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralCLM.lean",
+      "upstream_sha256": "48f35f78cf1364c220569d1bb5953ca8bf1b262c9fbaacf29254afd2151833dc",
+      "changes": [
+        "Update deprecated conditional rewrite name and proof-local instance syntax for style linter."
+      ],
+      "ported_sha256": "8ce73db7670145328ea04f86f61aecb941cf9244873fe3cf3458cfc4317f762f",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "MathFin/Foundations/ItoIntegralL2.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralL2.lean",
+      "upstream_sha256": "81532c1d22eff19fcf059bc7b44b81ade84c57ea47c721edfff8e6d240f5aa38",
+      "changes": [
+        "Adapt memLp_uncurry_trim proof to the finite-eLpNorm MemLp representation; update proof-local instance syntax."
+      ],
+      "ported_sha256": "ee445f694f6d1cf4a67e56caef10eba26cc186a2cfb0655341f1d8e75c837c70",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "MathFin/Foundations/ItoIntegralLocality.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralLocality.lean",
+      "upstream_sha256": "2ee5050b79eaf7777187332905534166b1ba8abbe5ea53ec8ccc6e5c1a978e9a",
+      "ported_sha256": "d08c8f52179350942ccf5cb3251a28f184ae34e6cd17f2953ac9e70acb7c23d8",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2026 Raphael Coelho. All rights reserved.",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "retained_upstream_ranges": [
+        [
+          123,
+          553
+        ],
+        [
+          703,
+          795
+        ]
+      ],
+      "omitted_apis": [
+        {
+          "name": "MathFin.itoIntegralCLM_T_smulAdapted_of_memLp",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        },
+        {
+          "name": "MathFin.itoIntegralCLM_T_smul_of_memLp",
+          "reason": "scope/dependency exclusion; not classified as unfinished"
+        }
+      ],
+      "changes": [
+        "Added dated modification notice, preserved original copyright and Apache notice.",
+        "Extracted selected proved declarations with their original signatures and hypotheses.",
+        "Replaced module documentation to describe only retained scope.",
+        "Removed unbounded-factor corollaries; retained bounded locality and deterministic time-locality.",
+        "Replaced deprecated dif_pos/dif_neg/if_pos/if_neg with dite_eq_left/dite_eq_right/ite_eq_left/ite_eq_right.",
+        "Changed proof-local haveI to have for the current style linter; theorem statements unchanged."
+      ],
+      "omitted_upstream_ranges": [
+        [
+          554,
+          702
+        ]
+      ],
+      "metadata_replaced": "Original module overview and import/open scaffolding replaced to describe the selected scope; original copyright and Apache notice preserved.",
+      "license_scope": "Retained Raphael Coelho source only. No DiscreteIto or Nagy-derived content/imports retained.",
+      "upstream_commit": "3559d7afc6f708f03dca11a4f36fd8894f06f166",
+      "upstream_license_path": "/tmp/cir-formal-mathfin-review-20261001/LICENSE"
+    },
+    "MathFin/Foundations/ItoIntegralProcess.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcess.lean",
+      "upstream_sha256": "f58a5524d866b3924b01a3d498e3355f2209bf232a2418460eb650c4f7668379",
+      "changes": [
+        "Update proof-local haveI/letI syntax to have/let for the new style linter."
+      ],
+      "ported_sha256": "2d15946740b1a2a63cad874b3d0e5eb105d2906c113020ce24090d2cb0e45559",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "MathFin/Foundations/ItoIntegralProcessContinuousModification.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessContinuousModification.lean",
+      "upstream_sha256": "eb97c21406a7f24da7653270ad56858b20500b382ea5d300522231e4805ff139",
+      "ported_sha256": "de83e8b274333b9a78008f4c0e3ede4ec920a70fc14799edfb455dba7723dfa6",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Adapted MemLp finiteness/measurability access, eLpNorm comparison and convergence-in-measure APIs.",
+        "Updated a proposition-valued haveI to have for the current style linter.",
+        "Clarified documentation that the needed augmentation uses ambient-measurable null sets, without asserting the usual conditions."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "MathFin/Foundations/ItoIntegralProcessGeneral.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessGeneral.lean",
+      "upstream_sha256": "8e10f19a62a5aac4492a07acb58fbcfa5ec388691d4ed7da5f55195cfb6fc773",
+      "changes": [
+        "Replace pair projection on MemLp by named eLpNorm_ne_top accessor; update proof-local instance syntax."
+      ],
+      "ported_sha256": "0b9df13debe708e0e94adc0cd0dc20a274818fd1ecca2320e02b9c156c05c1b3",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "MathFin/Foundations/ItoIntegralProcessIsometry.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessIsometry.lean",
+      "upstream_sha256": "75b33194c191ef69b69bf2e65cc6e4008723bdc3ef344a575c7879beb4c15530",
+      "ported_sha256": "21fd49697a649a2a70439e691af16b500f9a2e12603eea7bf083c629e76ff3b6",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added dated port modification notice; original copyright and Apache-2.0 license statement retained.",
+        "Adapted MemLp finiteness projection and supplied the current measurable-set argument to eLpNorm_indicator_le.",
+        "Changed proposition-valued haveI declarations to have for the current style linter."
+      ],
+      "omitted_apis": []
+    },
+    "MathFin/Foundations/ItoIntegralProcessLocalMartingale.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessLocalMartingale.lean",
+      "upstream_sha256": "dba86bc8c2c751dbbf7b9c167418b441c474138bef83dd0d33be7da7aaaadc93",
+      "ported_sha256": "7bb0a63fdd29b5888e52f83ea8bdc7013e18d5d5d3542336253e2e421edd99df",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "MathFin/Foundations/ItoIntegralProcessLocalMartingaleGeneral.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessLocalMartingaleGeneral.lean",
+      "upstream_sha256": "7308f58a03d1f175945db24d37cbf612a23c41d248df979c71a031ffd5763238",
+      "ported_sha256": "e5818f9784567ac4b22a1867e8d29b19029187c23844b84ec228eedf615e12de",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added a dated port modification notice; original copyright and license statements retained.",
+        "Updated proposition-valued haveI declarations to have for the current style linter.",
+        "Clarified the measurable-null-set augmentation and fixed-finite-horizon L2 scope; no right-continuity, ambient completeness, CIR realization, Ito formula, or control-payoff claim is added."
+      ],
+      "omitted_apis": [],
+      "omission_details": []
+    },
+    "MathFin/Foundations/ItoIntegralProcessMartingale.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessMartingale.lean",
+      "upstream_sha256": "841893c69447642138a9318982e101df762b7f25a7301c7ee05f109f8d173679",
+      "changes": [
+        "Update proof-local haveI/letI syntax to have/let for the new style linter."
+      ],
+      "ported_sha256": "7b84fcdc35f96e9341ac0568decacfb99d89e89be0d0d52d266767a14f35e365",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "MathFin/Foundations/ItoIsometryAdapted.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIsometryAdapted.lean",
+      "upstream_sha256": "3c6e2b9aa9a6721c79542804e9165f3ee9613449b87729f795de4a2e0877af6f",
+      "changes": [
+        "Replace measurable_pi_lambda with Measurable.of_eval; update proof-local instance syntax."
+      ],
+      "ported_sha256": "a20e2b7c5c6a28ab2d5a35f35b7746f807e36da133422e48f869cf980e3c9ab6",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    },
+    "MathFin/Foundations/ItoProcessPredictable.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoProcessPredictable.lean",
+      "upstream_sha256": "b7d23b8758fb0bef2d7ebb48c090e5335193fda6e5d9ca22d0d05ff62e73e906",
+      "ported_sha256": "bdec1666dd880a709ddf0ad151c9c45812b109fcf93e58220701c4916341f6cb",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added dated port modification notice; original copyright and Apache-2.0 license statement retained.",
+        "Adapted MemLp constructors to the current eLpNorm-finiteness definition and added required measurability arguments to eLpNorm equalities.",
+        "Changed proof-local letI declarations to let for the current style linter."
+      ],
+      "omitted_apis": []
+    },
+    "MathFin/Foundations/SDEExistence.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/SDEExistence.lean",
+      "upstream_sha256": "998aaba90df96202a862be092ae2c38fdb8e222b114f069f80ca75f764162d82",
+      "ported_sha256": "5e7b41982d37235b39a69830470b58394af43c7dbb4fd1d5458b70e0a67d1139",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added dated port modification notice; original copyright and Apache-2.0 license statement retained.",
+        "Added a scope clarification: arbitrary eta_E is space-time L2 input; the retained result is the unique fixed point under the explicit small-time contraction condition, not an all-time CIR realization."
+      ],
+      "omitted_apis": []
+    },
+    "MathFin/Foundations/SDEPathwise.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/SDEPathwise.lean",
+      "upstream_sha256": "7297ff80ddf5a00123a00a9e010a99951f7bf0ebd13705de479a0c70e2386559",
+      "ported_sha256": "0ae34bd62bf0e822f30c5047c71d1ae245a0b7d9123fa4da4d1d2794e0e6287b",
+      "modification_notice": "Modified for Lean 4.34; retained proved subset only, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Added dated port modification notice; original copyright and Apache-2.0 license statement retained.",
+        "Added a scope clarification: the decomposition is trimmed-product almost everywhere; the drift identity holds almost surely for each fixed time; common-null-set and initial-value bridges are separate."
+      ],
+      "omitted_apis": []
+    },
+    "MathFin/Foundations/WienerIntegralL2.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/WienerIntegralL2.lean",
+      "upstream_sha256": "0644cc99bc8e6094293b5f465d05df1d6aaf74e3c40eca9316c19767c529ef3c",
+      "changes": [
+        "Update proof-local haveI/letI syntax to have/let for the new style linter."
+      ],
+      "ported_sha256": "789c0aeaad121fb51bec6d342aeb97985ab1416cf8622ef8a4801ea11b0525dd",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json."
+    }
+  },
+  "derived_files": {
+    "ItoPort/CIRLocalSolution.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/DriftProcessModification.lean",
+      "upstream_sha256": "31573a141d4832fc7203b7e6d658526d7cfd304db2266da826ff0f61ca9c0e95",
+      "ported_sha256": "01540f0d6ca49296cf5fe1c12a330a30bb80fa6f57ab6130637daf7c56af5d76",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Adapt the uniform-convergence drift realization proof to a common probability-one event for all times in the finite horizon.",
+        "Add constant-initial Picard representative, actual coefficient class identification, and small-horizon clipped CIR existence; no all-horizon or unclipped solution assertion."
+      ],
+      "derived_declarations": [
+        "ItoPort.CIRLocalSolution.drift_eq_setIntegral_all",
+        "ItoPort.CIRLocalSolution.drift_continuousOn"
+      ]
+    },
+    "ItoPort/CIRLocalModification.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessLocalMartingaleGeneral.lean",
+      "upstream_sha256": "7308f58a03d1f175945db24d37cbf612a23c41d248df979c71a031ffd5763238",
+      "ported_sha256": "82594f97b16b07eaa3e6beb6989707618c84a69283efb9301c80bee1f39ab4d9",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Adapt measurable-null-envelope and finite-horizon clamping proofs to a deterministic initial value and the actual Picard process.",
+        "Prove all-path continuity and null-augmented predictability with the same original diffusion class; coefficient identity only for ordinary product measure, and equation freezes after T."
+      ]
+    },
+    "ItoPort/TailItoBounds.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoProcessPredictable.lean",
+      "upstream_sha256": "b7d23b8758fb0bef2d7ebb48c090e5335193fda6e5d9ca22d0d05ff62e73e906",
+      "ported_sha256": "3bc5b9641fbbfff3e8d2b333e4b817c9a25735e286cb55111738bd241f6bb4e0",
+      "modification_notice": "Modified and extended for the CIR formalization, 2026-10-01.",
+      "changes": [
+        "Adapt the existing actual Ito assembled-process energy proof to inputs supported after a deterministic time, obtaining the remaining-horizon norm bound.",
+        "Add actual input contraction, predictable-trim support and common-event zero-before properties of the continuous representative."
+      ]
+    },
+    "ItoPort/TailDriftBounds.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/DriftProcessPredictable.lean",
+      "upstream_sha256": "1e6a59704133f2ce8047365f7c310a399dd9ea86a23bd0cbdec2f381672702d2",
+      "ported_sha256": "ab0ed79804f56cefe27f1db0f7c23220a4945d33482f629900b83f9c60196c7e",
+      "modification_notice": "Modified and extended for Lean 4.34, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Adapt the Cauchy-Schwarz/Fubini drift energy argument to actual L2 inputs supported after a deterministic time.",
+        "Prove the remaining-horizon bound and common-event zero-before property without restarting the filtration."
+      ]
+    },
+    "ItoPort/TailPicard.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/SDEExistence.lean",
+      "upstream_sha256": "998aaba90df96202a862be092ae2c38fdb8e222b114f069f80ca75f764162d82",
+      "ported_sha256": "9079c6fe95752d05b92a28682b71b986f2a40853aa42f6e70c89114fb28a0511",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Adapt Picard contraction and Banach fixed-point packaging to actual tail-restricted drift and Ito assembly operators.",
+        "Use a remaining-horizon contraction factor; the input is explicitly an arbitrary L2 forcing class, not a constructed initial random variable."
+      ]
+    },
+    "ItoPort/TailLocalSolution.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/SDEPathwise.lean",
+      "upstream_sha256": "7297ff80ddf5a00123a00a9e010a99951f7bf0ebd13705de479a0c70e2386559",
+      "ported_sha256": "f6372dfa5242e61f40bb4d2df773f1bfe2b26a20a4f4ab715a16be34d6a41f5c",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Adapt the fixed-point representative proof to actual tail-restricted operators with augmented-predictable forcing represented by a raw predictable L2 class.",
+        "Keep process and coefficient identities under the ordinary product measure; derive common-event continuity, the tail integral equation and preservation of the supplied forcing before the tail begins. No global or arbitrary-initial-state SDE theorem is asserted."
+      ]
+    },
+    "ItoPort/AugmentedPathRepair.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessLocalMartingaleGeneral.lean",
+      "upstream_sha256": "7308f58a03d1f175945db24d37cbf612a23c41d248df979c71a031ffd5763238",
+      "ported_sha256": "1acf3e56cf3d88dad1fdff44713aff5e977b21b51586d6d8eaced1ecd5b5ed6b",
+      "modification_notice": "Modified for Lean 4.34 compatibility, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Extend the measurable-null path repair through CIRLocalModification to inputs already adapted to the same augmented filtration.",
+        "Transfer genuine slice and product Lp properties, derived moments, coefficient identities and independently proved common-event tail equations; no assumed output moment bound or global existence assertion."
+      ]
+    },
+    "ItoPort/FiniteTimeMoments.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/DriftProcessPredictable.lean",
+      "upstream_sha256": "1e6a59704133f2ce8047365f7c310a399dd9ea86a23bd0cbdec2f381672702d2",
+      "ported_sha256": "5a95c61c81cb2224792e9e618812f79b3d7f3021c4f1d253cce0c6909eca67fc",
+      "modification_notice": "Modified and extended for Lean 4.34, 2026-10-01. See THIRD_PARTY.json.",
+      "changes": [
+        "Extend the Cauchy-Schwarz and Fubini proof through TailDriftBounds to fixed-time drift representatives and actual tail-supported input energy.",
+        "Derive actual Ito slice moments and actual base, repaired and tail Picard process second moments from their constructed integrand classes."
+      ]
+    },
+    "ItoPort/HorizonExtension.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoFormulaProcess.lean",
+      "upstream_sha256": "953fd9f714222a6696c2ff78bfe38e97b40782d99849755d52aba8a3967dfc44",
+      "ported_sha256": "a82cb70218bfbcc6f046838c0b3b168625f098cfe611d80286df61affb0ef108",
+      "modification_notice": "Modified and extended for the CIR formalization, 2026-10-01.",
+      "changes": [
+        "Adapt only the standalone predictable-indicator measure helper exists_fullHorizon_extension (upstream lines 64-101), retaining the source copyright and Apache-2.0 notice. No formula proof or imports from that file are vendored.",
+        "Construct a finite-to-finite linear isometry with representative, support and norm identities; prove actual terminal Ito consistency by simple-process density and all-time and common-event continuous-process consistency."
+      ]
+    },
+    "ItoPort/FilteredItoMartingale.lean": {
+      "project": "MathFin",
+      "upstream_path": "MathFin/Foundations/ItoIntegralProcessGeneral.lean",
+      "upstream_sha256": "8e10f19a62a5aac4492a07acb58fbcfa5ec388691d4ed7da5f55195cfb6fc773",
+      "ported_sha256": "c35c192d27a40ad0a8333062340fbfc744bcdc0eec3194479d71629fcf4e347f",
+      "modification_notice": "Modified and extended for the CIR formalization, 2026-10-20. See THIRD_PARTY.json.",
+      "changes": [
+        "Adapt only the simple-process density transfer for itoProcessCLM_eq_condExpL2 from the natural Brownian filtration to an arbitrary filtration making the same driver filtered Brownian.",
+        "Replace the elementary conditional-expectation input with an independently proved consequence of actual filtered Brownian increment independence; retain the existing natural-predictable integral operator.",
+        "Prove an everywhere continuous martingale representative in that filtration when its time-zero sigma algebra contains ambient measurable null sets, with common-event equality to the existing continuous integral."
+      ],
+      "derived_declarations": [
+        "ItoPort.FilteredItoMartingale.itoProcessCLM_eq_condExpL2"
+      ]
+    }
+  }
+}
