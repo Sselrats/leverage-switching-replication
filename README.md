@@ -4,6 +4,8 @@ This repository accompanies Mugeon Kim’s thesis. The [v6.5 manuscript-to-Lean 
 
 The [frequency extension](lean/formalization/frequency_v644/README.md) gives the theorem statements and verification commands. The [v6.3.1 numerical release](https://github.com/Sselrats/leverage-switching-replication/releases/tag/v6.3.1) reproduces the eight records in Supplement S6.
 
+The final v6.5 sources are available for the [named manuscript](lean/draft/paper_switching_frequency_v6.5_submission.tex), [anonymous manuscript](lean/draft/paper_switching_frequency_v6.5.tex) and [mathematical supplement](lean/draft/paper_switching_frequency_v6.5_supplement.tex). The [release record](lean/PROVENANCE_V65.json) lists their hashes and the public proof commit cited in each file.
+
 ## Numerical reproduction
 
 Clone this repository at tag `v6.3.1` or extract the tagged source archive before running any program. An eight-file collection of
