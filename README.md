@@ -1,8 +1,8 @@
 # Optimal Switching among Leverage Levels: From Pairs to Menus
 
-Numerical certificates (release v6.3.1) and Lean formalization (manuscript v6.4.3) for the thesis by Mugeon Kim. Section S6 of the mathematical supplement reports the numerical calculations reproduced here.
+This repository accompanies Mugeon Kim’s thesis. The [Lean formalization for manuscript v6.4.4](lean/README.md) covers the CIR results and the almost-sure switching frequencies of the optimal pair and adjacent policies. The [v6.3.1 numerical release](https://github.com/Sselrats/leverage-switching-replication/releases/tag/v6.3.1) reproduces the eight records in Supplement S6.
 
-The self-contained [Lean source bundle](lean/README.md) includes pinned dependencies, reproduction instructions, the exact reviewed manuscript sources and an [independent correspondence review](lean/formalization/ito_port/INDEPENDENT_REVIEW_V643.md). Its scope and qualifications are stated separately from the numerical replay below. The numerical v6.3.1 release and reference records remain unchanged.
+The [v6.4.4 proof package](lean/formalization/frequency_v644/README.md) gives the theorem statements and verification commands. The [manuscript](lean/draft/paper_switching_frequency_v6.4.4_submission.tex) and [supplement](lean/draft/paper_switching_frequency_v6.4.4_supplement.tex) are included.
 
 Clone this repository at tag `v6.3.1` or extract the tagged source archive before running any program. An eight-file collection of
 reference JSON records is in `reference/`. The Python programs in this archive generate the records from the stated

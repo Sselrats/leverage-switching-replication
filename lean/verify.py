@@ -27,7 +27,7 @@ MANIFEST = "BUNDLE_MANIFEST.json"
 EXCLUDED_PATHS = (
     ".git", "validation", "formalization/lean/.lake",
     "formalization/lean/validation", "formalization/ito_port/.lake",
-    "formalization/ito_port/validation",
+    "formalization/ito_port/validation", "formalization/frequency_v644/.lake",
 )
 EXCLUDED_DIRECTORY_NAMES = ("__pycache__",)
 TOOLCHAIN = "leanprover/lean4:v4.34.0"

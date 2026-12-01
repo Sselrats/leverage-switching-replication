@@ -1,0 +1,50 @@
+{
+  "status": "PASSED",
+  "finished_utc": "2026-12-01T17:02:37.447923+00:00",
+  "lean": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "v643_snapshot_sha256": "cbb6de3693548c0f92b2094dcc92f16d4b806212f20cc3f77e4f38957cb823c6",
+  "v643_files_checked": 874,
+  "extension_sha256": {
+    "FrequencyV644/AdjacentAlmostSureFrequency.lean": "8cc78120e669a8bc0d28a36717b81569dadbc6e42ea900ca6977a9802a889db5",
+    "FrequencyV644/AdjacentBoundaryBits.lean": "80180c902d294a741aafea1f9274f7fe620ebe2d8b95b6817be7095ab97d358d",
+    "FrequencyV644/AdjacentPathCount.lean": "e23a4d4b02b68c911dd1c778172bd773cdf74945522e4baa631ba16781b66754",
+    "FrequencyV644/AlmostSureCountRate.lean": "ef701e9cd896a99093ebd855fff5d48baeb548a6e739f0a96d53acb1049433d3",
+    "FrequencyV644/BinaryEventClock.lean": "1d146db9a42129b69e3fe5341b393c7eeba49736132b60a378ccc598d1a84901",
+    "FrequencyV644/InitializedAdjacentOptimality.lean": "19db66e18801766bb7f473eec8eae23364105e14ef4fe1fc708718d102774832",
+    "FrequencyV644/OptimalPair.lean": "2efaa78f6d8a5fb3a508b0364697886cef7adfbcf4bdf2d221e91120a99aa62d",
+    "FrequencyV644/PairBandAlmostSureFrequency.lean": "b9af012a45613d554b6d2904d7024f11d82effc14aca87d0e567f72b367874f7",
+    "FrequencyV644.lean": "eaf289a26a145d4e3c0bae5237c66b0d109755e956cbfc13b4253b27873f30b8",
+    "Audit.lean": "f2402aa03b46cf0ba3222e355a1edb1901d80e8dc5a55238db6fdd527f5dc7c3",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "3424e03b2078d4d6daa448d6844ffc3117e89f3ef91d7988c5ffe51e210f5676",
+    "lake-manifest.json": "09b663ca9369cb0edf4688006969482c7ed1bdaf4348d9f63d116f0d7e8b872f",
+    "verify.py": "5b56f8f739c0dc92d0d7099e5da933e59b1f40d77c20e77506f703d90bec8f42"
+  },
+  "kernel_replayed_modules": [
+    "FrequencyV644",
+    "FrequencyV644.AdjacentAlmostSureFrequency",
+    "FrequencyV644.AdjacentBoundaryBits",
+    "FrequencyV644.AdjacentPathCount",
+    "FrequencyV644.AlmostSureCountRate",
+    "FrequencyV644.BinaryEventClock",
+    "FrequencyV644.InitializedAdjacentOptimality",
+    "FrequencyV644.OptimalPair",
+    "FrequencyV644.PairBandAlmostSureFrequency"
+  ],
+  "audited_declarations": 77,
+  "audited_theorems": 52,
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "required_endpoints": [
+    "ItoPort.AlmostSureCountRate.ae_tendsto_return_div",
+    "ItoPort.AlmostSureCountRate.tendsto_count_div",
+    "ItoPort.PairBandAlmostSureFrequency.count_div_tendsto",
+    "ItoPort.AdjacentPathCount.count_eq_sum",
+    "ItoPort.AdjacentAlmostSureFrequency.initialized_count_div_tendsto",
+    "ItoPort.ActualAlmostSureControlRates.pair_exists_optimal_active_rates",
+    "ItoPort.AdjacentAlmostSureFrequency.exists_cost_interval_optimal_adjacent_rate_ae_driver"
+  ]
+}

@@ -16,3 +16,7 @@ The run reused the already installed pinned dependencies and copied existing bui
 The [input inventory for that run](public-validation-inputs-20261202.json) records its 888 immutable input files. These archive records and the publication-result documentation were added afterward; the final BUNDLE_MANIFEST includes them too. No proof/configuration, validator, dependency pin or manuscript input changed between the successful run and publication. Absolute bundle/home paths in archived report values are redacted. The outer report retains the original unredacted raw-report hashes, so they need not equal hashes of the redacted copies.
 
 The fresh source-workspace reports above are historical inputs; the public-bundle reports are a separate later run. To create a new result on your machine, execute the wrapper rather than treating any archived PASS as your own reproduction.
+
+## v6.4.4 frequency extension
+
+The [public extension run](frequency-v644-public-validation.json) built the extension from source with the existing pinned base-package caches. The kernel replayed all nine extension modules. The transitive axiom audit checked 77 declarations, including 52 theorem declarations, and verified seven required endpoints. All 18 dependency references matched before and after the run. Its [914-file input inventory](https://github.com/Sselrats/leverage-switching-replication/blob/303d83a64a28dfade40d5a6b21ceef4fdc7002bb/lean/BUNDLE_MANIFEST.json) identifies the exact public inputs. The publication report was added after this run.
