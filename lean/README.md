@@ -1,13 +1,15 @@
-# Lean formalization for manuscript v6.4.4
+# Lean formalization for manuscript v6.5
 
-This folder accompanies *Optimal Switching among Leverage Levels: From Pairs to Menus*. Proposition 2.2 and Corollary 4.2 give limits for the expected number of charged switches per unit time. Supplement S1 gives the almost-sure limits for the same attaining policies. [Manuscript](draft/paper_switching_frequency_v6.4.4_submission.tex) · [Supplement](draft/paper_switching_frequency_v6.4.4_supplement.tex)
+The [v6.5 manuscript-to-Lean guide](review/MANUSCRIPT_V65.md) links the six editorial corrections to their proof sources and records the pagination change to Theorem 3.1. The v6.5 manuscript uses the proof packages and dependency pins published for v6.4.4.
+
+Proposition 2.2 and Corollary 4.2 give limits for the expected number of charged switches per unit time. Supplement S1 gives the almost-sure limits for the same attaining policies.
 
 | Policy | Cost range and result | Lean proof |
 | --- | --- | --- |
 | Optimal pair | At each positive cost below the extended critical cost, the expected and almost-sure rates both equal $2/J(u,w)$, where $J(u,w)$ is the mean round-trip time. | [Pair theorem](formalization/frequency_v644/FrequencyV644/OptimalPair.lean) |
 | Optimal adjacent policy | At each cost in Theorem 4.1’s small-cost interval, both rates equal the sum of the individual band rates. The full count includes the finite initial adjustment. | [Adjacent theorem](formalization/frequency_v644/FrequencyV644/AdjacentAlmostSureFrequency.lean) · [Pathwise count identity](formalization/frequency_v644/FrequencyV644/AdjacentPathCount.lean) |
 
-Each probability-one assertion fixes the cost, positive initial variance and initial label. The proofs apply to the constructed CIR process over all real time horizons. The extension adds nine modules including its aggregate, with 77 declarations and 52 theorem declarations. [Extension guide](formalization/frequency_v644/README.md) · [Source provenance](PROVENANCE_V644.json) · [Public verification report](reference/frequency-v644-public-validation.json)
+Each probability-one assertion fixes the cost, positive initial variance and initial label. The proofs apply to the constructed CIR process over all real time horizons. The extension adds nine modules including its aggregate, with 77 declarations and 52 theorem declarations. [Extension guide](formalization/frequency_v644/README.md) · [v6.4.4 source provenance](PROVENANCE_V644.json) · [v6.4.4 verification report](reference/frequency-v644-public-validation.json)
 
 ## Reproduce
 
