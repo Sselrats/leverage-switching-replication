@@ -11,6 +11,8 @@ Proposition 2.2 and Corollary 4.2 give limits for the expected number of charged
 
 Each probability-one assertion fixes the cost, positive initial variance and initial label. The proofs apply to the constructed CIR process over all real time horizons. The extension adds nine modules including its aggregate, with 77 declarations and 52 theorem declarations. [Extension guide](formalization/frequency_v644/README.md) · [v6.4.4 source provenance](PROVENANCE_V644.json) · [v6.4.4 verification report](reference/frequency-v644-public-validation.json)
 
+The [final v6.5 manuscript](draft/paper_switching_frequency_v6.5_submission.tex) and [supplement](draft/paper_switching_frequency_v6.5_supplement.tex) cite the immutable proof release. [Source provenance and hashes](PROVENANCE_V65.json)
+
 ## Reproduce
 
 Use Python 3.10 or later, Git and [elan](https://github.com/leanprover/elan). The toolchain is Lean 4.34.0. From this directory run

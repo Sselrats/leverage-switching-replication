@@ -1,0 +1,28 @@
+{
+  "formalization": {
+    "previous_public_release_commit": "f81c902debfe411a091275559c4306d14a95a4d1",
+    "public_proof_release_commit": "4f14ee3bdf571d5f46a947a6855891d708e4e796",
+    "tree_path": "lean/formalization",
+    "unchanged_git_tree": "7e6d397839ca4fff6a855e9af51bb264784fe6c2"
+  },
+  "manuscript": {
+    "pinned_public_lean_url": "https://github.com/Sselrats/leverage-switching-replication/tree/4f14ee3bdf571d5f46a947a6855891d708e4e796/lean",
+    "sha256": {
+      "draft/paper_switching_frequency_v6.5.tex": "92defb08e044c3379302ee849ac947c0a5d685a7a508343f15d91cf5caa3c173",
+      "draft/paper_switching_frequency_v6.5_submission.tex": "e519f9862d73ec88cc1cf0c24c98ee65c847866398a4982476211c083cfbce86",
+      "draft/paper_switching_frequency_v6.5_supplement.tex": "abb852ba8c49a13c004936d3ef9046d86c0529fe01626ddd19a7e6cd70d7f4ef"
+    },
+    "source_git_commit": "67e84d6a1cc47b98df74f3acfec242565b6f04e3",
+    "source_repository": "Sselrats/undergraduate-thesis"
+  },
+  "manuscript_version": "v6.5",
+  "numerical_release": "v6.3.1",
+  "schema_version": 1,
+  "verification": {
+    "editorial_checks": "review/V65Endpoints.lean",
+    "frequency_replay": "reference/frequency-v65-public-validation.json",
+    "frequency_report_sha256": "e759b18f8581b90a4d8d83138136dfef9112cb95fd46ac5446cbc4cf859e6bf8",
+    "input_commit_for_frequency_replay": "66f1fd113460d140bec418c9497e097e071a4249",
+    "scope_and_commands": "review/MANUSCRIPT_V65.md"
+  }
+}
