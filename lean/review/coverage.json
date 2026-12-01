@@ -1,0 +1,1947 @@
+{
+  "schema": "cir_round3_current_status_v1",
+  "date": "2026-12-01",
+  "workspace": "bundle root",
+  "manuscript_version": "v6.4.3",
+  "baseline": {
+    "modules": 326,
+    "declarations": 8230,
+    "theorems": 6599,
+    "required_apis": 201
+  },
+  "new_whole_aggregate": {
+    "status": "PASSED",
+    "finished_utc": "2026-12-01T14:02:50.695420+00:00",
+    "report_sha256": "d6a1ee19d2cf69bd92b5c0b15af69955fb5516d9e0f8dea4899c56fa203f3745"
+  },
+  "review": "Independent internal source review; not external peer review. Target statuses are owner-reported with source/hash inspection. No reviewer builds.",
+  "status_legend": {
+    "baseline_aggregate_verified": "Literal claim covered by the fixed 326-module baseline aggregate (unless separate proof-route task noted).",
+    "target_pass_frozen_aggregate_pending": "Historical pre-aggregate target status only; see current item status and new_whole_aggregate.",
+    "partial_final_consumer_pending": "One or more explicit literal premises/consumers remain; listed final APIs do not alone close the claim.",
+    "aggregate_verified": "Final consumer included in the current successful aggregate, or preserved main baseline as explicitly mapped."
+  },
+  "items": [
+    {
+      "id": "N01",
+      "claim": "Lemma 2.1: general C1,1 verification and calibrated attainment",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.C11Verification",
+          "declarations": [
+            "actual_value_le"
+          ]
+        },
+        {
+          "module": "ItoPort.C11CalibratedGain",
+          "declarations": [
+            "actual_attainment"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Positive-domain local C1,1, bounded slope, Lebesgue-a.e. generator inequality; no global absolute-generator-growth premise. Deterministic-time calibrated proof closes the conclusion without requiring renewal as its proof route.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "N02",
+      "claim": "Proposition 2.2: actual all-cost pair value, optimizer, derivative and switching rate",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualControlRates",
+          "declarations": [
+            "pair_value_eq_measure",
+            "pair_exists_optimal_policy",
+            "pair_value_eq_bestHolding_iff_extendedCost_le",
+            "pair_exists_optimal_active_rate"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Numbered control result complete. Literal actual post-switch cycle length J, two-switch identification and actual expected renewal rate are also supplied by the completed periodic-policy APIs recorded under U06.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N03",
+      "claim": "Theorem 3.1: exact finite-menu inactivity threshold",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualCIRControl",
+          "declarations": [
+            "value_eq_anchor_iff_threshold_le"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N04",
+      "claim": "Example 3.2: actual fixed-cycle gain and nonsubmodularity",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ThreeLevelStochasticExample",
+          "declarations": [
+            "policy_gain_enclosure",
+            "policy_gain_gt_printed",
+            "all_pairs_inactive_full_active",
+            "increment_not_submodular"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "N05",
+      "claim": "Proposition 3.3: edge ceiling, shape and sharp limit",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "Switching.CIRRatio",
+          "declarations": [
+            "sigma_properties",
+            "ceiling_eq_paperW"
+          ]
+        },
+        {
+          "module": "Switching.SigmaDerivative",
+          "declarations": [
+            "cir_sigma_hasDerivAt"
+          ]
+        },
+        {
+          "module": "Switching.SigmaSecondDerivative",
+          "declarations": [
+            "cir_sigma_second_deriv_pos"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual CIR theta hypotheses are supplied by existing main consumers; S2.1 analytic representation is aggregate-verified in N19.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N06",
+      "claim": "Theorem 3.4: sharp menu-size bound and asymptotic optimality",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualMenuSize",
+          "declarations": [
+            "sharp_size_bound",
+            "strict_size_bound",
+            "threshold_eq_anchorMax",
+            "geometric_unique_maximizer",
+            "optimal_size_coefficient"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N07",
+      "claim": "Corollary 3.5: simultaneous indispensability versus every proper submenu",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualSubmenuIndispensable",
+          "declarations": [
+            "exists_all_proper_inactive_and_gap",
+            "eventually_only_full_preserves_value"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N08",
+      "claim": "Proposition 3.6: log-spread path-length reduction",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.LogSpreadBound",
+          "declarations": [
+            "menu_path_length_lt",
+            "costPath_length_lt"
+          ]
+        },
+        {
+          "module": "ItoPort.BoundedRangeExample",
+          "declarations": [
+            "improving_costPath_length_le_three",
+            "gammaThreshold_eq_shortThreshold"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N09",
+      "claim": "Theorem 4.1: small-cost adjacent value and attainment",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualCIRControl",
+          "declarations": [
+            "exists_cost_interval_value_and_attainment",
+            "exists_cost_interval_value_eq_sum_pair_values"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N10",
+      "claim": "Corollary 4.2: actual small-cost expansion, derivative and expected switch frequency",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualCIRControl",
+          "declarations": [
+            "value_remainder_isBigO",
+            "deficit_div_cost_pow_tendsto",
+            "exists_cost_interval_with_derivative"
+          ]
+        },
+        {
+          "module": "ItoPort.ActualControlRates",
+          "declarations": [
+            "adjacent_exists_cost_interval_optimal_rate"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Expected frequency is the manuscript scope; an almost-sure frequency theorem is unnecessary.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N11",
+      "claim": "Proposition 4.3: full F=2 cost interval classification through 0.085",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ShapeTwoBandTouch",
+          "declarations": [
+            "existsUnique_actual_touch"
+          ]
+        },
+        {
+          "module": "ItoPort.ShapeTwoNNTransition",
+          "declarations": [
+            "exists_unique_precise_local_transition_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.ShapeTwoZeroAnchor",
+          "declarations": [
+            "adjacent_optimal_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.ShapeTwoNNOverlapCover",
+          "declarations": [
+            "adjacent_optimal_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.ShapeTwoSuccessorControl",
+          "declarations": [
+            "value_and_named_attainment",
+            "adjacent_value_and_strict_gap"
+          ]
+        },
+        {
+          "module": "ItoPort.ShapeTwoGlobalOptimality",
+          "declarations": [
+            "first_band_touch",
+            "contactCost_precise",
+            "classification",
+            "adjacent_optimal_iff",
+            "exists_unique_global_transition"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Full actual first-NN classification: all positive costs through the same exact contact, exact earlier band touch, contact coattainment, named fully optimal successor and strict exclusion of every adjacent policy through cost 0.085. 70 wide and 414 overlap cells are included in the successful aggregate audit.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "N12",
+      "claim": "Lemma 5.1: canonical least middle bias",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CanonicalLeastMiddle",
+          "declarations": [
+            "exists_specification"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "General C1,1 supersolution minimality is aggregate-verified in U09.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N13",
+      "claim": "Theorem 5.2: exact actual deletion criterion and strict failed-test improvement",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CanonicalDeletionTheorem",
+          "declarations": [
+            "actual_deletion_iff",
+            "actual_value_strict_of_not_upperObstacle"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N14",
+      "claim": "Proposition 5.3: exact finite contact test with at most eight candidates",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CanonicalFiniteContact",
+          "declarations": [
+            "actual_exists_deletion_test"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Same actual canonical middle and correct continuous entrance extension. Numerical root isolation executable is outside this proposition.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N15",
+      "claim": "Lemma 6.1: compatible certificate and both calibrated attaining policy branches",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.FourThresholdControl",
+          "declarations": [
+            "value_eq_and_attainment_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.CompatibleAdjacentControl",
+          "declarations": [
+            "value_eq_and_attainment_ae_driver"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N16",
+      "claim": "Theorem 6.2: two-sided transverse contact, local deletion boundary, actual optimizers and slopes",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.TransverseContactControl",
+          "declarations": [
+            "exists_two_sided_control_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.DeletionBoundary",
+          "declarations": [
+            "unique_local_boundary_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.ContactPolicyLeverage",
+          "declarations": [
+            "exists_two_optimizers_with_leverage_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.ContactBranchSmooth",
+          "declarations": [
+            "exists_smooth_branches"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Displayed analytic contact/order/positive-gap conditions remain legitimate theorem hypotheses. Concrete parameters are V08; literal cycle identities are U20.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N17",
+      "claim": "Corollary 6.3: actual kink and frozen-policy one-sided regret",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ContactValueKink",
+          "declarations": [
+            "actual_one_sided_derivatives_ae"
+          ]
+        },
+        {
+          "module": "ItoPort.TransverseContactRegret",
+          "declarations": [
+            "exists_outer_policy_physical_regret"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "N18",
+      "claim": "Lemma S1.1: deterministic-horizon expected delayed renewal reward",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.IIDDelayedRenewalReward",
+          "declarations": [
+            "expected_reward_tendsto"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Primitive iid marked-cycle and actual partial-reward/variation hypotheses are the stated abstract lemma inputs. Count limit and incomplete-cycle error are internally derived. Concrete actual CIR applications are recorded under U06 and U02.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "N19",
+      "claim": "Lemma S2.1: genuine all-order derivatives and Kummer representation",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ThetaAllDerivatives",
+          "declarations": [
+            "iteratedDeriv_eq_integral",
+            "iteratedDeriv_pos",
+            "theta_contDiff",
+            "theta_tendsto_atTop"
+          ]
+        },
+        {
+          "module": "ItoPort.ThetaHypergeometric",
+          "declarations": [
+            "theta_hasSum",
+            "theta_eq_gamma_mul_regularizedHGFun",
+            "hypergeometric_radius",
+            "gamma_ratio_eq_hypergeometric"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "N20",
+      "claim": "Theorem S2.2: finite-K envelope and small-spread equality",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.LogSpreadBound",
+          "declarations": [
+            "gammaThreshold_le_finiteLogBound",
+            "gammaThreshold_eq_anchorMax_of_smallSpread"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "U01",
+      "claim": "Physical CIR/time/policy/objective normalization",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.PhysicalCIRSDE",
+          "declarations": [
+            "diffusionClass_coe",
+            "constructed_filtered"
+          ]
+        },
+        {
+          "module": "ItoPort.ItoClockScaling",
+          "declarations": [
+            "terminal",
+            "continuousMod_smul"
+          ]
+        },
+        {
+          "module": "ItoPort.PhysicalCIRControl",
+          "declarations": [
+            "finiteGain_toPhysical",
+            "gain_toPhysical",
+            "value_eq_normalized"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual Brownian/raw-Ito clock, positive adapted physical state, exact policy bijection and extended expected payoff scaling all target-checked; infinite-count policies retained.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U02",
+      "claim": "Actual positive CIR, moments, comparison, strong Markov and Gamma invariant law",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CIRComparison",
+          "declarations": [
+            "constructed_comparison",
+            "constructed_integral_abs_sub_eq"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRMarkov",
+          "declarations": [
+            "actual_condExp",
+            "actual_integral"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRStrongMarkov",
+          "declarations": [
+            "actual_condExp"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFeller",
+          "declarations": [
+            "constructed_expectation"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRGammaState",
+          "declarations": [
+            "map_coe_law"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRExpectedAverages",
+          "declarations": [
+            "average_tendsto_of_reward"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRGammaInvariant",
+          "declarations": [
+            "expected_reward_tendsto",
+            "integral_transition",
+            "integral_transition_real"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual positive CIR/moments/comparison, arbitrary supplied-stopping-time strong Markov, and Gamma invariance of the actual Feller transition action on every bounded continuous test are frozen/PASS. The invariant identity is derived from genuine actual iid-cycle Cesaro, not weak generator stationarity. No separate Gamma-initial SDE is claimed or required.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U03",
+      "claim": "Admissible all-policy objective, affine fees, initial state/label independence",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualAffineFees",
+          "declarations": [
+            "value_eq_anchor_iff_threshold_le",
+            "pair_value_eq_measure",
+            "adjacent_exists_cost_interval_optimal_rate"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRInitialStateValue",
+          "declarations": [
+            "repaired_value_eq"
+          ]
+        },
+        {
+          "module": "ItoPort.PolicyInitializationGain",
+          "declarations": [
+            "value_initialLabel_eq"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Same supplied probability basis/filtration, all positive costs; no unrelated-basis equality claimed.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "U04",
+      "claim": "Actual signed Gamma-L1 Green occupation at positive first hits",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CIRGreenOccupation",
+          "declarations": [
+            "occupation_eq_upward",
+            "occupation_eq_downward",
+            "expected_reward_upward",
+            "expected_reward_downward"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual occupation equality and genuine absolute integrability, including signed-parts handling, are conclusions.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U05",
+      "claim": "Finite-mean stopped noise/Dynkin and averaged after-entry estimate",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CIRFilteredStoppedBiasNoise",
+          "declarations": [
+            "terminalNoise_memLp_centered"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFilteredStoppedDynkin",
+          "declarations": [
+            "expected_identity"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBetweenStops",
+          "declarations": [
+            "dynkin",
+            "noise_difference"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBetweenStopsOccupation",
+          "declarations": [
+            "stopped_balance",
+            "integrable_and_balance"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual supplied-filtration finite-mean stopping, genuine terminal L2 centering and original-AE-driver after-entry state/occupation balance are frozen/PASS. No unrelated random-initial SDE construction or conditional random-label centering is asserted.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U06",
+      "claim": "Actual threshold-policy entry, repeated iid cycles, duration and reward interpretation",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CIRStoppingRestart",
+          "declarations": [
+            "path_identification",
+            "path_hasLaw",
+            "path_indepFun"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRStoppingRestartEvent",
+          "declarations": [
+            "expected_functional_on_event"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRRegenerativeTimes",
+          "declarations": [
+            "times_all_finite",
+            "state_at_times"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRRegenerativeMarks",
+          "declarations": [
+            "mark_eq_canonical",
+            "mark_hasLaw",
+            "mark_indepFun"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRCycleOccupation",
+          "declarations": [
+            "atStop_measurable",
+            "increment_measurable"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFirstHitMarks",
+          "declarations": [
+            "firstMark_stopped_measurable",
+            "firstMark_integrable",
+            "mean_reward_upward",
+            "mean_reward_downward"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRIndependentLegs",
+          "declarations": [
+            "legs_iIndepFun",
+            "leg_identDistrib_firstMark",
+            "leg_integrable"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRTwoPointCycles",
+          "declarations": [
+            "cycles_iIndepFun",
+            "cycles_identDistrib",
+            "mean_length",
+            "mean_reward",
+            "expected_reward_tendsto"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRPeriodicCycleMarks",
+          "declarations": [
+            "cycles_properties",
+            "cycle_means",
+            "regeneration_state"
+          ]
+        },
+        {
+          "module": "ItoPort.RelaxedFourThresholdCyclePath",
+          "declarations": [
+            "lower_cycle_count",
+            "upper_cycle_count",
+            "mirror_lower_cycle_count",
+            "mirror_upper_cycle_count"
+          ]
+        },
+        {
+          "module": "ItoPort.SequentialHoldingReward",
+          "declarations": [
+            "integral_process_at_event"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRPeriodicCyclePast",
+          "declarations": [
+            "future_legs_indep_past",
+            "cycle_indep_past"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedCycleTimes",
+          "declarations": [
+            "returnFrom_stopping",
+            "lower_probability",
+            "return_finite_state"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRPathCycleMarks",
+          "declarations": [
+            "marked_cycles",
+            "named_policy_cycle_payoff",
+            "cycle_indep_past",
+            "cycle_means"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRCanonicalMarkMoments",
+          "declarations": [
+            "means"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRIntegrableRestartEvent",
+          "declarations": [
+            "reward_on_event",
+            "variation_on_event"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedCycleMeans",
+          "declarations": [
+            "duration_mean",
+            "nonmirror_mean",
+            "mirror_mean"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdRegenerationPath",
+          "declarations": [
+            "cycleTimes_eq_twoPoint",
+            "all_cycle_entries"
+          ]
+        },
+        {
+          "module": "ItoPort.RegenerativeVariationBound",
+          "declarations": [
+            "partialRewardBound"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRPathCycleChargedMarks",
+          "declarations": [
+            "marked_cycles",
+            "named_policy_cycle_payoff",
+            "mean_reward",
+            "mean_duration_pos"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedEntranceCycle",
+          "declarations": [
+            "nonmirror_mean",
+            "mirror_mean"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRTwoSidedOccupation",
+          "declarations": [
+            "integrable_mean"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedCycleShift",
+          "declarations": [
+            "returnFrom_shift",
+            "return_duration_shift"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRPathCycleRenewal",
+          "declarations": [
+            "expected_netReward_tendsto",
+            "expected_netReward_green"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedCycleRewards",
+          "declarations": [
+            "integrable_mean"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRPathCycleFrequency",
+          "declarations": [
+            "named_policy_expected_count"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedCycleVariation",
+          "declarations": [
+            "reward_abs_le"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRRegenerativeFunctional",
+          "declarations": [
+            "observable_hasLaw",
+            "observable_indepFun"
+          ]
+        },
+        {
+          "module": "ItoPort.RegenerativeVariationRenewal",
+          "declarations": [
+            "expected_reward_tendsto"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedRegeneration",
+          "declarations": [
+            "all_finite_states"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdRegeneration",
+          "declarations": [
+            "marks_iIndepFun",
+            "marks_identDistrib",
+            "marks_identDistrib_firstMark",
+            "mark_indep_past"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdMarkIntegrability",
+          "declarations": [
+            "firstMark_integrable",
+            "firstMark_running_reward_integrable",
+            "firstMark_mean_duration_pos",
+            "firstMark_mean_count"
+          ]
+        },
+        {
+          "module": "ItoPort.BranchedCyclePolicyPath",
+          "declarations": [
+            "return_count",
+            "holding"
+          ]
+        },
+        {
+          "module": "ItoPort.BranchedMirrorPolicyPath",
+          "declarations": [
+            "return_count"
+          ]
+        },
+        {
+          "module": "ItoPort.BranchedCyclePolicyReward",
+          "declarations": [
+            "selected_eq_reward"
+          ]
+        },
+        {
+          "module": "ItoPort.BranchedMirrorPolicyReward",
+          "declarations": [
+            "selected_eq_reward"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedCycleMarkedMoments",
+          "declarations": [
+            "fromMark_stopped_measurable",
+            "integrable"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedEntranceMarks",
+          "declarations": [
+            "all_finite_states",
+            "integrable",
+            "mean_mark_length_pos"
+          ]
+        },
+        {
+          "module": "ItoPort.CountedOccupationVariation",
+          "declarations": [
+            "bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalCycleReward",
+          "declarations": [
+            "nonmirror_mean",
+            "mirror_mean",
+            "entrance_nonmirror_mean",
+            "entrance_mirror_mean",
+            "nonmirrorNetReward_eq_policy",
+            "mirrorNetReward_eq_policy",
+            "nonmirror_expected_reward",
+            "mirror_expected_reward"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedCycleMarkBounds",
+          "declarations": [
+            "firstMark_abs_le",
+            "mean_duration_pos"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdRenewalReward",
+          "declarations": [
+            "expected_netReward_tendsto",
+            "expected_netReward_firstCycle"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedMarkShift",
+          "declarations": [
+            "fromMark_shift"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedIndependentMarks",
+          "declarations": [
+            "marks_hasLaw",
+            "mark_indep_past",
+            "marks_iIndepFun",
+            "marks_integrable"
+          ]
+        },
+        {
+          "module": "ItoPort.BranchedMirrorPolicyRegeneration",
+          "declarations": [
+            "all_cycle_entries",
+            "all_cycle_counts",
+            "index_zero_boundary"
+          ]
+        },
+        {
+          "module": "ItoPort.RelaxedPolicyShift",
+          "declarations": [
+            "count_shift",
+            "process_shift",
+            "primitive_shift"
+          ]
+        },
+        {
+          "module": "ItoPort.BranchedCyclePolicyRegeneration",
+          "declarations": [
+            "all_cycle_entries",
+            "fromMark_eq"
+          ]
+        },
+        {
+          "module": "ItoPort.BranchedMirrorMarkRegeneration",
+          "declarations": [
+            "actual_cycles",
+            "entrance_actual_cycles"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedClock",
+          "declarations": [
+            "unbounded",
+            "clock_tendsto",
+            "prefix_length_eq"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedPolicyRenewal",
+          "declarations": [
+            "expected_netReward_tendsto",
+            "canonical_nonmirror_tendsto",
+            "canonical_nonmirror_rate",
+            "mean_length_eq",
+            "meanCycleLength_pos"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRBranchedMirrorRenewal",
+          "declarations": [
+            "expected_netReward_tendsto",
+            "canonical_mirror_tendsto",
+            "canonical_mirror_rate",
+            "mean_length_eq",
+            "entryJump_pos"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual recurrence, joint marked iid, whole stopped-past independence, genuine Gamma-L1 moments, original-policy cumulative coordinates and unbounded clocks are proved for the periodic, four-threshold and both branched policies. Their genuine finite-horizon expected renewal-payoff limits are complete, including gamma=0. Both S4 canonical rates equal g+delta/E[T] with the genuine positive explicit mean; only positive gamma requires lower contact. Canonical-rate adapters retain the analytic outer-band/middle-generator/contact hypotheses already constructed for the actual canonical Specification; desired stochastic results are never inputs. Existing initial-entry and charged-initialization results provide arbitrary starts.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U07",
+      "claim": "Arbitrary fixed-null occupation and actual general C1,1 Ito",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ActualCIRNullOccupation",
+          "declarations": [
+            "map_prod_absolutelyContinuous",
+            "ae_path_occupation_null_all_horizons"
+          ]
+        },
+        {
+          "module": "ItoPort.C11CIRBiasIto",
+          "declarations": [
+            "exists_filtered_formula"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U08",
+      "claim": "Actual graph flow decomposition, duality and least potential",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.PathCycleDecomposition",
+          "declarations": [
+            "BalancedFlow.exists_convex_cycle_decomposition",
+            "Cycle.sources_nodup"
+          ]
+        },
+        {
+          "module": "ItoPort.PathCycleMean",
+          "declarations": [
+            "gamma_primal_dual",
+            "gamma_least_potential"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "U09",
+      "claim": "Canonical middle below every stated C1,1 generator supersolution",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.C11CanonicalComparison",
+          "declarations": [
+            "canonical_middle_le"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual local-Lipschitz derivative/a.e. generator condition; does not claim arbitrary distributional supersolutions.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U10",
+      "claim": "Quadratic/cubic arithmetic dynamic-program complexity",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.PathDynamicProgrammingCost",
+          "declarations": [
+            "decision_threshold_iff",
+            "decision_work_exact",
+            "decision_work_le"
+          ]
+        },
+        {
+          "module": "ItoPort.PathLengthDynamicProgrammingCost",
+          "declarations": [
+            "program_threshold",
+            "program_work_le",
+            "threshold_work_le"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual counted arithmetic/comparison program, not Lean runtime, indexing/allocation or bit complexity.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U11",
+      "claim": "Arbitrary finite-menu activity at/above first midpoint",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.HighPremiumMenuControl",
+          "declarations": [
+            "exists_best_holding_lt_value",
+            "bestHolding_lt_value"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual argmax holding label and all-cost active pair embedded; midpoint tie included.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U12",
+      "claim": "Smooth crossing/sigma, endpoint limits, positive-range bijection and second-derivative limit",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.SigmaSmooth",
+          "declarations": [
+            "crossing_contDiffOn",
+            "sigma_contDiffOn"
+          ]
+        },
+        {
+          "module": "ItoPort.SigmaEndpoints",
+          "declarations": [
+            "sigma_bijOn",
+            "crossing_tendsto_zero",
+            "sigma_second_tendsto_zero"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U13",
+      "claim": "Improper sigma integral and logarithmic endpoint control",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.SigmaImproperIntegral",
+          "declarations": [
+            "theta_exp_lower_paper",
+            "crossing_log_bound",
+            "sigma_log_bound",
+            "sigma_intervalIntegrable",
+            "sigma_improper_tendsto"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Existing main midpoint/refinement identities remain verified; genuine endpoint integrability now added.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U14",
+      "claim": "Mixed flat/proportional cost explicit-cycle criterion and pure proportional cutoff",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.MixedCycleCosts",
+          "declarations": [
+            "cycleCost_eq",
+            "exists_positive_entry_iff",
+            "cutoff_lt_ceiling"
+          ]
+        },
+        {
+          "module": "ItoPort.MixedCycleControl",
+          "declarations": [
+            "actual_average",
+            "exists_initialized",
+            "exists_improving_of_surplus"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual marked charges, finite initialization and zero-charge case included. All-policy mixed-cost inactivity remains explicitly open in the manuscript and is not a completion target.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U15",
+      "claim": "Small-cost local area expansions and nested binary hysteresis interpretation",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.AdjacentControlAsymptotics",
+          "declarations": [
+            "value_remainder_isBigO",
+            "exists_cost_interval_with_derivative"
+          ]
+        },
+        {
+          "module": "ItoPort.NestedHysteresis",
+          "declarations": [
+            "high_implies_high"
+          ]
+        },
+        {
+          "module": "ItoPort.NestedHysteresisEncoding",
+          "declarations": [
+            "process_value"
+          ]
+        },
+        {
+          "module": "ItoPort.NestedHysteresisEvents",
+          "declarations": [
+            "not_simultaneous"
+          ]
+        },
+        {
+          "module": "ItoPort.NestedHysteresisJumpCount",
+          "declarations": [
+            "jumpSet_eq_events",
+            "intrinsicCount_eq_sum"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Literal actual binary nesting, arbitrary mode-value/reward telescope and intrinsic actual label-jump count=sum binary counts are frozen/PASS even with overlapping bands. Intrinsic jumps are defined independently from the binary event sets, then identified. No legacy separated-chain identity or new universal Policy wrapper is claimed; actual Theorem 4.1 attainment was already proved separately.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "U16",
+      "claim": "Actual Huber certificate, gluing, strip and generator error",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.AdjacentStochasticCertificate",
+          "declarations": [
+            "criteria_certificate",
+            "criteria_generator_le_product_ae"
+          ]
+        },
+        {
+          "module": "ItoPort.AdjacentStochasticRegularity",
+          "declarations": [
+            "finite_exception_certificate"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Numerical finite cost ranges are V04/V07, not implied by the existential small-cost certificate.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "U17",
+      "claim": "Inactive-outer deletion and positive pair-gap comparison",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.InactiveDeletionControl",
+          "declarations": [
+            "inactive_outer_dichotomy_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.ControlMenuMonotonicity",
+          "declarations": [
+            "outer_value_lt_triple_of_pairGap_pos"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "U18",
+      "claim": "Canonical S3 height/root/unique-zero algorithm and S4 localized actual improvement",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CanonicalEntranceCriterion",
+          "declarations": [
+            "gamma_zero_iff_height_test",
+            "horizontal_isLeast_of_height_test"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalContactRoots",
+          "declarations": [
+            "mem_domain_iff_roots",
+            "gamma_contDiffOn",
+            "beta_contDiffOn"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalTangentEquation",
+          "declarations": [
+            "exists_search_characterization"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalViolationLocalization",
+          "declarations": [
+            "middle_violation_localizes"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalDeletionTheorem",
+          "declarations": [
+            "actual_value_strict_of_not_upperObstacle"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Exact mathematical solver characterization; not an executable root-isolation program. Actual S4 first-cycle mean identities and both repeated-policy renewal limits are complete and recorded under U06.",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "U19",
+      "claim": "Actual smooth branches, premium slopes, supporting lines and contact leverage",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.PairValueChart",
+          "declarations": [
+            "value_contDiffOn_active"
+          ]
+        },
+        {
+          "module": "ItoPort.ContactBranchSmooth",
+          "declarations": [
+            "exists_smooth_branches"
+          ]
+        },
+        {
+          "module": "ItoPort.ContactPolicyLeverage",
+          "declarations": [
+            "exists_two_optimizers_with_leverage_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.ContactValueConvex",
+          "declarations": [
+            "exists_convexOn_value_ae_driver"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "baseline_aggregate_verified"
+    },
+    {
+      "id": "U20",
+      "claim": "Actual four-cycle exit probability, failure count, occupations and cycle J",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CIRTwoSidedExit",
+          "declarations": [
+            "firstHit_probability"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdCyclePath",
+          "declarations": [
+            "return_is_actual_intervention"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdHistoryShift",
+          "declarations": [
+            "history_shift",
+            "count_shift",
+            "process_shift"
+          ]
+        },
+        {
+          "module": "ItoPort.GeometricTrialReward",
+          "declarations": [
+            "expected_failureCount",
+            "nnrealReward_integrable_and_integral",
+            "first_success_ae"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdCycleRotation",
+          "declarations": [
+            "upper_is_actual_intervention",
+            "return_is_next_intervention",
+            "exists_return_intervention"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRExitTrialCycles",
+          "declarations": [
+            "starts_finite_state",
+            "exits_finite_state"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRExitTrialMarks",
+          "declarations": [
+            "marks_iIndepFun",
+            "marks_identDistrib"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRExitTrialMoments",
+          "declarations": [
+            "success_probability",
+            "first_success_ae",
+            "failure_count_integrable_and_integral"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdTrialPath",
+          "declarations": [
+            "first_upper_eq_success",
+            "successful_trial_count",
+            "failureCount_at_success"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdOccupationRenewal",
+          "declarations": [
+            "first_switch_renewal",
+            "middle_success",
+            "middle_failure",
+            "high_restart"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdRenewal",
+          "declarations": [
+            "middle_expected",
+            "canonical_middle_mean",
+            "high_mean_from_a"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdOccupation",
+          "declarations": [
+            "actual_integrable_mean",
+            "high_expected"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdFailureCount",
+          "declarations": [
+            "actual_counts_eq_geometric",
+            "failure_count_integrable_and_integral",
+            "intervention_count_integrable_and_integral"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRExitTrialReturnReward",
+          "declarations": [
+            "return_duration_on_event",
+            "accumulatedReturn_integrable_and_integral"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdCycleMeans",
+          "declarations": [
+            "modeOccupation_integrable",
+            "mean_duration",
+            "mean_low_mode",
+            "mean_high_mode",
+            "mean_middle_mode"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdCycleCount",
+          "declarations": [
+            "cycle_count",
+            "cycle_count_eq_shifted_middle"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdCycleCount",
+          "declarations": [
+            "cycleCount_integrable_and_integral"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdRegenerationPath",
+          "declarations": [
+            "cycleTimes_eq_twoPoint",
+            "all_cycle_entries"
+          ]
+        },
+        {
+          "module": "ItoPort.FourThresholdCycleMarksPath",
+          "declarations": [
+            "mark_eq_firstMark_shift",
+            "canonical_measurable"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRRegenerativeFunctional",
+          "declarations": [
+            "observable_hasLaw",
+            "observable_indepFun"
+          ]
+        },
+        {
+          "module": "ItoPort.RegenerativeVariationRenewal",
+          "declarations": [
+            "expected_reward_tendsto"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdRegeneration",
+          "declarations": [
+            "marks_iIndepFun",
+            "marks_identDistrib",
+            "marks_identDistrib_firstMark",
+            "mark_indep_past"
+          ]
+        },
+        {
+          "module": "ItoPort.CIRFourThresholdMarkIntegrability",
+          "declarations": [
+            "firstMark_integrable",
+            "firstMark_running_reward_integrable",
+            "firstMark_mean_duration_pos",
+            "firstMark_mean_count"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Literal first a-start actual probability, genuine L1 J/T1/T2/T3, failures and E original count=3+2rho are complete. Repeated returns belong to the same original counted policy; their four-coordinate marks are actual joint iid and independent of the entire original stopped past. Whole first-mark L1 follows from Gamma-L1 envelope occupation and actual count moments. The actual full S5 renewal-payoff limit is also complete and recorded under U06.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V01",
+      "claim": "Three-level opening example numerical actual gain and nonsubmodularity",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ThreeLevelStochasticExample",
+          "declarations": [
+            "policy_gain_enclosure",
+            "all_pairs_inactive_full_active",
+            "increment_not_submodular"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V02",
+      "claim": "Four-level longer-path numerical counterexample",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.FourLevelLengthCounterexample",
+          "declarations": [
+            "full_minus_short_bounds",
+            "full_gt_every_short",
+            "threshold_eq_fullScore"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V03",
+      "claim": "R=100 finite menu and every proper-submenu numerical separation",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.GeometricR100Numerics",
+          "declarations": [
+            "full_threshold_bounds",
+            "max_anchored_threshold_bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.GeometricR100Control",
+          "declarations": [
+            "all_proper_inactive_and_strict_gap"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual reindexed anchored thresholds, all proper nonempty submenus including deleted anchor and singleton, every initial label.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V04",
+      "claim": "Two printed small-cost intervals for F=124/45 and eta=1.22",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.Shape124NumericKernel",
+          "declarations": [
+            "Point.power_bounds",
+            "Point.curve_bounds",
+            "Point.bandArea_bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.ExplicitAdjacentIntervals",
+          "declarations": [
+            "shape124_bands",
+            "shapeTwo_bands",
+            "shape124_endpoint_margin"
+          ]
+        },
+        {
+          "module": "ItoPort.ExplicitAdjacentControl",
+          "declarations": [
+            "shape124",
+            "shapeTwo"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Both explicit whole positive-cost intervals, actual canonical root containment, all-cost smoothing, literal .25979<.262492 margin, actual full value and attaining adjacent policy/count/expected average are frozen/PASS. The near-zero tail is proved analytically; finite closed cost cells cover the remainder.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V05",
+      "claim": "Nominal 18bp transformed cost, full/adjacent gap and physical deletion loss",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.NominalLogCost",
+          "declarations": [
+            "cost_bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124NominalPairs",
+          "declarations": [
+            "pair12_tube",
+            "pair23_tube",
+            "pair13_tube"
+          ]
+        },
+        {
+          "module": "ItoPort.RationalGammaNormalization",
+          "declarations": [
+            "normalization_124_45_bounds",
+            "inverse_normalization_124_45_bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124NominalFourData",
+          "declarations": [
+            "certificate"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124NominalPairValues",
+          "declarations": [
+            "pair12_value_bounds",
+            "pair23_value_bounds",
+            "pair13_value_bounds",
+            "adjacentSum_le"
+          ]
+        },
+        {
+          "module": "ItoPort.NormalizedFourThresholdControl",
+          "declarations": [
+            "value_eq_and_attainment",
+            "value_bounds",
+            "adjacent_gain_lt_value"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124NominalControl",
+          "declarations": [
+            "value_bounds",
+            "adjacent_gap",
+            "attained",
+            "physical_deletion_bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124NominalMargins",
+          "declarations": [
+            "margins",
+            "adjacent_bands_contain",
+            "exists_calibrated_with_margins"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual nominal log-cost full value, attainment, gap above literal adjacent sum and physical deletion interval, plus all three printed strict area margins and both actual adjacent bands containing 3/4, are frozen/PASS. No restricted-supremum equality is inferred from the literal adjacent sum.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V06",
+      "claim": "Rounded deletion rows, positive-entry improving cycle and zero-entrance example",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CanonicalDeletionTheorem",
+          "declarations": [
+            "actual_deletion_iff"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalEntranceCriterion",
+          "declarations": [
+            "gamma_zero_iff_height_test"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124LowPremiumControl",
+          "declarations": [
+            "outer_region",
+            "value_eq_outer",
+            "physical_deletion_eq_zero"
+          ]
+        },
+        {
+          "module": "ItoPort.ShiftedCompatibleUpper",
+          "declarations": [
+            "outer_region_ae_driver"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalEntranceExample",
+          "declarations": [
+            "gamma_zero",
+            "exists_zero_entrance"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalFixedGainShooting",
+          "declarations": [
+            "exists_unique_auxiliary",
+            "identifies_canonical"
+          ]
+        },
+        {
+          "module": "ItoPort.EntranceCycleControl",
+          "declarations": [
+            "selected_high_bias",
+            "exists_improving_policy",
+            "mean_cycleDuration_bounds",
+            "policy_gain"
+          ]
+        },
+        {
+          "module": "ItoPort.EntranceCycleCertificate",
+          "declarations": [
+            "delta_bounds",
+            "gain_increment_bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.CanonicalFixedGainMiddle",
+          "declarations": [
+            "middle_eq",
+            "maximumExcess_isGreatest",
+            "entry_excess_eq",
+            "value_strict_of_area23"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124CanonicalTable",
+          "declarations": [
+            "low_pairGap",
+            "high_pairGap",
+            "low_contacts",
+            "high_contacts",
+            "low_maximum",
+            "high_maximum",
+            "low_specification",
+            "high_specification"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124CanonicalCycle",
+          "declarations": [
+            "entry_selects_upper",
+            "expected_duration_bounds",
+            "cycle_mean",
+            "policy_gain",
+            "physical_policy_increment"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Both actual canonical rows now certify D/gamma/beta/k and the attained global positive-state maximum m in strict half-unit bins. At b=0.060, the same canonical entry selects s=3; its actual branched return is genuinely L1 with the printed E[T] enclosure, and an all-initial actual policy has the certified gain. Its actual physical time-change gain minus the actual outer supremum rounds to 1.6739bp, distinct from optimal deletion loss 1.6952bp. The zero-entrance example also has parameter-only gamma=0, narrow beta/delta/J/gain, actual selected s=3 and genuine actual initialized policy/return mean. The actual repeated-policy proofs and both renewal limits are complete under U06.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V07",
+      "claim": "Full numerical first-NN classification",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.ShapeTwoBandTouch",
+          "declarations": [
+            "existsUnique_actual_touch"
+          ]
+        },
+        {
+          "module": "ItoPort.ShapeTwoSuccessorControl",
+          "declarations": [
+            "value_and_named_attainment",
+            "adjacent_value_and_strict_gap"
+          ]
+        },
+        {
+          "module": "ItoPort.ShapeTwoGlobalOptimality",
+          "declarations": [
+            "first_band_touch",
+            "contactCost_precise",
+            "classification",
+            "adjacent_optimal_iff",
+            "exists_unique_global_transition"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Full actual first-NN classification: all positive costs through the same exact contact, exact earlier band touch, contact coattainment, named fully optimal successor and strict exclusion of every adjacent policy through cost 0.085. 70 wide and 414 overlap cells are included in the successful aggregate audit.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    },
+    {
+      "id": "V08",
+      "claim": "Concrete nominal premium contact eta in [1.39631804,1.39631806]",
+      "status": "aggregate_verified",
+      "final_apis": [
+        {
+          "module": "ItoPort.CertifiedPremiumContact",
+          "declarations": [
+            "exists_unique_contact",
+            "exists_control_transition",
+            "physical_bracket"
+          ]
+        },
+        {
+          "module": "ItoPort.NormalizedContactSlopes",
+          "declarations": [
+            "slopeGap_eq",
+            "gap_bounds",
+            "scaled_bounds"
+          ]
+        },
+        {
+          "module": "ItoPort.PremiumContactRootBoxes",
+          "declarations": [
+            "ordered_of_normalized_boxes"
+          ]
+        },
+        {
+          "module": "ItoPort.NominalPremiumContact",
+          "declarations": [
+            "exists_unique_contact",
+            "premium_bounds",
+            "physicalPremium_bounds",
+            "pair_area_equations",
+            "remaining_area_lt",
+            "leverage_gap_bounds",
+            "actual_control_transition",
+            "actual_value_kink"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124ContactStatistics",
+          "declarations": [
+            "contact_statistics",
+            "actual_cycle_statistics",
+            "actual_optimizers_with_leverages"
+          ]
+        },
+        {
+          "module": "ItoPort.Shape124PreciseContact",
+          "declarations": [
+            "premium_mem",
+            "contact_rounding",
+            "printed_point_rounding",
+            "actual_cycle_rounding"
+          ]
+        }
+      ],
+      "remaining": [],
+      "scope_note": "Actual unique contact/control/kink, coarse whole-tube slope gap and actual policy/cycle statistics are complete. New refined same-contact bracket (1.396318046744,1.396318046764) and strict half-unit Rounded8 certify all printed p/T1/T2/T3/two leverages/difference both at actual contact and printed rational point. Actual-cycle wrapper retains genuine L1. Illustrative plotting-range certification is not added.",
+      "historical_target_status": "target_pass_frozen_aggregate_pending"
+    }
+  ],
+  "background": [
+    {
+      "claim": "Squared-Bessel alternative CIR derivation",
+      "status": "cited alternative route; not needed to duplicate actual CIR conclusions",
+      "remaining": "No representation theorem asserted formalized."
+    },
+    {
+      "claim": "Discussion recurrent-diffusion P/q identity, ordered zeros, GARCH inverse-Gamma example",
+      "status": "aggregate_verified; analytic density/flux scope only",
+      "final_apis": [
+        "ItoPort.RecurrentDensityGeometry.Density.P_div_q",
+        "ItoPort.RecurrentDensityGeometry.Density.pair_zeros_ordered",
+        "ItoPort.InverseGammaDensity.integral_density",
+        "ItoPort.InverseGammaDensity.integral_firstMoment",
+        "ItoPort.InverseGammaDensity.flux_hasDerivAt",
+        "ItoPort.InverseGammaDensity.flux_tendsto_zero",
+        "ItoPort.InverseGammaDensity.flux_tendsto_atTop",
+        "ItoPort.InverseGammaDensity.garch_flux_eq"
+      ],
+      "remaining": "No new general diffusion control theorem or actual GARCH SDE/invariant-process construction is claimed. These are the narrowly assigned scalar/stat-density certificates for the cited discussion."
+    }
+  ],
+  "source_review_report": "../formalization/ito_port/INDEPENDENT_REVIEW_V643.md",
+  "last_update": "2026-12-02: corrected stale aggregate-pending prose after independent review; all 48 inventoried groups retain their 2026-12-01 aggregate verification. See INDEPENDENT_REVIEW_V643.md for exact scope and qualifications.",
+  "current_aggregate_counts": {
+    "modules": 685,
+    "declarations": 43226,
+    "theorems": 35655,
+    "core_targets": 561
+  },
+  "scope_note": "Reviewed mathematical claim inventory, not all prose, literature, numerical plotting software, or publication novelty. Internal semantic review plus kernel/axiom validation; not external peer review."
+}

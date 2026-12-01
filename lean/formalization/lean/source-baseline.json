@@ -1,0 +1,31 @@
+{
+  "version": "5.5",
+  "commit": "5b375b5758cce0a9cfb66feb82c26719b1fdb408",
+  "snapshot_kind": "git_commit",
+  "workspace_head": "5b375b5758cce0a9cfb66feb82c26719b1fdb408",
+  "review_date": "2026-10-01",
+  "sha256": {
+    "draft/paper_switching_frequency_v5.5.tex": "6ea493abce2c188347f3a94cfc9879e6a9a3914cde26ea8449f849d957d69300",
+    "draft/paper_switching_frequency_v5.5_supplement.tex": "b44fd8e9e7f5b92b6e8d0381cbb066fe566cd95c35d683856f30d3003102a5cb"
+  },
+  "previous_baseline": {
+    "version": "4.4",
+    "commit": "ce43f0bbf85935fd89ff1c0c24a7a30ba4cd7f11",
+    "sha256": {
+      "draft/paper_switching_frequency_v4.4.tex": "dd46343e0279725ea399e30ef19a72bea9aabfb96bd7bf3ee06f988aa5b4b1bc",
+      "draft/paper_switching_frequency_v4.4_supplement.tex": "23c47ce378a3d575ada2a0ca88dc3fcb61dd5662f64a3e9c81266945db315b03"
+    }
+  },
+  "review_note": "Fresh review of all 15 main statements and the threshold/adjacent proof assumptions against COVERAGE; supplement unchanged. The earlier working-tree source was unavailable for an exact edit diff.",
+  "previous_working_tree_baseline": {
+    "version": "5.5",
+    "commit": null,
+    "snapshot_kind": "working_tree",
+    "workspace_head": "f64f3f859a6c02a54c062d2922c23d3703063cc0",
+    "review_date": "2026-10-01",
+    "sha256": {
+      "draft/paper_switching_frequency_v5.5.tex": "402cef12fd9e7a7de62d2ff37658931043fe0c4a2891ecf27ff12612fd6ced0f",
+      "draft/paper_switching_frequency_v5.5_supplement.tex": "b44fd8e9e7f5b92b6e8d0381cbb066fe566cd95c35d683856f30d3003102a5cb"
+    }
+  }
+}

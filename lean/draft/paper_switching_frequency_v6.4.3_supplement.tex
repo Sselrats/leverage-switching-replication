@@ -1,0 +1,955 @@
+% Version 6.4.3 mathematical supplement, 19 November 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+\usepackage{needspace}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\let\originalsection\section
+\renewcommand{\section}{\Needspace{7\baselineskip}\originalsection}
+\pagestyle{plain}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\Lgen}{\mathcal L}\newcommand{\M}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newtheorem{definition}[theorem]{Definition}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand{\Menu}{\mathcal M}\newcommand{\gen}{\mathcal L}
+\newcommand{\Pol}{\mathcal P}\newcommand{\ghat}{\widehat g}
+\newcommand{\Pone}{P_1}
+\newcommand{\PP}{\mathbb P}\newcommand{\Fb}{\mathbb F}\newcommand{\Fc}{\mathcal F}
+\newcommand{\Cs}{\mathcal C}\newcommand{\Rbar}{\overline R}\newcommand{\one}{\mathbf 1}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}\theoremstyle{plain}
+\newcommand{\mainref}[1]{\csname MainRef:#1\endcsname}
+% MAIN_REFERENCE_MAP_BEGIN
+\expandafter\def\csname MainRef:cor:indisp\endcsname{M3.5}
+\expandafter\def\csname MainRef:eq:areas\endcsname{M6.2}
+\expandafter\def\csname MainRef:eq:boundaryregret\endcsname{M6.5}
+\expandafter\def\csname MainRef:eq:ellQ\endcsname{M6.4}
+\expandafter\def\csname MainRef:eq:fourbounds\endcsname{M6.3}
+\expandafter\def\csname MainRef:eq:numericalparameters\endcsname{M2.1}
+\expandafter\def\csname MainRef:eq:order\endcsname{M6.1}
+\expandafter\def\csname MainRef:eq:sigmabound\endcsname{M3.4}
+\expandafter\def\csname MainRef:eq:size\endcsname{M3.5}
+\expandafter\def\csname MainRef:eq:smoothing\endcsname{M4.3}
+\expandafter\def\csname MainRef:ex:cycle\endcsname{M3.2}
+\expandafter\def\csname MainRef:fig:branches\endcsname{M2}
+\expandafter\def\csname MainRef:lem:compatible\endcsname{M6.1}
+\expandafter\def\csname MainRef:lem:majorant\endcsname{M5.1}
+\expandafter\def\csname MainRef:lem:verify\endcsname{M2.1}
+\expandafter\def\csname MainRef:prop:ceiling\endcsname{M3.3}
+\expandafter\def\csname MainRef:prop:firstnn\endcsname{M4.3}
+\expandafter\def\csname MainRef:tab:deletion-examples\endcsname{M1}
+\expandafter\def\csname MainRef:thm:adjacent\endcsname{M4.1}
+\expandafter\def\csname MainRef:thm:boundary\endcsname{M6.2}
+\expandafter\def\csname MainRef:thm:canonical\endcsname{M5.2}
+\expandafter\def\csname MainRef:thm:threshold\endcsname{M3.1}
+% MAIN_REFERENCE_MAP_END
+\hypersetup{pdftitle={Optimal Switching among Leverage Levels: From Pairs to Menus (Mathematical Supplement)}}
+\title{Optimal Switching among Leverage Levels:\\[5pt]
+\large From Pairs to Menus\\[4pt]
+\normalsize Mathematical Supplement}
+\author{}\date{19 November 2026}
+\begin{document}
+\maketitle
+Section S1 gives the Green formulas and the verification argument.
+Section S2 derives the edge ceiling and path-length bounds. Sections S3
+and S4 prove the middle-level deletion test: S3 constructs the least
+middle bias, and S4 constructs an improving cycle when that bias violates
+a switching bound. Section S5 proves the transverse transition, and
+Section S6 documents the numerical certificates and accompanying code.
+
+Notation agrees with the main paper. References prefixed M point
+to that paper; references prefixed S point to this supplement.
+
+\section{Verification and cycle gains}\label{sup:verification}
+\paragraph{CIR and hitting times.}\label{sup:green}
+Let $H_y=\inf\{t\ge0:X_t=y\}$ and $M_t=\int_0^t\sqrt{2X_s/F}\dd W_s$.
+For $F>1$ the CIR process from $x>0$ is a pathwise unique, strictly
+positive, nonexplosive strong Markov diffusion. These properties also
+follow from its representation in law as $e^{-t}Z_{(e^t-1)/(2F)}$,
+where $Z$ is a squared Bessel process of dimension $2F$ started at $x$,
+and pathwise uniqueness for the square-root coefficient
+\cite[Chapters IX and XI]{revuzyor}. Its first moment is
+$\E_x X_t=1+(x-1)e^{-t}$. Two solutions driven by the same Brownian
+motion preserve their initial order by continuity and pathwise uniqueness.
+Thus $\E|X_t^x-X_t^y|=e^{-t}|x-y|$.
+
+For $0<x<y$ and $\int |\varphi|f<\infty$, the Green kernel in scale
+$\mathsf S'=1/q$ with speed density $f$ gives
+\begin{align*}
+\E_x\int_0^{H_y}\varphi(X_t)\dd t
+ &=\int_x^y\frac{1}{q(u)}\int_0^u \varphi(v)f(v)\dd v\dd u,\\
+\E_y\int_0^{H_x}\varphi(X_t)\dd t
+ &=\int_x^y\frac{1}{q(u)}\int_u^\infty \varphi(v)f(v)\dd v\dd u .
+\end{align*}
+These follow by exhausting the half-line in the killed Green kernel,
+first for nonnegative $\varphi$ and then for its two signed parts
+\cite[Chapter 15]{karlintaylor}. Taking $\varphi=1$ and $\varphi(v)=1+v$ shows
+that passage between any two positive finite thresholds has finite
+expected duration and absolute reward for every label.
+
+More generally, if $\E_x\tau<\infty$, the SDE stopped at $\tau\wedge n$
+gives $\E_x\int_0^{\tau\wedge n}X_t\dd t\le x+\E_x\tau$.
+Monotone convergence and the first moment make $M$ stopped at $\tau$
+square-integrable, with
+\begin{equation}\label{eq:stopped}
+\E_x\langle M\rangle_\tau
+ =\frac2F\E_x\int_0^\tau X_t\dd t\le\frac2F(x+\E_x\tau).
+\end{equation}
+In particular Dynkin's formula for a function of bounded derivative
+has a mean-zero martingale term up to $\tau$.
+
+\paragraph{Renewal rewards.}
+\begin{lemma}[Expected gain of a regenerative policy]\label{lem:ergodic}
+Suppose that after an integrable entry time a policy has independent,
+identically distributed marked cycles independent of the entry history.
+Write $L$ for the cycle length, $N$ for its switch count and $Y$ for
+its net reward. Suppose $0<\E L<\infty$ and that $V=\int_{\rm cycle}
+|R_{\alpha_t}(X_t)|\dd t+\lambda N$ has finite expectation,
+as does the corresponding entry quantity. Count each switch in exactly
+one segment. The expected net reward divided by the horizon tends to
+$\E Y/\E L$.
+\end{lemma}
+\begin{proof}
+Let $\nu(T)$ count cycles started by $T$, including the one in progress.
+By the delayed elementary renewal theorem, $\E\nu(T)/T\to1/\E L$
+\cite[Chapter V]{asmussen}. Whether cycle $n$ starts by $T$ is determined
+before its mark is known. Therefore the expected sum of the full net
+rewards of all cycles started by $T$ is $\E\nu(T)\,\E Y$. For any
+$A>0$ its difference from rewards actually earned after entry up to
+$T$ is bounded in absolute expectation by
+$A+\E\nu(T)\,\E[V\mathbf1_{\{V>A\}}]$, since at most the last cycle
+is incomplete. Divide by $T$, then let $A\to\infty$. The entry reward
+in absolute expectation is bounded uniformly in $T$.
+\end{proof}
+
+\paragraph{Global verification.}
+\begin{proof}[Proof of Lemma~\mainref{lem:verify}]
+Write $h_{\alpha_{0-}}(X_0)=h_i(x)$. On compact subintervals of
+$(0,\infty)$, It\^o--Tanaka applies to each $C^{1,1}_{\rm loc}$
+function. The occupation density formula and $2X_t/F>0$ imply that
+$X$ spends zero Lebesgue time in every fixed Lebesgue-null set
+\cite[Chapter VI, \S1]{revuzyor}. The generator inequalities thus
+hold along the state for almost every holding time. Stop at exits from
+$(1/n,n)$ and the $n$th switch, and sum It\^o's formula over holding
+segments, charging all switches, including any at zero. On each finite
+horizon $T$ this localization disappears pathwise as $n\to\infty$
+by positivity, nonexplosion and admissibility. The resulting inequality is
+\[
+ h_{\alpha_T}(X_T)+\int_0^T(R_{\alpha_t}(X_t)-g)\dd t-\lambda N_T
+ \le h_i(x)+\int_0^T h'_{\alpha_{t-}}(X_t)\dd M_t .
+\]
+Bounded derivatives and \eqref{eq:stopped} make the stochastic integral
+square-integrable. Linear growth of the biases and the first moment of
+$X_T$ bound the expected absolute terminal bias uniformly in $T$.
+Taking expectations and dividing by $T$ proves the upper bound.
+If $\E N_T=\infty$ for some $T$, the expected reward net of costs is
+$-\infty$ at every subsequent horizon.
+
+On calibrated cycles the displayed relation is an equality between cycle
+endpoints. Formula~\eqref{eq:stopped} permits stopping the martingale
+at an integrable cycle time from a fixed regeneration state. More
+generally the same bound applies after averaging over an integrable
+initial state, as holds after an integrable entry time since
+$\E_x X_\tau\le x+\E_x\tau$ by Fatou's lemma. The endpoint biases have
+the same distribution and finite first moments. They cancel in expectation,
+giving $\E Y=g\E L$. Lemma~\ref{lem:ergodic} proves attainment.
+\end{proof}
+
+\section{The edge ceiling and the length of decisive paths}\label{sup:ceiling}
+Throughout this section the hypotheses of Theorem~\mainref{thm:threshold}
+hold: $F>1$, zero fees, $\M=\{\ell_0<\cdots<\ell_n\}\subset[0,\infty)$
+and $0<\eta<m_{01}=(\ell_0+\ell_1)/2$. We use $\Theta=P/q$,
+$W=(1+1/F)\eta^2$, $\bar c=\max_bc_{0b}$, and call
+$e_{ab}=2c_{ab}$ the weight of the edge $(a,b)$ and
+$(\sum_s e_{v_{s-1},v_s})/(K+1)$ the value of a path $0=v_0<\cdots<v_K$.
+
+\subsection{\texorpdfstring{The ratio $\Theta$}{The ratio Theta}}
+\begin{lemma}\label{sup:lem:theta}
+$\Theta(x)=F\int_0^1t^{F-1}e^{Fx(1-t)}\dd t
+=\sum_{n\ge0}(Fx)^n/(F+1)_n={}_1F_1(1;F+1;Fx)$.
+Consequently $\Theta(0)=1$, $\Theta'(0)=F/(F+1)$, every derivative of
+$\Theta$ is positive on $[0,\infty)$, $\Theta(x)\to\infty$, and
+$\Theta(x)>1+Fx/(F+1)$ for $x>0$.
+\end{lemma}
+\begin{proof}
+Substituting $y=xt$ in $P(x)=\int_0^xf$ gives
+$P(x)=F^Fx^F\Gamma(F)^{-1}\int_0^1t^{F-1}e^{-Fxt}\dd t$, while
+$q(x)=F^{F-1}x^Fe^{-Fx}/\Gamma(F)$. Dividing yields the integral.
+Expanding $e^{Fx(1-t)}$ and using
+$F\int_0^1t^{F-1}(1-t)^n\dd t=n!/(F+1)_n$ gives the series; this is
+the standard Kummer representation of the incomplete gamma
+ratio~\cite[8.5.1, 13.2]{dlmf}. Each derivative
+$\Theta^{(n)}(x)=F\int_0^1t^{F-1}\{F(1-t)\}^n e^{Fx(1-t)}\dd t$
+is positive. The first two coefficients give $\Theta(0)$ and
+$\Theta'(0)$; strict convexity gives $\Theta>1+Fx/(F+1)$ and the
+quadratic term gives $\Theta\to\infty$.
+\end{proof}
+
+\subsection{Proof of Proposition~\mainref{prop:ceiling}}
+For $a<b$, $B_{\ell_b}-B_{\ell_a}=(\ell_b-\ell_a)(\eta-m_{ab})<0$, since
+every midpoint is at least $m_{01}>\eta$. Thus $B=B_{\ell_a}$ in the
+definition of $c_{ab}$, and
+$(G_{\ell_a\ell_b}-B_{\ell_a})/q=(\ell_b-\ell_a)\{m_{ab}-(m_{ab}-\eta)\Theta\}$.
+Taking out the positive factor gives
+$2c_{ab}=(\ell_b-\ell_a)\sigma(m_{ab})$.
+
+By Lemma~\ref{sup:lem:theta}, for $m>\eta$ there is a unique $z(m)>0$
+with $\Theta(z(m))=m/(m-\eta)$. The expression $m-(m-\eta)\Theta(x)$ is
+positive for $x<z(m)$ and negative for $x>z(m)$. Its positive part,
+the integrand of $\sigma$, vanishes beyond $z(m)$. Thus, with
+$\mathcal K(z)=\int_0^z(\Theta-1)$,
+\[
+\sigma(m)=\max_{z\ge0}\psi_m(z),\qquad\psi_m(z)=\eta z-(m-\eta)\mathcal K(z),
+\]
+with unique maximizer $z(m)$ and $\psi_m''=-(m-\eta)\Theta'<0$. The
+implicit function theorem makes $z(\cdot)$ smooth, and the envelope
+formula gives $\sigma'(m)=-\mathcal K(z(m))<0$. Differentiating
+$\Theta(z(m))-1=\eta/(m-\eta)$ gives
+$z'(m)=-\eta/\{(m-\eta)^2\Theta'(z(m))\}$, hence
+\[
+\sigma''(m)=\frac{\eta^2}{(m-\eta)^3\,\Theta'(z(m))}>0 .
+\]
+This tends to $0$ as $m\to\infty$: the convexity is strict, not
+uniform. For every $Z>0$, $\sigma(m)\ge\eta Z-(m-\eta)\mathcal K(Z)\to\eta Z$ as
+$m\downarrow\eta$, so $\sigma\to\infty$ at $\eta$; with the limit below,
+$\sigma$ is a decreasing bijection of $(\eta,\infty)$ onto $(0,\infty)$.
+
+Since $F/(F+1)=\eta^2/W$, for $z>0$ we have
+$\mathcal K(z)>\eta^2z^2/(2W)$, hence
+$\psi_m(z)<\eta z-(m-\eta)\eta^2z^2/(2W)\le W/\{2(m-\eta)\}$,
+which is the bound in (\mainref{eq:sigmabound}). For the limit, fix
+$\varepsilon>0$ and $\delta>0$ with $\Theta(y)-1\le(1+\varepsilon)Fy/(F+1)$
+on $[0,\delta]$. Then $\mathcal K(z)\le(1+\varepsilon)\eta^2z^2/(2W)$ on $[0,\delta]$.
+For large $m$ the point $\hat z=W/\{(1+\varepsilon)\eta(m-\eta)\}$
+lies in $[0,\delta]$ and
+$\sigma(m)\ge\psi_m(\hat z)\ge W/\{2(1+\varepsilon)(m-\eta)\}$.
+Letting $\varepsilon\downarrow0$ proves the limit.
+
+Finally, if $\eta\le x<y$ then, with $x'=x-\eta$ and $y'=y-\eta$,
+\begin{equation}\label{sup:eq:edge}
+(y-x)\,\sigma\Bigl(\frac{x+y}2\Bigr)<W\frac{y'-x'}{y'+x'}
+=W\tanh\Bigl(\frac12\log\frac{y'}{x'}\Bigr)\le W,
+\end{equation}
+where the middle expression is read as $W$ when $x'=0$. Edges after
+the first start at $\ell_{v_1}\ge\ell_1>m_{01}>\eta$. When $\ell_0<\eta$
+the first edge can exceed $W$; it is bounded only by $2\bar c$.
+
+\subsection{Midpoint sums and refinement}
+By the proposition,
+\[
+\Lambda_\M=\max_{0=v_0<\cdots<v_K\le n}\frac1{K+1}
+\sum_{s=1}^K(\ell_{v_s}-\ell_{v_{s-1}})\,
+\sigma\Bigl(\frac{\ell_{v_{s-1}}+\ell_{v_s}}2\Bigr).
+\]
+The numerator is a midpoint sum of $\sigma$. When $\ell_0>\eta$ it is
+the composite midpoint rule for $\int_{\ell_0}^{\ell_{v_K}}\sigma$. When
+$\ell_0=\eta$ the integral is a convergent improper integral, because
+$\Theta(z)\ge2^{-F}e^{Fz/2}$ gives $\sigma(m)\le\eta z(m)=O(\log\{1/(m-\eta)\})$.
+When $\ell_0<\eta$ it is undefined. For $x<y<z$ with $x+y>2\eta$,
+strict convexity and the weights $(y-x)/(z-x)$, $(z-y)/(z-x)$ give
+\[
+(y-x)\sigma\Bigl(\tfrac{x+y}2\Bigr)+(z-y)\sigma\Bigl(\tfrac{y+z}2\Bigr)
+>(z-x)\sigma\Bigl(\tfrac{x+z}2\Bigr).
+\]
+Inserting a level into an edge therefore increases the numerator by a
+positive refinement gain $\gamma$. It increases the path value, which
+also pays for one more switch, exactly when $\gamma$ exceeds that value.
+
+\subsection{A length bound from the logarithmic spread}
+\begin{theorem}\label{sup:thm:length}
+Let $n\ge2$ and $U=\log\{(\ell_n-\eta)/(\ell_1-\eta)\}$. Then
+\[
+\Lambda_\M\le\max\Bigl\{\bar c,\ \max_{2\le K\le n}
+\frac{2\bar c+(K-1)W\tanh\{U/(2(K-1))\}}{K+1}\Bigr\}.
+\]
+If a path with $K\ge2$ edges has value above $\bar c$, then $0<\bar c<W$
+and
+\[
+K<1+\frac{U}{2\operatorname{artanh}(\bar c/W)} .
+\]
+For $0<\bar c<W$, the small-spread condition
+$U\le2\operatorname{artanh}(\bar c/W)$ is sufficient for the pair test
+to give the exact inactivity threshold $\Lambda_\M=\bar c$.
+\end{theorem}
+\begin{proof}
+For a path with $K\ge2$ edges, the edges after the first lie in
+$[\ell_1,\ell_n]$. Put $u=\log(\ell-\eta)$; their increments
+$\Delta u_2,\dots,\Delta u_K\ge0$ sum to at most $U$. By
+\eqref{sup:eq:edge} and concavity and monotonicity of
+$t\mapsto\tanh(t/2)$ on $[0,\infty)$, their weights sum to less than
+$W\sum_{s=2}^K\tanh(\Delta u_s/2)\le(K-1)W\tanh\{U/(2(K-1))\}$. The first
+edge weighs at most $2\bar c$. This gives the displayed bound. If the
+path has value above $\bar c$, the other edges weigh more than
+$(K-1)\bar c$ in total, so $\tanh\{U/(2(K-1))\}>\bar c/W$. This is
+impossible when $\bar c\ge W$ and otherwise rearranges to the bound on $K$.
+\end{proof}
+
+\subsection{Mixed intervention costs}
+Let a switch from $\ell_i$ to $\ell_j$ cost $\lambda+\rho|\ell_i-\ell_j|$ with
+$\lambda,\rho\ge0$. The cycle in the proof of Theorem~\mainref{thm:threshold}
+enters $\ell_{v_K}$ in one jump and steps down the path. Before switching
+costs, the expected excess reward per cycle over permanent holding at
+$\ell_0$ tends to $\sum_s e_{v_{s-1},v_s}$ as the entry state tends to
+zero. Each cycle costs
+$(K+1)\lambda+2\rho(\ell_{v_K}-\ell_0)$, so switching improves on
+permanent holding for sufficiently small entry states whenever
+\[
+\sum_{s=1}^K(\ell_{v_s}-\ell_{v_{s-1}})
+\Bigl\{\sigma\Bigl(\frac{\ell_{v_{s-1}}+\ell_{v_s}}2\Bigr)-2\rho\Bigr\}>(K+1)\lambda .
+\]
+This is the flat-cost condition with $\sigma$ replaced by $\sigma-2\rho$.
+If $\rho>0$, only edges with midpoint below
+$\sigma^{-1}(2\rho)<\eta+W/(4\rho)$ carry positive weight. In the purely proportional case $\lambda=0$,
+some such cycle is profitable if and only if $c_{01}>\rho(\ell_1-\ell_0)$,
+because $m_{01}$ is the smallest midpoint. These are statements about one
+cycle family. An exact inactivity threshold for mixed costs would require an
+all-strategy upper certificate, which is not proved here.
+
+\subsection{Numerical illustrations and records}
+The following values use $F=2$ and floating-point evaluation of
+$\sigma$. The columns $\bar c$ and $\Lambda_\M$ agree to the digits shown
+with the rational enclosures cited at the end of this subsection; the
+other columns are illustrations.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+menu, $\eta$ & $\bar c$ & $W$ & $\Lambda_\M$ & (\mainref{eq:size}) & Thm~\ref{sup:thm:length} & $K$ allowed\\
+\midrule
+$\{1,\tfrac32,3\}$, $1.22$ & $0.8632$ & $2.2326$ & $0.9202$ & $1.3196$ & $1.1173$ & $K\le2$\\
+$\{1,\tfrac54,11,111\}$, $1.124325$ & $0.9406$ & $1.8962$ & $1.1743$ & $1.4184$ & $1.3564$ & $K\le3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the menu-size cap $K\le n$; the logarithmic bound
+allows $K<3.27$ and $K<7.23$ respectively. In the first menu the path
+$1\to\frac32\to3$ attains the inactivity threshold. In the second menu
+the path through all four levels attains it. At the exact input
+$\eta=44973/40000$, the value of the three-edge path exceeds the largest
+value among paths with at most two edges by an amount in
+$[0.06310522904274,0.06310522904275]$.
+This difference between cycle means is certified with
+rational arithmetic and tail-bounded series for $\Theta$ and its
+integrals. Hence Theorem~\mainref{thm:threshold} cannot be reduced to
+paths with at most two edges.
+
+For Corollary~\mainref{cor:indisp} with $F=2$, $\eta=1$, $n=3$ and
+$R=100$, the menu $\{1,101,10001,1000001\}$ has inactivity threshold in
+$[1.10641162357791,1.10641162357792]$, while the largest inactivity threshold among
+its ten submenus with two or three levels lies in
+$[0.99496599186691,0.99496599186692]$. Both enclosures are rational.
+At $\lambda=21/20$, Theorem~\mainref{thm:threshold} makes every proper
+submenu inactive, single levels by definition, and the full menu active.
+
+% Floating point: scripts/v41_quadrature_threshold_20260929.py,
+%   artifacts/v41_quadrature_threshold_20260929.json
+% Four-level certificate: scripts/v41_direction_counterexample_certificate_20260929.py,
+%   artifacts/v41_direction_counterexample_certificate_20260929.json
+% Rational enclosures: scripts/menu_enclosures_20260929/verify_s5_exact.py,
+%   artifacts/menu_enclosures_20260929/exact_records.json
+The rational enclosures for the three menus above come from one program.
+It encloses every edge weight, every anchored path value and
+the inactivity threshold of each proper submenu with at least two levels.
+It uses only exact fractions, tail-bounded positive series and rational
+bisection. Theorem~\mainref{thm:threshold} and Proposition~\mainref{prop:ceiling}
+give the control interpretation of the resulting bounds.
+
+
+\section{The least middle majorant}
+Consider the three levels $0\le r<i<j$ of
+Lemma~\mainref{lem:majorant}, with active outer pair, band $(a,b_o)$,
+gain $g=g_{rj}$ and $D=g_{ri}-g\le0$. Write
+$L=\max(U_r,U_j)-\lambda$. The two outer biases coincide at
+$x_{\mathrm{tie}}\in(a,b_o)$.
+
+\begin{proof}[Proof of Lemma~\mainref{lem:majorant}]
+Activity gives $g>B_r$. If $\eta<m_{ri}$, then $B_r>B_i$.
+If $\eta\ge m_{ri}$, the critical cost of pair $ri$ is infinite,
+so $g\ge g_{ri}>B_i$. Hence $g>B_i$ also when $D=0$.
+
+\emph{Shape in scale coordinates.}
+Put $y=\mathsf{S}(x)$ and $v(y)=L(x)-P_i^g(x)$, where
+$q(P_i^g)'=(g-B_i)P-i^2q/2$. The larger outer bias is
+$U_j$ left of $x_{\mathrm{tie}}$ and $U_r$ right of it.
+The regular outer derivatives on these respective regions are
+$qU_j'=(g-B_j)P-j^2q/2$ and
+$qU_r'=-(g-B_r)(1-P)-r^2q/2$. Subtraction gives
+\[
+v_y=-K_{ij}(x)\quad(x<x_{\mathrm{tie}}),\qquad
+v_y=G_{ri}(x)-g\quad(x>x_{\mathrm{tie}}).
+\]
+The jump is $G_{ri}(x_{\mathrm{tie}})+K_{ij}(x_{\mathrm{tie}})-g
+=G_{rj}(x_{\mathrm{tie}})-g>0$, since the tie is inside the outer band.
+Moreover $K_{ij}'=(j-i)(\eta-m_{ij}x)f$ and
+$G_{ri}'=(i-r)(\eta-m_{ri}x)f$. The two reward crossings satisfy
+$\eta/m_{ij}<\eta/m_{ri}$. Put
+$x_L=\min(x_{\mathrm{tie}},\eta/m_{ij})$ and
+$x_R=\max(x_{\mathrm{tie}},\eta/m_{ri})$.
+The scale derivative decreases strictly for $x<x_L$ and $x>x_R$.
+Between $x_L$ and $x_R$ it increases on each smooth piece, and
+at the tie it jumps upward. These signs include a tie at either
+crossing or outside the interval between them.
+At the entrance $P/q\to1$, so $U_j'$ and $(P_i^g)'$ are bounded,
+and $v$ has a finite limit $v_-$ as $y\to-\infty$.
+
+\emph{Right-tail contact.}
+Write $s=B_i-g<0$. Since $v_y\to s$, $v\to-\infty$ on the right
+and $v$ is bounded above. The equality
+$G_{ri}-B_i=(i-r)\{(m_{ri}-\eta)(1-P)+m_{ri}q\}$
+and the CIR limits $(1-P)/q\sim1/x$, $q\mathsf{S}\to1/F$ give
+\[
+\frac{G_{ri}-B_i}{q}\longrightarrow d,\qquad
+\mathsf{S}(x)\big(G_{ri}(x)-B_i\big)\longrightarrow d/F,\qquad d=(i^2-r^2)/2>0.
+\]
+The second CIR limit follows from $q'/q=F/x-F$ by l'H\^opital's rule.
+The first displayed quotient is $\frac{\mathrm d}{\mathrm dx}
+[v(\mathsf{S}(x))-s\mathsf{S}(x)]$. Consequently
+$v-yv_y=(v-sy)-y(v_y-s)\to+\infty$, including for $r=0$.
+Fix a point $y_*$ of the right concave region.
+The tangent $t_Y$ at sufficiently large $Y>y_*$ has negative slope and
+$t_Y(y_*)>\sup v$. It dominates $v$ to the left of $y_*$ by its
+slope, and to the right by concavity. For $M>\sup v$, use
+$\min(M,t_Y)$ up to $Y$ and $v$ thereafter. This finite concave
+majorant is bounded on the left and coincides with $v$ on the far right.
+
+\emph{One noncontact interval.}
+The infimum $C$ of all finite concave majorants is concave. By the
+preceding construction, $C$ is finite, bounded at the entrance and
+equal to $v$ on the far right. On each component of $\{C>v\}$ it
+is affine, since otherwise a sufficiently short chord would lower it.
+The upward corner precludes contact at the tie. A smooth contact
+in or at the end of a strictly convex piece is also impossible:
+the tangent would majorize $C$ but lie strictly below $v$ on that piece.
+Thus $[\mathsf{S}(x_L),\mathsf{S}(x_R)]$ lies in one component. An additional bounded
+component would have its chord below the strictly concave obstacle.
+An additional component extending to the entrance would be horizontal
+by boundedness and end on the strictly decreasing left part of $v$,
+at a height below $v_-$. Hence the noncontact set is
+$(\mathsf{S}(\gamma),\mathsf{S}(\beta))$, where $0\le\gamma<x_L$,
+$x_R<\beta<\infty$ and $\mathsf{S}(0)=-\infty$.
+
+At each positive endpoint $C\ge v$ and concavity force smooth fit.
+Writing $C=-ky+c$ on the interval gives $G_{ri}(\beta)=g-k$ and
+$k=K_{ij}(\gamma)$ at a positive $\gamma$. At $\gamma=0$,
+boundedness forces $k=0=K_{ij}(0)$. Set
+$\widehat U_i=P_i^g+C(\mathsf{S}(\cdot))$. On $(\gamma,\beta)$,
+$q \widehat U_i'=(g-B_i)P-i^2q/2-k$. This derivative is bounded, including
+at zero if $k=0$. On the contact pieces $\widehat U_i=L$, with bounded outer
+derivatives. Smooth fit gives the asserted regularity. The middle
+generator inequality is an equality on $(\gamma,\beta)$ and follows
+on the tails from $R_i\le R_j$ below $\gamma$ and
+$R_i\le R_r$ above $\beta$. Every middle supersolution above $L$
+becomes a concave majorant of $v$ in scale, so $\widehat U_i$ is least.
+
+\end{proof}
+
+\paragraph{Computing the contact endpoints.}
+If $\gamma=0$, its horizontal segment must meet the right branch at
+$\beta_0>x_R$ with $G_{ri}(\beta_0)=g$ and $v(\mathsf{S}(\beta_0))\ge v_-$.
+Conversely, if this root exists and passes the height test, the obstacle
+decreases on the left, is convex in the middle, and increases on the
+right concave part up to $\mathsf{S}(\beta_0)$. Its whole left side lies below
+the proposed horizontal line. Every finite concave majorant is
+nonincreasing, since $v$ bounds it below toward $-\infty$.
+It must dominate this line up to $\mathsf{S}(\beta_0)$. Joining the line to
+$v$ thereafter gives the least majorant, including equality in the test.
+
+Otherwise $\gamma>0$. The increasing branch of $K_{ij}$ on $(0,x_L)$
+and the decreasing branch of $G_{ri}$ on $(x_R,\infty)$ give the
+two roots $K_{ij}(\gamma)=k$, $G_{ri}(\beta)=g-k$ precisely for
+\[
+\max\{0,g-G_{ri}(x_R)\}<k<\min\{K_{ij}(x_L),g-B_i\}.
+\]
+Their tangent-intercept difference is
+$T(k)=v(\mathsf{S}(\beta))-v(\mathsf{S}(\gamma))+k[\mathsf{S}(\beta)-\mathsf{S}(\gamma)]$.
+Both endpoint slopes equal $-k$, whence
+$T'(k)=\mathsf{S}(\beta)-\mathsf{S}(\gamma)>0$.
+The common tangent just constructed supplies a zero, so the root on
+this open interval is unique.
+
+\section{From a failed switching bound to an improving cycle}\label{sup:excursion}
+Fix an active outer pair, $g=g_{rj}$ and $D=g_{ri}-g\le0$, as in
+Theorem~\mainref{thm:canonical}. We first locate a strict violation
+where the pair policy can act on it; then we compute the reward from
+returning there repeatedly.
+
+\paragraph{Propagation from the outer band.}
+Suppose $\widehat U_i\le\min(U_r,U_j)+\lambda$ on $[a,b_o]$.
+The outer differences at $a,b_o$ are $\lambda,-\lambda$, respectively, so
+$\widehat U_i(a)\le U_j(a)$ and $\widehat U_i(b_o)\le U_r(b_o)$.
+The canonical extensions make the upper obstacle $U_j$ below $a$
+and $U_r$ above $b_o$. We show that these bounds propagate to the tails.
+\emph{Below $a$.} If $\gamma\ge a$, then $\widehat U_i=U_j-\lambda$ here.
+Otherwise $\gamma<a<x_{\mathrm{tie}}<\beta$ and
+$(\widehat U_i-U_j)'=(K_{ij}-k)/q$ on $(\gamma,a)$. If $K_{ij}(a)\ge k$,
+unimodality and $K_{ij}(\gamma)=k$ give $K_{ij}\ge k$ between
+$\gamma$ and $a$, also for $\gamma=0$. Hence $\widehat U_i-U_j$ increases to
+its nonpositive value at $a$. If $K_{ij}(a)<k$, the left contact
+lies before the maximum of $K_{ij}$, so $a>\eta/m_{ij}$ and
+$K_{ij}(x)<k$ for all $x\ge a$. Were $\beta\le b_o$, smooth fit would give
+\[
+K_{ij}(\beta)-k=G_{rj}(\beta)-G_{ri}(\beta)-k=G_{rj}(\beta)-g\ge0
+\]
+since $a<\beta\le b_o$. Thus $\beta>b_o$ and
+$\widehat U_i(b_o)>\underline U(b_o)=U_j(b_o)$. But $(\widehat U_i-U_j)'<0$ on $(a,b_o)$,
+contradicting $\widehat U_i(a)\le U_j(a)$.
+
+\emph{Above $b_o$.} If $\beta\le b_o$, then $\widehat U_i=U_r-\lambda$ here.
+Otherwise $\beta>b_o$ and $(\widehat U_i-U_r)'=(g-k-G_{ri})/q$ on $(b_o,\beta)$.
+If $G_{ri}(b_o)\ge g-k$, unimodality and $G_{ri}(\beta)=g-k$ imply
+$G_{ri}\ge g-k$ on this interval. Then $\widehat U_i-U_r$ decreases from its
+nonpositive value at $b_o$. If $G_{ri}(b_o)<g-k$, the right contact
+lies past the maximum, so $b_o<\eta/m_{ri}$ and $G_{ri}(x)<g-k$
+for all $x\le b_o$. Were $\gamma\ge a$, smooth fit would give
+\[
+G_{ri}(\gamma)=G_{rj}(\gamma)-K_{ij}(\gamma)
+              =G_{rj}(\gamma)-k\ge g-k
+\]
+since $a\le\gamma<b_o$. Thus $\gamma<a$, so
+$\widehat U_i(a)>\underline U(a)=U_r(a)$. But $(\widehat U_i-U_r)'>0$ on $(a,b_o)$,
+contradicting $\widehat U_i(b_o)\le U_r(b_o)$. This proves the upper obstacle on both tails.
+
+
+\paragraph{The improving cycle.}
+If the upper bound fails anywhere, contraposition gives a strict
+violation in $[a,b_o]$, and by
+continuity one can choose $z$ in its interior. On contact we have
+$\widehat U_i=\max(U_r,U_j)-\lambda\le\min(U_r,U_j)$, since
+$|U_r-U_j|\le\lambda$. Thus $\gamma<z<\beta$. Choose
+$s\in\arg\min_{d\in\{r,j\}}U_d(z)$ and set
+$\delta=\widehat U_i(z)-U_s(z)-\lambda>0$.
+Start a cycle just after the switch $s\to i$ at $z$, and count the
+next such switch at its end. Hold $i$ until the state exits
+$(\gamma,\beta)$. At $\gamma>0$ choose $j$; at $\beta$ choose $r$.
+These are the maximizing outer biases because
+$\gamma<x_{\rm tie}<\beta$. Until the next visit to $(z,s)$, the
+following table lists the states traversed under the pair rule. The
+middle entry of a three-state path is a pair switch.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Outer state and label at exit & Return if $s=j$ & Return if $s=r$\\
+\midrule
+$(\gamma,j)$, $\gamma>0$ & $\gamma\to z$ & $\gamma\to b_o\to z$\\
+$(\beta,r)$ & $\beta\to a\to z$ & $\beta\to z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular every outer leg stays in its continuation region up
+to its endpoint: label $j$ is held below $b_o$, and $r$ above $a$.
+One cycle has two or three switches and positive mean duration.
+The middle exit time $\tau$ is bounded by the hitting time $H_\beta$
+from $z$, whose mean is $\int_z^\beta P/q<\infty$. For $\gamma=0$
+the state never hits zero, so $\tau=H_\beta$ almost surely.
+The middle bias and its derivative are bounded on $(\gamma,\beta)$;
+on this leg the expected quadratic variation in Dynkin's formula is
+at most $(2\beta/F)\|\widehat U_i'\|_\infty^2\,\E\tau$.
+There is no terminal term at zero.
+On each outer leg the Green formulas for $1+x$ give finite expected
+time and absolute reward, as well as finite expected quadratic variation
+because $U_r',U_j'$ are bounded. Thus the stochastic integrals have
+mean zero on every stopped leg, including a downward trip that may
+visit arbitrarily high states.
+
+The holding equations give $\Lgen h+R=g$ on each leg for its bias
+$h$. Sum Dynkin's identities over the cycle: its endpoint state and
+label agree with its start, so the expected net reward less $g\,\E T$
+equals the expected sum of bias jumps minus costs. At the exit from
+$i$ and at any intervening pair switch this difference is zero.
+At the final $s\to i$ it equals $\delta$. The strong Markov property
+at $(z,i)$ gives i.i.d. cycles with integrable time, absolute reward
+and switch count. From any other start one may hold until $H_z$
+and enter $i$ there; this initial phase is integrable by the same
+Green formulas. The renewal-reward identity gives $g+\delta/\E T$,
+strictly greater than $g_{rj}$.
+
+For the $b=0.060$ case in Table~\mainref{tab:deletion-examples},
+the cycle calculation gives $s=3$, $z\simeq0.923598$, $\delta\simeq0.015323$ and
+$\E T\simeq3.66160$. The cycle therefore improves the dimensionless
+gain by about $0.004185$; it need not be optimal. For an entrance
+example take $\{1,2,3\}$, $F=2$, $\eta=2.1$ and
+$\lambda=H_{13}(2.21)/2$. The height test in S3 selects $\gamma=0$
+with $\beta\simeq4.24097$. At $z\simeq2.00694$, $s=3$, the state
+follows $z\to\beta\to a\to z$ and
+$\E T=\mathsf S(\beta)-\mathsf S(a)\simeq96.2833$;
+$\delta\simeq0.254897$ gives a gain increment of about $0.002647$.
+These are point evaluations of the cycle formulas, not interval bounds.
+
+\section{The compatible certificate and the transverse transition}\label{sup:compat}
+\subsection{Proof of the compatible certificate}
+\begin{proof}[Proof of Lemma~\mainref{lem:compatible}]
+Take regular outer biases at $g$, with $U_3-U_1=Q$ at $a$
+and $Q-\mathcal A_{13}$ at $b_o$, extended by those constant differences.
+Let $qZ_2'=(g-B_2)P-2q-k$ on $(\gamma,\beta)$,
+$Z_2(\beta)=U_1(\beta)$, and use smooth translates of $U_3,U_1$
+on its tails. Set $d_1=Z_2-U_1,d_3=Z_2-U_3$. Their values at $\gamma$ and $\beta$ are, respectively,
+$(d_1,d_3)=(Q,0)$ and $(0,\mathcal A_{13}-Q)$. The derivative signs are
+\begin{center}\small
+\begin{tabular}{c|rrrrrrr}
+interval & $(0,\gamma)$&$(\gamma,a)$&$(a,u)$&$(u,\zeta)$&$(\zeta,b_o)$&$(b_o,\beta)$&$(\beta,\infty)$\\
+\hline
+$d_1'$&0&+&+&$-$&$-$&$-$&0\\
+$d_3'$&0&+&+&+&$-$&$-$&0
+\end{tabular}
+\end{center}
+On $(\gamma,a)$, both derivatives equal $(K_{23}-k)/q$; on
+$(b_o,\beta)$, both equal $(g-k-G_{12})/q$. On $(a,b_o)$,
+$d_1'= (g-k-G_{12})/q$ and $d_3'=(K_{23}-k)/q$.
+Thus $\max d_1=\mathcal A_{12}$, $\max d_3=\mathcal A_{23}$, and (\mainref{eq:fourbounds}) gives
+$0\le d_1,d_3\le2\lambda$. With $U_2=Z_2-\lambda$, all six switching
+inequalities hold. The crossings $a<\eta/2<b_o$ and (\mainref{eq:order})
+give the outer and middle generator inequalities on their respective tails.
+Smooth fit, bounded derivatives and linear growth justify Lemma~\mainref{lem:verify}.
+The stated equalities calibrate each switch. Each holding segment solves its
+generator equation, and the Green formulas at the separated thresholds give
+integrable regenerative cycles.
+\end{proof}
+\subsection{Proof of the transverse transition}
+\begin{proof}[Proof of Theorem~\mainref{thm:boundary}]
+Activity and the simple roots give smooth gains and thresholds.
+On this chart put $\Phi(\eta)=Q(g_{13}(\eta),k_{23}(\eta);\eta)-\lambda$.
+Differentiating (\mainref{eq:areas}) gives
+\begin{equation}\label{eq:Qderivatives}
+Q_g=-J,\quad Q_k=\mathsf{S}(\beta)-\mathsf{S}(\gamma),\quad
+Q_\eta=J+A(\beta)+A(\gamma)-2A(a).
+\end{equation}
+The $\beta,\gamma$ endpoint integrands vanish. At the moving endpoint
+$a$, the two terms cancel because $G_{12}+K_{23}=G_{13}=g$.
+Since $k_{23}'=\bar\ell_{23}-2$, the chain rule gives
+\[
+g_Q'=\bar\ell_Q,\qquad \Phi'=J(\bar\ell_Q-\bar\ell_{13})>0
+\quad\hbox{at }\eta_*.
+\]
+Here $g_Q$ exists by the implicit function theorem since $Q_g<0$.
+Shrink the chart so that $\Phi$ changes sign only at $\eta_*$,
+all roots remain ordered, and the strict $\mathcal A_{12}$ inequality persists.
+At the contact, $Q=\lambda$ and $\mathcal A_{13}=\mathcal A_{23}=2\lambda$ satisfy every bound
+in Lemma~\mainref{lem:compatible}. The four-threshold policy is calibrated.
+The outer pair is calibrated too, because the two outer differences
+are $\lambda$ and $-\lambda$.
+
+On the right, the positive slope difference gives $g_Q>g_{13}$.
+At fixed $\eta$,
+\[
+\partial_g \mathcal A_{13}=-\int_a^{b_o}q^{-1}<0,
+\quad\hbox{so}\quad
+\mathcal A_{13}(g_Q;\eta)<\mathcal A_{13}(g_{13};\eta)=2\lambda.
+\]
+Continuity gives $\mathcal A_{13}>\lambda$ nearby. Thus $0<\mathcal A_{13}-Q<\lambda$
+while $Q=\lambda$. The value of $\mathcal A_{23}$ depends on $k_{23},\eta$, not
+on $g$, and remains exactly $2\lambda$. The remaining $\mathcal A_{12}$ bound
+is strict. The lemma proves full optimality of the four-threshold branch.
+
+On the left keep $g=g_{13}$, but choose $k_L$ with
+$Q(g_{13},k_L;\eta)=\lambda$. Because $Q_k>0$ and $\Phi<0$,
+this smooth solution has $k_L>k_{23}$. Moreover
+\[
+\partial_k \mathcal A_{23}=-\int_\gamma^\zeta q^{-1}<0,
+\quad\hbox{so}\quad 0<\mathcal A_{23}(g_{13},k_L;\eta)<2\lambda.
+\]
+Now $\mathcal A_{13}=2\lambda,Q=\lambda$ and all other strict bounds persist.
+The same certificate bounds the full value by $g_{13}$, attained by
+the outer pair. These two branches prove the local deletion assertion.
+
+Both policies at the contact are regenerative. For either policy,
+fix its thresholds and write $T_i$ for the expected time at label $i$
+in one cycle. The variance law then determines the cycle lengths,
+occupations and switch counts at every premium. By
+Lemma~\ref{lem:ergodic}, the gain is affine in $\eta$ with slope
+$\sum_i iT_i/\sum_i T_i$. For an active pair $ij$ with thresholds
+$v<w$, the high label is held on the trip from $v$ to $w$. With
+$A'=P/q$ and $\mathsf{S}'=1/q$, the Green formulas give its mean occupation fraction as
+$[A(w)-A(v)]/J(v,w)$. Differentiating the pair area equation gives
+the same slope $\bar\ell_{ij}=i+(j-i)[A(w)-A(v)]/J(v,w)$,
+since $\partial_\eta G_{ij}=i+(j-i)P$ and the integrand vanishes
+at both endpoints.
+
+For the four-threshold policy, take the cycle from a switch $1\to3$
+at $a$ to the next such switch. Its state path runs from $a$ to $\beta$
+and back, with mean cycle time $J=\mathsf{S}(\beta)-\mathsf{S}(a)$. Each switch
+$3\to2$ at $\zeta$ starts a trial ending at $\gamma$ or $\beta$.
+The probability of reaching $\beta$ first is
+\[
+p=\PP_\zeta(H_\beta<H_\gamma)
+  =\frac{\mathsf{S}(\zeta)-\mathsf{S}(\gamma)}{\mathsf{S}(\beta)-\mathsf{S}(\gamma)}\in(0,1).
+\]
+A failed trial returns the policy to label 3 at $\gamma$ until the
+next hit of $\zeta$. By the strong Markov property, the expected number of
+these returns before $\beta$ is $(1-p)/p$. The Green formulas give
+\[
+T_3=A(\zeta)-A(a)+\frac{1-p}{p}\,[A(\zeta)-A(\gamma)],
+\qquad T_2=A(\beta)-A(a)-T_3 .
+\]
+Thus $T_2+2T_3=A(\beta)+A(\gamma)-2A(a)+[A(\zeta)-A(\gamma)]/p$.
+The last term is $(\bar\ell_{23}-2)[\mathsf{S}(\beta)-\mathsf{S}(\gamma)]$ by the
+formula for $p$ and the pair occupation fraction at $(\gamma,\zeta)$.
+The cycle mean $1+(T_2+2T_3)/J$ therefore gives (\mainref{eq:ellQ}).
+
+Physical value is $\theta g(b/\theta)$, so its one-sided $b$
+derivatives are the same two leverages. The outer-pair policy with
+thresholds fixed at the contact has affine physical gain of slope
+$\bar\ell_{13}$. Subtracting it from the Taylor expansions of the
+two smooth branches gives
+(\mainref{eq:boundaryregret}).\label{end:boundaryproof}
+\end{proof}
+\section{Numerical certificates}\label{sup:records}
+\subsection{Interval arithmetic and the records}
+The inputs are rational except for the log cost $-\log(4991/5000)$,
+enclosed by an interval logarithm. Floating-point solutions suggest brackets.
+Outward interval arithmetic verifies strict signs of $H_{ij}(g)-2\lambda$
+for pair gains and isolates state roots on their monotone branches.
+
+The general-CIR kernel uses
+\[
+\Theta(x)=P(x)/q(x)=\sum_{n=0}^\infty\frac{(Fx)^n}{(F+1)_n}.
+\]
+If $t_{n+1}\le\omega t_n$ for $n\ge N+1$ and $0\le\omega<1$, the remaining tail
+after term $N$ is bounded above by $t_{N+1}/(1-\omega)$.
+The $F=124/45$ endpoint calculations retain 141 terms ($n=0,\ldots,140$)
+at 50 decimal digits of interval precision. At $F=2$ the small-cost and smoothing
+records use 70 digits, and the contact and transition records use 80.
+Root equations give exact calibration. Interval bounds verify strict margins.
+
+\subsection{The active cycle with inactive pairs}
+For $F=2$, $\eta=61/50$ and $\mathcal M=\{1,3/2,3\}$, write
+$\Theta=(e^{2x}-1-2x)/(2x^2)$.
+The positive root of
+$m-(m-\eta)\Theta(x)=0$, $m=(i+j)/2$, determines $c_{ij}$.
+The three critical costs have enclosures
+\[
+\begin{aligned}
+c_{1,3/2}&\in[0.8432391963,0.8432391964],\\
+c_{1,3}&\in[0.8631674206,0.8631674207],\\
+c_{3/2,3}&\in[0.5370017684,0.5370017685].
+\end{aligned}
+\]
+For the rational cycle entry $a=1/10000$, intermediate downward
+threshold $z=497477/500000$, and final downward threshold
+$w=3455291/1000000$, the excess gain at $\lambda=89/100$ lies in
+\[
+[1.789780378448029607,1.789780378448029608]\times10^{-5}.
+\]
+It follows by integrating the two edge rewards in the cycle formula
+of the main paper. The certificate uses a positive-series enclosure
+for the CIR primitives and checks the strict root signs, the critical costs,
+the inactivity threshold and the positive cycle gain.
+% Program: scripts/v40_rewrite_20260928/check_cycle.py
+% Record: artifacts/v40_rewrite_20260928/cycle_certificate.json
+
+\subsection{The adjacent reduction on a cost interval}\label{sup:adjacent-interval}
+This subsection records the certificate behind the cost interval stated
+after Theorem~\mainref{thm:adjacent}. Take $\M=\{1,2,3\}$, zero fees,
+$F=124/45$ and $\eta=3/2$, so the adjacent crossings are $x_0=1$ and
+$x_1=3/5$. Choose
+\[
+I_0=\Bigl[\tfrac{55329}{62500},\tfrac{562123}{500000}\Bigr],\qquad
+I_1=\Bigl[\tfrac{64343}{125000},\tfrac{684377}{1000000}\Bigr],
+\]
+which are disjoint, with reward gaps $\delta_0=4\min I_0-3=8454/15625$
+and $\delta_1=3-4\max I_1=65623/250000$; both are set by the distance to
+the crossing $x=3/4$ of levels $1$ and $3$. For every
+$0<\lambda\le\bar\lambda=233/100000$ both adjacent pairs are active, their
+optimal bands lie in $I_0$ and $I_1$, and the smoothing term of
+(\mainref{eq:smoothing}) is below $\delta_a$. Band containment is checked
+at $\bar\lambda$ only, since each optimal pair gain decreases in
+$\lambda$ and each band grows. For each pair $a$, the smoothing term is bounded by
+outward-rounded interval arithmetic on a partition of $[\lambda_a,\bar\lambda]$
+into two subintervals for pair $\{1,2\}$ and sixteen for pair $\{2,3\}$,
+and on $(0,\lambda_a]$ by a quadratic bound on $G_a$ at its maximum.
+Specifically, write $\epsilon_a=G_a(x_a)-g_a$. On a fixed neighborhood
+where $G_a(x)\ge G_a(x_a)-C(x-x_a)^2$ and $q\le Q_0$,
+integration over $|x-x_a|\le\sqrt{\epsilon_a/C}$ gives
+$2\lambda=H_a(g_a)\ge4\epsilon_a^{3/2}/(3Q_0\sqrt C)$.
+The record also checks that this integration interval fits in the
+neighborhood for $\lambda\le\lambda_a$. Consequently
+$\epsilon_a^3\le (9Q_0^2 C/4)\lambda^2$ and the positive term in
+(\mainref{eq:smoothing}), proportional to $\epsilon_a^2/\lambda$, has
+cube bounded by a constant times $\lambda$. At $\bar\lambda$, the
+smaller certified margin occurs for the pair $\{2,3\}$. Its smoothing
+term is at most $0.25979$, below the allowable $\delta_1=0.262492$.
+The scale factor $F^{F-1}/\Gamma(F)$ of $q$
+cancels from every condition, so non-integer $F$ needs no special
+treatment. For the menu of Example~\mainref{ex:cycle} ($F=2$, $\eta=61/50$) the
+same method gives $\bar\lambda=9/40000$.
+
+\paragraph{A cost at which the adjacent identity fails.}
+Return to $\{1,2,3\}$ and zero fees. Set $\theta=0.04$, $\kappa=3.1$,
+$\xi^2=0.09$, $b=0.060$ and $c=0.0018$. These parameters give
+$F=124/45$, $\eta=3/2$ and $\lambda=-(\kappa/\theta)\log(1-c)
+\in[0.139625700863684,0.139625700863685]$.
+Both adjacent-pair bands contain $x=3/4$, so the preceding
+disjoint-band test ceases to apply. To decide whether the identity
+actually fails, compare the gains. The full-menu record brackets
+a root of $Q(g,k_{23};\eta)=\lambda$ and verifies the root order
+in (\mainref{eq:order}). The pair-$23$ equation supplies
+$\mathcal A_{23}=2\lambda$. The remaining strict margins include
+\[
+\mathcal A_{13}-\lambda>0.1260,\qquad
+2\lambda-\mathcal A_{13}>0.0135,\qquad
+2\lambda-\mathcal A_{12}>0.0089 .
+\]
+Lemma~\mainref{lem:compatible} therefore certifies the four-threshold
+policy. The two records yield the dimensionless bounds
+\[
+g_{123}\ge1.306324555361,\qquad
+g_{12}+g_{23}-B_2\le1.304403805984.
+\]
+Their difference exceeds $0.0019207$. At the same inputs, comparison
+with the optimal outer-pair gain gives the physical deletion loss
+\[
+0.000169517918 < \theta(g_{123}-g_{13}) < 0.000169518720.
+\]
+The outer-pair gain here is enclosed using its exact two-threshold
+area equation. At $b=0.038$ with the same cost and variance law,
+the record instead certifies $g_{123}=g_{13}$. It uses a middle
+supersolution $W$ joined to translates of the outer biases at
+$\gamma=3/50$ and $\beta$ (the right root of
+$G_{12}=g_{13}-K_{23}(\gamma)$). The span of
+$\{W(x)-U_j(x):x>0,\ j=1,3\}$ is below $2\lambda$ by more
+than $0.05317$. One additive shift of $W$ therefore enforces
+both outer switching constraints at the pair gain.
+
+\paragraph{Endpoint of adjacent optimality at $F=2$.}
+For Proposition~\mainref{prop:firstnn}, retain $\eta=3/2$ and change the
+variance parameter to $F=2$. Put $k=g_{23}-B_2$ and $g_N=g_{12}+k$.
+Write $(u,\beta)$ for the pair-$12$ band and $(\gamma,\zeta)$ for the
+pair-$23$ band. Their coupled rule earns $g_N$ when $\gamma<u$ and
+$\zeta<\beta$. To bound every adjacent policy by $g_N$, add the pair biases for its two
+indicator states and subtract $p_2(x)=-2x$, which solves $\Lgen p_2+R_2=B_2$.
+The generator inequalities add, and each permitted switch changes just
+one indicator, so its bias difference is bounded by $\lambda$.
+
+For the full-menu upper bound, curvature and area estimates on
+$0<\lambda\le10^{-7}$ control the generator error by a constant times
+$\lambda^{1/3}$. From $10^{-7}$, 158 closed cost intervals verify
+the disjoint-band smoothing bound up to $0.0018625115132$.
+From that cost to the first band contact,
+the test uses the quadratic smoothing in the main paper with
+$\varepsilon=\lambda$. On a pair band let $d$ be its bias difference and
+$t=(d+\lambda)/(2\lambda)$. For the outside label $s$ the checked margin is
+$(1-t)R_i+tR_j-R_s-x(d')^2/(4\lambda)>0$.
+The program checks this inequality on 80 state cells per band,
+using 100 cost intervals through $0.01$ and 80 more through the
+upper end of the band-contact bracket. Since the lower pair-$12$ threshold $u$ decreases and the
+upper pair-$23$ threshold $\zeta$ increases, the sign change of $\zeta-u$
+isolates their unique meeting at $\lambda\simeq0.01416820446955$.
+Both bias differences have zero derivative at the shared endpoint, so
+the pieces still join in $C^1$ there.
+
+After contact, write $I_{12}=(G_{12}-g_{12})/q$, $I_{23}=(K_{23}-k)/q$
+and $I_{13}=(G_{13}-g_N)/q=I_{12}+I_{23}$. Under strict overlap
+$I_{13}$ is positive at $u,\zeta$ and negative at $\gamma,\beta$,
+giving the root order (\mainref{eq:order}). Since the pair areas
+$\mathcal A_{12}$ and $\mathcal A_{23}$ both equal $2\lambda$,
+splitting the integrals in (\mainref{eq:areas}) gives
+\[
+ Q=\int_a^u I_{13}+\int_u^\zeta I_{23},\qquad
+ \mathcal A_{13}-Q=\int_u^\zeta I_{12}+\int_\zeta^{b_o}I_{13}.
+\]
+Each integrand is positive on its open integration interval.
+The middle differences peak at $2\lambda$ at $u$ and $\zeta$, respectively,
+and $U_3-U_1$ decreases between the outer roots. It remains to check
+$Q\le\lambda$ and $\mathcal A_{13}-Q\le\lambda$.
+Starting at the lower end of the band-contact bracket, 974 cost boxes
+verify both strict upper tests through $0.0607$ and enclose the thresholds
+with $\gamma<3/5<u$ and $\zeta<1<\beta$. The two covers overlap across the band-contact bracket.
+
+Write $D(\lambda)=Q(g_N,k;\eta)-\lambda$.
+On $[0.0607,0.0608]$ the reverse-switch margin
+$\lambda-\mathcal A_{13}+Q$ stays positive and
+\[
+ D'=\frac{2J(a,\beta)}{J(u,\beta)}
+     -\frac{2J(\gamma,a)}{J(\gamma,\zeta)}-1>0 .
+\]
+This follows from the pair frequency identities and
+\eqref{eq:Qderivatives}. Opposite endpoint signs of $D$ in the
+proposition's bracket isolate $\lambda_{\rm NN}$.
+For the successor branch, 1,115 boxes covering $[0.0607,0.085]$ bracket
+$Q(g,k;\eta)=\lambda$ with $Q_g=-J(a,\beta)<0$, verify the root order
+and $\lambda<\mathcal A_{13}<2\lambda$, and certify $D'>0$.
+For $\lambda_{\rm NN}<\lambda\le0.085$ this gives $g>g_N$ and hence
+$\mathcal A_{12}=H_{12}(g-k)<2\lambda$.
+Lemma~\mainref{lem:compatible} certifies $g$, attained by the policy
+with the direct $1\to3$ switch at $a$. At the contact both policies attain $g_N$.
+
+\subsection{The premium deletion contact}
+At (\mainref{eq:numericalparameters}), the full-menu record encloses a unique
+root $\eta_*\in[1.39631804,1.39631806]$ of
+\[
+\Phi(\eta)=Q(g_{13}(\eta),k_{23}(\eta);\eta)-\lambda=0 .
+\]
+Opposite endpoint signs give existence. Let $L(\eta)$ denote the right-hand
+side of (\mainref{eq:ellQ}) evaluated at $(g_{13}(\eta),k_{23}(\eta))$.
+Throughout the bracket the record verifies the active pair roots, their
+strict order, $\mathcal A_{12}<2\lambda$, and
+$0.037978<L(\eta)-g_{13}'(\eta)<0.037990$.
+By \eqref{eq:Qderivatives}, $\Phi'=J(L-g_{13}')>0$, giving uniqueness.
+At the root, $Q=\lambda$, both pair-area equations hold, and
+$L(\eta_*)=g_Q'(\eta_*)$.
+
+\Needspace{5\baselineskip}
+For a numerical check of (\mainref{eq:ellQ}), evaluating the cycle in
+Section S5.2 at $\eta_*\simeq1.396318046754$ gives $p\simeq0.69983348$
+and $(T_1,T_2,T_3)\simeq(2.90141201,1.40193944,1.22708306)$ in dimensionless time.
+The two mean leverages round to $1.69725183$ for this policy and
+$1.65926812$ for the outer pair. Their difference, approximately $0.03798371$, lies
+in the certified interval above.
+
+Theorem~\mainref{thm:boundary} gives local optimality.
+Figure~\mainref{fig:branches} plots the branches over an illustrative range.
+
+\subsection{Reproducing the numerical results}\label{sup:reproduce}
+Release v6.3.1 contains the programs and eight reference records.
+In the contact and opening-cycle records, the rational fields
+\texttt{lo} and \texttt{hi} are the exact interval endpoints. Their
+decimal displays round the lower endpoint down and the upper endpoint up.
+The release README lists the commands for reproducing each calculation.\\
+\url{https://github.com/Sselrats/leverage-switching-replication/releases/tag/v6.3.1}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Calculation & Output\\
+\midrule
+Menus and opening cycle & Exact path enclosures and the cycle's excess gain\\
+Full and adjacent menus & Premium contact, deletion losses, cost intervals and the 18\,bp comparison\\
+Endpoint of adjacent optimality & Contact bracket, smoothing margins and gap-free cost covers for $F=2$\\
+Rounded examples & Deletion table, improving cycles and mean leverages at the premium boundary\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The first three rows give interval certificates. The last row gives
+point evaluations for comparison with the printed values.
+
+% Source and reference records in the development repository:
+% scripts/menu_enclosures_20260929/verify_s5_exact.py, artifacts/menu_enclosures_20260929/exact_records.json
+% scripts/v40_rewrite_20260928/check_cycle.py, artifacts/v40_rewrite_20260928/cycle_certificate.json
+% scripts/cir_fullmenu_endpoints_20260927/certify.py, artifacts/cir_fullmenu_endpoints_20260927/full_menu_certificate.json
+% scripts/adjacent_interval_20260929/certify.py, artifacts/adjacent_interval_20260929/record.json
+% scripts/paper_v11_research/{round10,round11}/, artifacts/paper_v11_research/{round10,round11}/
+% scripts/paper_v11_research/round12/endpoint_scan.py (rounded evaluations)
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{dlmf} F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of
+Mathematical Functions}, \url{https://dlmf.nist.gov}, accessed 29 September 2026.
+\bibitem{asmussen} S. Asmussen, \emph{Applied Probability and Queues}, 2nd ed., Springer, New York, 2003. \href{https://doi.org/10.1007/b97236}{doi:10.1007/b97236}.
+\bibitem{karlintaylor} S. Karlin and H. M. Taylor, \emph{A Second Course in Stochastic Processes}, Academic Press, New York, 1981 (Chapter~15, Diffusion Processes).
+\bibitem{revuzyor} D. Revuz and M. Yor, \emph{Continuous Martingales and Brownian Motion}, 3rd ed., Grundlehren der mathematischen Wissenschaften 293, Springer, Berlin, 1999. \href{https://doi.org/10.1007/978-3-662-06400-9}{doi:10.1007/978-3-662-06400-9}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,6 +1,8 @@
 # Optimal Switching among Leverage Levels: From Pairs to Menus
 
-Numerical certificates for the v6.3.1 manuscript by Mugeon Kim. Section S6 of the mathematical supplement reports the calculations reproduced here.
+Numerical certificates (release v6.3.1) and Lean formalization (manuscript v6.4.3) for the thesis by Mugeon Kim. Section S6 of the mathematical supplement reports the numerical calculations reproduced here.
+
+The self-contained [Lean source bundle](lean/README.md) includes pinned dependencies, reproduction instructions, the exact reviewed manuscript sources and an [independent correspondence review](lean/formalization/ito_port/INDEPENDENT_REVIEW_V643.md). Its scope and qualifications are stated separately from the numerical replay below. The numerical v6.3.1 release and reference records remain unchanged.
 
 Clone this repository at tag `v6.3.1` or extract the tagged source archive before running any program. An eight-file collection of
 reference JSON records is in `reference/`. The Python programs in this archive generate the records from the stated

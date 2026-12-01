@@ -1,0 +1,270 @@
+{
+  "build_mode": "incremental_lake_build_with_fresh_axiom_audits",
+  "dependencies_after": {
+    "formalization/ito_port/Cli": {
+      "ignored_source_config_clean": true,
+      "revision": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/LeanSearchClient": {
+      "ignored_source_config_clean": true,
+      "revision": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/Qq": {
+      "ignored_source_config_clean": true,
+      "revision": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/aesop": {
+      "ignored_source_config_clean": true,
+      "revision": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/batteries": {
+      "ignored_source_config_clean": true,
+      "revision": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/importGraph": {
+      "ignored_source_config_clean": true,
+      "revision": "e928b72544873815af278d38681b31c0293588e3",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/mathlib": {
+      "ignored_source_config_clean": true,
+      "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/plausible": {
+      "ignored_source_config_clean": true,
+      "revision": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/proofwidgets": {
+      "ignored_source_config_clean": true,
+      "revision": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/Cli": {
+      "ignored_source_config_clean": true,
+      "revision": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/LeanSearchClient": {
+      "ignored_source_config_clean": true,
+      "revision": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/Qq": {
+      "ignored_source_config_clean": true,
+      "revision": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/aesop": {
+      "ignored_source_config_clean": true,
+      "revision": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/batteries": {
+      "ignored_source_config_clean": true,
+      "revision": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/importGraph": {
+      "ignored_source_config_clean": true,
+      "revision": "e928b72544873815af278d38681b31c0293588e3",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/mathlib": {
+      "ignored_source_config_clean": true,
+      "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/plausible": {
+      "ignored_source_config_clean": true,
+      "revision": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/proofwidgets": {
+      "ignored_source_config_clean": true,
+      "revision": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+      "tracked_and_untracked_clean": true
+    }
+  },
+  "dependencies_before": {
+    "formalization/ito_port/Cli": {
+      "ignored_source_config_clean": true,
+      "revision": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/LeanSearchClient": {
+      "ignored_source_config_clean": true,
+      "revision": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/Qq": {
+      "ignored_source_config_clean": true,
+      "revision": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/aesop": {
+      "ignored_source_config_clean": true,
+      "revision": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/batteries": {
+      "ignored_source_config_clean": true,
+      "revision": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/importGraph": {
+      "ignored_source_config_clean": true,
+      "revision": "e928b72544873815af278d38681b31c0293588e3",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/mathlib": {
+      "ignored_source_config_clean": true,
+      "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/plausible": {
+      "ignored_source_config_clean": true,
+      "revision": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/ito_port/proofwidgets": {
+      "ignored_source_config_clean": true,
+      "revision": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/Cli": {
+      "ignored_source_config_clean": true,
+      "revision": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/LeanSearchClient": {
+      "ignored_source_config_clean": true,
+      "revision": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/Qq": {
+      "ignored_source_config_clean": true,
+      "revision": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/aesop": {
+      "ignored_source_config_clean": true,
+      "revision": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/batteries": {
+      "ignored_source_config_clean": true,
+      "revision": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/importGraph": {
+      "ignored_source_config_clean": true,
+      "revision": "e928b72544873815af278d38681b31c0293588e3",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/mathlib": {
+      "ignored_source_config_clean": true,
+      "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/plausible": {
+      "ignored_source_config_clean": true,
+      "revision": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "tracked_and_untracked_clean": true
+    },
+    "formalization/lean/proofwidgets": {
+      "ignored_source_config_clean": true,
+      "revision": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+      "tracked_and_untracked_clean": true
+    }
+  },
+  "external_dependency_checkouts": [
+    "formalization/lean/mathlib",
+    "formalization/lean/plausible",
+    "formalization/lean/LeanSearchClient",
+    "formalization/lean/importGraph",
+    "formalization/lean/proofwidgets",
+    "formalization/lean/aesop",
+    "formalization/lean/Qq",
+    "formalization/lean/batteries",
+    "formalization/lean/Cli",
+    "formalization/ito_port/mathlib",
+    "formalization/ito_port/plausible",
+    "formalization/ito_port/LeanSearchClient",
+    "formalization/ito_port/importGraph",
+    "formalization/ito_port/proofwidgets",
+    "formalization/ito_port/aesop",
+    "formalization/ito_port/Qq",
+    "formalization/ito_port/batteries",
+    "formalization/ito_port/Cli"
+  ],
+  "finished_utc": "2026-12-01T16:23:49.423863+00:00",
+  "manifest_sha256": "60fdc63230169cac91a5b3e1743ec4735266626e05f70208cbdadc25352cecbb",
+  "mode": "validate",
+  "packages": {
+    "formalization/ito_port": {
+      "raw_report": "formalization/ito_port/validation/report.json",
+      "raw_report_sha256": "693dd78f28e7928dff2183d2a17a0eea52c20284c6ecf776b03e73b2605c3cb2",
+      "status": "PASSED",
+      "summary": "PORT_AUDIT_OK declarations=43226 theorems=35655 modules=685"
+    },
+    "formalization/lean": {
+      "raw_report": "formalization/lean/validation/report.json",
+      "raw_report_sha256": "12c5764139b090db526ae5456fa6bebdd45ade6152aa6cd77c2acffff015bb47",
+      "status": "PASSED",
+      "summary": "AUDIT_OK declarations=4222 theorems=3616"
+    }
+  },
+  "preexisting_build_directories": {
+    "formalization/ito_port": true,
+    "formalization/lean": true
+  },
+  "proof_validation": "PASSED",
+  "release_files": 888,
+  "release_source_stability": "UNCHANGED",
+  "run_id": "8f1ebed30dc1458cb8577aea7f6a7a6b",
+  "stage": "validate-ito_port",
+  "started_utc": "2026-12-01T16:21:40.752198+00:00",
+  "status": "PASSED",
+  "steps": [
+    {
+      "finished_utc": "2026-12-01T16:21:44.418466+00:00",
+      "log": "validation/lean-version-lean.log",
+      "log_sha256": "ef292bc08ba85881f3b660d4f1ab1143de776aae5d1c392cff9d8c3221407c2b",
+      "returncode": 0,
+      "stage": "lean-version-lean",
+      "started_utc": "2026-12-01T16:21:42.364597+00:00"
+    },
+    {
+      "finished_utc": "2026-12-01T16:21:46.296744+00:00",
+      "log": "validation/lean-version-ito_port.log",
+      "log_sha256": "ef292bc08ba85881f3b660d4f1ab1143de776aae5d1c392cff9d8c3221407c2b",
+      "returncode": 0,
+      "stage": "lean-version-ito_port",
+      "started_utc": "2026-12-01T16:21:44.419254+00:00"
+    },
+    {
+      "finished_utc": "2026-12-01T16:22:01.251106+00:00",
+      "log": "validation/validate-lean.log",
+      "log_sha256": "390d9b57f7f898267d8ea095d684a7f86962eada053e21029341b32a8a86a8ee",
+      "returncode": 0,
+      "stage": "validate-lean",
+      "started_utc": "2026-12-01T16:21:46.297625+00:00"
+    },
+    {
+      "finished_utc": "2026-12-01T16:23:47.738309+00:00",
+      "log": "validation/validate-ito_port.log",
+      "log_sha256": "417bcf13329d8c38c674176fb19ec44968346dcd25645f58440fb40cd6e1ea6a",
+      "returncode": 0,
+      "stage": "validate-ito_port",
+      "started_utc": "2026-12-01T16:22:01.252044+00:00"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.34.0"
+}
