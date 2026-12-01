@@ -1,6 +1,6 @@
 # Lean formalization for manuscript v6.5
 
-The [v6.5 manuscript-to-Lean guide](review/MANUSCRIPT_V65.md) links the six editorial corrections to their proof sources and records the pagination change to Theorem 3.1. The v6.5 manuscript uses the proof packages and dependency pins published for v6.4.4.
+The [v6.5 manuscript-to-Lean guide](review/MANUSCRIPT_V65.md) links the six editorial corrections to their proof sources and records the pagination change to Theorem 3.1. The v6.5 manuscript uses the proof packages and dependency pins published for v6.4.4. The [v6.5 verification report](reference/frequency-v65-public-validation.json) records a new kernel replay and axiom audit of the frequency extension.
 
 Proposition 2.2 and Corollary 4.2 give limits for the expected number of charged switches per unit time. Supplement S1 gives the almost-sure limits for the same attaining policies.
 
