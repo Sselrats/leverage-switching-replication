@@ -1,0 +1,10 @@
+name = "frequency_v644"
+defaultTargets = ["FrequencyV644"]
+packagesDir = "../ito_port/.lake/packages"
+
+[[require]]
+name = "ito_port"
+path = "../ito_port"
+
+[[lean_lib]]
+name = "FrequencyV644"

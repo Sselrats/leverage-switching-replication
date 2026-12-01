@@ -1,0 +1,1308 @@
+% Version 6.4.4, undergraduate submission, 2 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,enumitem}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{tikz,pgfplots}
+\usepackage{needspace,placeins}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\let\originalsection\section
+\renewcommand{\section}{\Needspace{7\baselineskip}\originalsection}
+\pagestyle{plain}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\Lgen}{\mathcal L}\newcommand{\M}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\cav}{\operatorname{cav}}
+
+\hypersetup{pdftitle={Optimal Switching among Leverage Levels: From Pairs to Menus},
+            pdfauthor={Mugeon Kim}}
+\title{Optimal Switching among Leverage Levels:\\[5pt]
+\large From Pairs to Menus}
+\author{Mugeon Kim\\[2pt]
+  \small Department of Mathematical Sciences, Seoul National University\\
+  \small Student ID 2020-18756}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Switching among three leverage levels can raise long-run log growth even
+when permanent holding is optimal for every pair. We study finite menus
+under exogenous CIR variance, with zero holding fees and a switching
+cost equal to a fixed fraction of wealth. At a low positive premium,
+permanent holding becomes optimal when the switching cost reaches the
+maximum cycle mean of a graph built from the critical costs of the pairs.
+We bound the gap above the largest critical cost with a sharp constant
+determined by menu size. For every size of
+at least three, we construct an active menu whose proper submenus are
+all inactive at the same cost.
+At any positive premium and sufficiently small cost, an adjacent
+policy attains the full value. The value is then the mean
+reward of the lowest level plus, for each adjacent pair, its gain over
+holding its lower level.
+For three levels at any positive premium and cost, finitely many
+inequalities characterize when deleting the middle level preserves growth. At one certified
+deletion boundary, two optimal policies have different mean leverages.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Suppose that for every pair of three leverage levels, permanent holding
+is optimal when only that pair is available. Each switch costs the same
+fraction of wealth, however many levels it spans. Can access to all three
+make switching worthwhile?
+
+Consider the menu $\{1,3/2,3\}$ in Example~\ref{ex:cycle}. At the
+normalized cost $\lambda=0.89$, each pair is \emph{inactive}, meaning that
+holding its better level permanently attains the pair's optimal long-run
+log growth rate. With all three levels, the investor can jump from $1$
+to $3$ at low variance, then step down through $3/2$ to $1$ as variance
+rises. After waiting at $1$ for variance to return to the entry threshold,
+the investor repeats the cycle and earns more than any permanent holding.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ level/.style={draw,circle,minimum size=8mm,inner sep=1pt},
+ switch/.style={->,thick,blue!65!black},
+ edge/.style={->,thick}]
+\node at (2.2,1.85) {\textbf{Investor's switches}};
+\node[level] (one) at (0,0) {$1$};
+\node[level] (mid) at (2.2,0) {$3/2$};
+\node[level] (three) at (4.4,0) {$3$};
+\draw[switch] (one.north) to[out=42,in=138] (three.north);
+\draw[switch] (three.west) -- (mid.east);
+\draw[switch] (mid.west) -- (one.east);
+\node at (2.2,.79) {$x=10^{-4}$};
+\node at (3.3,-.49) {$x\simeq0.995$};
+\node at (1.1,-.49) {$x\simeq3.455$};
+\begin{scope}[xshift=6.75cm]
+\node at (2.2,1.85) {\textbf{Cycle in the pair-cost graph}};
+\node[level] (gone) at (0,0) {$1$};
+\node[level] (gmid) at (2.2,0) {$3/2$};
+\node[level] (gthree) at (4.4,0) {$3$};
+\draw[edge] (gthree.north) to[out=138,in=42] (gone.north);
+\draw[edge] (gone.east) -- (gmid.west);
+\draw[edge] (gmid.east) -- (gthree.west);
+\node at (2.2,.79) {$0$};
+\node at (1.1,-.49) {$2c_{1,3/2}$};
+\node at (3.3,-.49) {$2c_{3/2,3}$};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, each arrow shows the normalized variance $x$ at a switch. All switches incur the same normalized log cost $\lambda$.
+The graph cycle at right runs in reverse. Its mean edge weight is the menu's inactivity threshold $\Lambda_\M$.
+Each $c_{ij}$ is the critical cost of the pair $\{i,j\}$. The return edge has weight zero.}
+\label{fig:opening}
+\end{figure}
+
+\Needspace{4\baselineskip}
+With zero holding fees and a low positive premium, Theorem~\ref{thm:threshold}
+gives the inactivity threshold for any finite menu with at least two levels. Give each
+increasing edge $i\to j$ weight $2c_{ij}$ and each edge returning to
+the lowest level weight zero. The largest mean weight per edge over all
+cycles is $\Lambda_\M$. In the opening example the largest critical cost
+among the pairs is about $0.8632$. The cycle in Figure~\ref{fig:opening}
+gives $\Lambda_\M=2(c_{1,3/2}+c_{3/2,3})/3\simeq0.9202$.
+To prove optimality of permanent holding at and above $\Lambda_\M$,
+we use the least nonnegative graph
+potential to bound the gain from every switch.
+
+Theorem~\ref{thm:size} gives a sharp bound, in terms of menu size, on
+how far $\Lambda_\M$ can exceed the largest critical cost among the pairs. For
+each size of at least three, we construct a menu and a cost at which
+every proper submenu is inactive while the full menu is active
+(Corollary~\ref{cor:indisp}). The leverage range grows without bound
+along the family used in the construction. On a bounded range, let
+$\bar c$ be the largest critical cost among pairs containing the lowest
+level. With the variance law and premium fixed,
+Proposition~\ref{prop:logspread} bounds the length of any path whose
+associated cycle has mean weight above $\bar c$. The bound depends on
+the log spread and $\bar c$.
+
+At any positive premium and with zero holding fees, switching only
+between neighboring levels suffices when the cost is small enough.
+The value is the mean reward of the lowest level
+plus the sum, over adjacent pairs, of each pair's gain above holding
+its lower level (Theorem~\ref{thm:adjacent}). For $\{1,2,3\}$ at $F=2$
+and $\eta=3/2$, we locate the end of the initial interval of adjacent
+optimality. At the endpoint, both an adjacent policy and a policy that jumps
+from $1$ to $3$ in each cycle attain the value. Immediately above it, every
+adjacent policy is strictly suboptimal (Proposition~\ref{prop:firstnn}).
+
+For any three levels at positive premium and zero fees, we characterize
+when removing the middle level preserves the optimal growth rate. If the outer pair is inactive, critical costs settle the question.
+If it is active, comparing pair gains can rule out deletion.
+In the remaining case it suffices to check two switching bounds at
+finitely many variance levels. A failed bound yields an explicit cycle
+that improves on the outer pair (Theorem~\ref{thm:canonical} and
+Proposition~\ref{prop:contacts}). For $\{1,2,3\}$ we identify an optimal
+policy on each side of a deletion boundary and compute the jump in mean
+leverage as the premium crosses it (Theorem~\ref{thm:boundary}).
+
+\paragraph{Relation to switching theory.}
+The role of a mode can change as the menu grows. In their Brownian capacity
+model, Ormeci Matoglu and Vande Vate~\cite[Section 7.1]{omvv} explain
+why a previously inactive mode must be reconsidered when another mode is added.
+Their Example~3.2 shows that a sufficiently cheap direct change can make it
+optimal to skip the middle mode. Under their Assumptions 3.1--3.4, including common diffusion variance
+and proportional changeover costs, a stepwise policy is optimal
+\cite[Theorem 3.3]{omvv}. This extends Vande Vate's drift-control
+result~\cite[Theorem 1]{vv}. Guo and Tomecek~\cite{gt} represent singular
+controls by consistent binary switching controls with additive
+adjustment costs. Suzuki's three-position trading models allow
+simultaneous unit switches~\cite{su21}. Even when exit and entry
+thresholds coincide, a reversal through the flat position incurs two
+unit costs~\cite[Corollary 3.3]{su16}. In our leverage menu, a
+direct jump over an intermediate level incurs one cost. Optimality of the adjacent policy
+therefore requires a bound on the gain from every direct jump.
+
+Two-mode switching already gives a benchmark for the small-cost
+behavior. A local expansion of the Ornstein--Uhlenbeck renewal equation of Ekstr\"om,
+Olofsson and Vannest\aa l~\cite[Section 4.2]{eov} gives a band width
+of order $\lambda^{1/3}$ and a loss of order $\lambda^{2/3}$.
+Corollary~\ref{cor:adjacent} gives the corresponding finite-menu loss
+from the exact adjacent-pair identity. In portfolio models a trade
+resets the risky asset weight and can cost a fixed fraction of
+wealth~\cite{mp,aw} or a fixed dollar amount~\cite{ams}. Here
+switching changes the reward at the current variance, and the variance
+continues along the same path.
+
+In discounted multi-regime switching, Pham, Ly Vath and Zhou give
+conditions under which the switching region from mode $1$ to mode $3$
+is empty \cite[Theorem 5.1(2a)]{pvz}. Our deletion criterion compares the optimal
+gains of two menus. It uses the concave-majorant construction for
+one-dimensional diffusions and its superharmonic counterpart in
+impulse control~\cite{dk,ch,be}. Other discounted models establish
+optimality conditions for control bands~\cite{sheng} and switching
+boundaries for a CIR asset~\cite{llw}.
+
+Average-cost switching for reflected diffusions has been studied through
+verification inequalities~\cite[Theorems 4.2--4.3]{doshi} and
+vanishing-discount limits~\cite{mpr,mr23}.
+
+\section{The model and the two-level building block}\label{sec:model}
+A product with leverage $i$ maintains exposure $i$ to the asset's
+excess return by continuous rebalancing. Avellaneda and
+Zhang~\cite{az} relate leveraged-fund returns to realized variance;
+Leung and Park~\cite{lp} study long-run growth under leverage.
+Here an asset with excess drift $b$ and observed instantaneous variance $v$
+gives the product a log-growth rate above cash of $ib-i^2v/2$ before
+fees, by It\^o's formula. The fee for holding a level plays the role of
+an expense ratio. Each change of level costs a fixed fraction $c$ of
+wealth, giving the same log-wealth deduction $d=-\log(1-c)$ at every
+intervention. The investor maximizes long-run expected log growth above
+cash. The variance follows the same dynamics at every level.
+
+\subsection{State, rewards, and the objective}
+Physical variance $v$ follows the square-root diffusion of Cox,
+Ingersoll and Ross~\cite{cir}. For premium $b$ and log cost $d$, write
+\[
+\dd v_t=(a-\kappa v_t)\dd t+\xi\sqrt{v_t}\dd B_t,
+\qquad \theta=a/\kappa,\quad
+F=2a/\xi^2,\quad \eta=b/\theta,\quad \lambda=\kappa d/\theta.
+\]
+Set $X=v/\theta$ and use time $\kappa t$. With physical rewards
+$ib-i^2v/2-\phi_i^{\rm phys}$, the dimensionless fee is
+$\phi_i=\phi_i^{\rm phys}/\theta$, and physical gains, after subtracting
+a common cash rate, are $\theta$ times the dimensionless gains defined
+below. For the basis-point comparisons in Sections~\ref{sec:adjacent}--\ref{sec:boundary}
+we use the illustrative variance parameters below, with $c=0.0018$ for
+the deletion examples:
+\begin{equation}\label{eq:numericalparameters}
+\kappa=3.1,\quad\theta=0.04,\quad\xi^2=0.09,\quad
+c=0.0018,\quad d=-\log(1-c),
+\end{equation}
+for which $\lambda=0.139625700863684\ldots$ and $F=124/45$.
+
+Let $F>1$. The state space is $I=(0,\infty)$, and $X$ has generator
+and invariant density
+\begin{equation}\label{eq:model}
+\Lgen u=(1-x)u'+\frac{x}{F}u'',\qquad
+f(x)=\frac{F^F}{\Gamma(F)}x^{F-1}e^{-Fx},\quad x>0.
+\end{equation}
+For $F>1$ and $x>0$ the state stays in $(0,\infty)$.
+The invariant mean is one, and \mbox{$\E_x X_t=1+(x-1)e^{-t}$}. Define
+\begin{equation}\label{eq:primitives}
+P(x)=\int_0^xf(y)\dd y,\quad q(x)=\frac{xf(x)}F,\quad
+P_1(x)=\int_0^xyf(y)\dd y=P(x)-q(x).
+\end{equation}
+Thus $q'=(1-x)f$ and $(qu')'=f\Lgen u$. These identities
+are the common source of the renewal formulas and the verification biases.
+Choose a scale function $\mathsf{S}$ with $\mathsf{S}'=1/q$ and a primitive $A$ with
+$A'=P/q$. Their additive constants cancel in all formulas.
+
+A menu $\M\subset[0,\infty)$ is finite and nonempty. With the
+normalized premium $\eta$ and cost $\lambda$ defined above, holding
+label $i$ earns
+\[
+R_i(x)=i\eta-\tfrac12i^2x-\phi_i,
+\qquad B_i=\int R_if=i\eta-\tfrac12i^2-\phi_i.
+\]
+Fees $\phi_i$ are fixed and finite. The inactivity threshold, the adjacent
+reduction and the three-level deletion results use zero holding fees.
+The verification lemma allows fixed finite fees.
+If the fees are affine in leverage, $\phi_i=\phi_{\rm base}+\phi_{\rm slope}\,i$
+for $i\in\M$, each policy earns its zero-fee gain at the effective premium
+$\eta-\phi_{\rm slope}$, less $\phi_{\rm base}$. The zero-fee results therefore
+apply whenever their hypotheses hold at that premium.
+Fix a filtered probability space satisfying the usual conditions and
+carrying a Brownian motion $W$, and let $X$ be the strong solution of
+$\dd X_t=(1-X_t)\dd t+\sqrt{2X_t/F}\dd W_t$. An admissible strategy $\pi$
+from $\iota_0=i$ consists of stopping times $0\le\tau_1\le\tau_2\le\cdots$
+and labels $\iota_n\in\M$ measurable at $\tau_n$, with
+$\iota_n\ne\iota_{n-1}$ on $\{\tau_n<\infty\}$. Unused times are set to
+$\infty$, allowing finitely many switches or none. For each finite $t$,
+$N_t=\#\{n\ge1:\tau_n\le t\}$ is finite almost surely. Each switch is
+charged, including coincident switches and those at time zero.
+With $\alpha_t=\iota_{N_t}$ the value is
+\begin{equation}\label{eq:value}
+g_\M(\eta,\lambda)=\sup_\pi\liminf_{T\to\infty}
+\frac1T\E\left[\int_0^TR_{\alpha_t}(X_t)\dd t-\lambda N_T\right],
+\qquad \lambda>0.
+\end{equation}
+The value is independent of the initial state and label. Indeed, from
+states $x,y$ use the same Brownian motion, stopping times and labels.
+Comparison and the first moment give
+$\E|X^x_t-X^y_t|=e^{-t}|x-y|$. The expected reward difference up
+to any $T$ is at most $\max_{i\in\M}(i^2/2)|x-y|$ in absolute
+value, and matching the initial label costs at most one switch.
+Both differences vanish after division by $T$.
+For the regenerative rules used here, duration, accumulated absolute
+running reward and switch count have finite expectations both during
+entry and over a cycle. After entry the cycles are i.i.d.\ and independent
+of the entry history. Under these conditions the gain equals
+the expected net cycle reward divided by the mean cycle time
+(Supplement, Lemma S1.1).
+Permanent holding is included, using state excursions for regeneration.
+A menu is \emph{inactive} at $\lambda$ if $g_\M=\max_{i\in\M}B_i$, so
+a permanent holding is optimal, and \emph{active} otherwise.
+
+
+\subsection{How an upper certificate proves optimality}
+Most proofs below follow the same pattern: construct a policy, calculate
+its gain, and construct functions that bound every competing policy
+by that same gain. The following verification lemma makes the last
+step precise.
+\begin{lemma}[Global verification]\label{lem:verify}
+Suppose $h_i\in C^{1,1}_{\rm loc}(0,\infty)$ have bounded first
+derivatives and satisfy
+\begin{equation}\label{eq:verify}
+\Lgen h_i+R_i\le g\quad\hbox{a.e.},\qquad h_j-h_i\le\lambda
+\quad(i\ne j).
+\end{equation}
+Then $g_\M\le g$. A regenerative policy with equality on every
+occupied holding region and at each of its switches attains $g$.
+\end{lemma}
+The functions $h_i$ account for the future consequences of holding
+each level. The generator inequality bounds reward earned while
+waiting; the difference inequality bounds the benefit of every switch.
+Applying It\^o's formula and dividing by elapsed time gives the upper
+bound. Equality along a regenerative policy makes it optimal.
+The complete localization argument is in Supplement, Section S1.
+
+\subsection{A pair: reward per cycle and its critical cost}
+For two levels the natural strategy has hysteresis. Switch to the
+higher level at a low variance threshold $u$ and back to the lower
+level at a high threshold $w$. Between them, keep the current level.
+Each complete excursion pays for two interventions. This reduces
+the calculation to expected reward and time over a cycle.
+Chernoff and Petkau~\cite[Theorems 6.1 and 7.1]{cp} and
+Doshi~\cite[Theorems 5.1--5.2]{doshi} obtain critical costs in two-mode
+reflected Brownian models, and Avram and Karaesmen~\cite[Section 3]{ak}
+derive paired switching thresholds from a cost-area equation.
+For the CIR model we verify the band value over all admissible strategies
+and determine when the critical cost is finite.
+Take $i<j$, $\eta>0$ and zero fees. Write $g_{ij}=g_{\{i,j\}}$,
+set $m=(i+j)/2$, and define
+\begin{equation}\label{eq:G}
+G_{ij}(x)=B_i+(j-i)\{(\eta-m)P(x)+m q(x)\}.
+\end{equation}
+It increases up to $x_c=\eta/m$ and decreases thereafter, because
+$G_{ij}'=f(R_j-R_i)$. Write $B=\max(B_i,B_j)$ and
+\[
+J(u,w)=\int_u^wq^{-1},\quad
+H_{ij}(g)=\int_{\{G_{ij}>g\}}\frac{G_{ij}-g}{q},\quad
+c_{ij}=\tfrac12\int_0^\infty\frac{(G_{ij}-B)_+}{q}.
+\]
+\begin{proposition}[Exact pair value]\label{prop:pair}
+For $0<\lambda<c_{ij}$ there is a unique $g\in(B,G_{ij}(x_c))$
+with $H_{ij}(g)=2\lambda$. The two roots $u<x_c<w$ of $G_{ij}(x)=g$ are the
+optimal switching thresholds, and $g_{ij}=g$. Moreover
+\[
+H_{ij}'(g)=-J(u,w),\qquad \partial_\lambda g_{ij}=-2/J(u,w).
+\]
+The optimal band has expected switching rate
+$\lim_{T\to\infty}\E[N_T]/T=2/J(u,w)$, since each cycle has two switches
+and mean length $J(u,w)$. We call the derivative formula the \emph{frequency identity}.
+Supplement, Section S1, gives the corresponding almost-sure limit.
+For $\lambda\ge c_{ij}$ a best permanent holding is optimal.
+The critical cost is finite exactly when $\eta<m$.
+\end{proposition}
+\begin{proof}
+\emph{Cycle value.} The Green formulas give mean upward time $\int_u^wP/q$, downward
+time $\int_u^w(1-P)/q$, and total cycle reward $\int_u^wG_{ij}/q$.
+Thus the band gain is $(\int_u^wG_{ij}/q-2\lambda)/J$.
+For $B<g<G_{ij}(x_c)$, the superlevel set is $(u,w)$ and
+$H_{ij}'(g)=-J(u,w)<0$. The area tends to $2c_{ij}$ as $g\downarrow B$
+and to zero as $g\uparrow G_{ij}(x_c)$. The equation $H_{ij}(g)=2\lambda$
+therefore identifies the best band. \emph{Global optimality.} To bound all strategies,
+use the entrance-regular and tail-regular derivatives
+\[
+h_j'=\frac{(g-j\eta)P+j^2P_1/2}{q},\qquad
+h_i'=-\frac{(g-i\eta)(1-P)+i^2(1-P_1)/2}{q}.
+\]
+Normalize $h_j-h_i=\lambda$ at $u$. Its derivative on the overlap
+is $(g-G_{ij})/q$, so it reaches $-\lambda$ at $w$. Extend by
+$h_i=h_j-\lambda$ below $u$ and $h_j=h_i-\lambda$ above $w$.
+Smooth fit and the reward crossing give all generator inequalities.
+The derivatives are bounded at both ends; Lemma~\ref{lem:verify} applies.
+
+If $\eta<m$, the descending root $z$ of $G_{ij}=B_i$ is finite.
+Set $h_i=-i^2x/2$ and
+$h_j-h_i=-\lambda+\int_x^\infty((G_{ij}-B_i)/q)_+$.
+The range $[-\lambda,-\lambda+2c_{ij})$ gives both switching inequalities
+when $\lambda\ge c_{ij}$. For label $i$, $\Lgen h_i+R_i=B_i$ everywhere.
+Below $z$, differentiating $qh_j'$ gives $(qh_j')'=f(B_i-R_j)$.
+Above $z$, the bias difference is constant and $R_j\le R_i$ since
+$z>x_c$, so $\Lgen h_j+R_j\le B_i$. The two formulas for $h_j'$ agree at
+$z$, and $P/q\to1$ at zero ensures bounded derivatives. Lemma~\ref{lem:verify}
+now gives inactivity. The same limit at zero and $G_{ij}(\infty)<B_i$
+give $c_{ij}<\infty$. At $\eta=m$ the integrand equals
+$(j-i)m$ everywhere. At $\eta>m$ its tail relative to $B_j$
+tends to $(j-i)m$, since $(1-P)/q\to0$. Thus the other critical
+costs are infinite. Differentiating the active area equation proves
+the frequency identity.
+\end{proof}
+
+
+\section{The maximum cycle mean for inactivity}\label{sec:structure}
+\subsection{The pair-cost graph}
+Under the low-premium assumption, the lowest level has the largest
+mean holding reward. Index the levels in increasing order and put
+$c_{ab}=c_{\ell_a\ell_b}$. Give each edge $a\to b$ with $a<b$
+weight $e_{ab}=2c_{ab}$, and each return edge $b\to0$ with $b>0$
+weight $e_{b0}=0$. Each simple cycle consists of an increasing path from
+$0$ and a single return edge. The \emph{value of the path} is the mean
+weight of this cycle, so the return edge is included in the edge count.
+
+\begin{theorem}[Inactivity as a maximum cycle mean]\label{thm:threshold}
+Let $\M=\{\ell_0<\cdots<\ell_n\}$, $\ell_0\ge0$, $n\ge1$,
+with no fees and $0<\eta<(\ell_0+\ell_1)/2$. The maximum cycle mean is
+\begin{equation}\label{eq:Lambda}
+\Lambda_\M=\max_{0=v_0<v_1<\cdots<v_K\le n}
+\frac{2}{K+1}\sum_{s=1}^Kc_{v_{s-1},v_s},\qquad K\ge1.
+\end{equation}
+Then $g_\M(\lambda)=B_{\ell_0}$ if and only if
+$\lambda\ge\Lambda_\M$.
+\end{theorem}
+
+A nonnegative balanced edge flow of total mass one is a convex
+combination of normalized cycle flows. Maximizing its weighted sum
+has the dual problem of minimizing $\lambda$ over $(\lambda,p)$ with $p_0=0$ and $p_b-p_a\ge e_{ab}-\lambda$ on every edge $a\to b$.
+For each $\lambda\ge\Lambda_\M$, we use the componentwise least
+nonnegative potential with $p_0=0$ satisfying these inequalities.
+Vande Vate uses the absence of negative-length cycles to choose
+additive constants for relative values in Brownian drift control
+\cite[proof of Proposition 2, equations (13)--(14)]{vv}. In our graph the CIR pair
+areas determine the weights, and the shifted pair biases verify both switching bounds.
+Below $\Lambda_\M$ a regenerative policy improves on permanent holding by traversing
+a maximizing cycle in reverse order and paying for its $K+1$ switches.
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}: the common-strip upper bound]
+Let $\Theta=P/q$ and $m_{ab}=(\ell_a+\ell_b)/2$. The functions
+\[
+h_{ab}=\frac{G_{\ell_a\ell_b}-B_{\ell_a}}q
+=(\ell_b-\ell_a)\{m_{ab}-(m_{ab}-\eta)\Theta\}
+\]
+have one descending zero $z_{ab}$, and
+$h_{0b}=h_{0a}+h_{ab}$. The ratio $\Theta$ increases strictly:
+for $x<1$, $(1-x)P<q\le P$; for $x\ge1$ its derivative
+$\Theta'=(f/q)[1-(1-x)\Theta]$ is positive directly.
+Since $m/(m-\eta)$ decreases in $m$, for $0<a<b$,
+\[
+z_{ab}<z_{0b}<z_{0a},\qquad c_{ab}\le c_{0b}=:c_b.
+\]
+The second inequality follows by integrating
+$h_{0b}=h_{0a}+h_{ab}$ up to $z_{ab}$. Set
+$F_0=0$, $c_0=0$, and $F_b(x)=-\int_0^x(h_{0b})_+\dd y$.
+Pair verification shows that $-\ell_0^2x/2+F_b+$constant
+satisfies the generator inequality at gain $B_{\ell_0}$.
+Ordered zeros also give the exact oscillations
+\begin{equation}\label{eq:oscillation}
+\sup(F_b-F_a)=2(c_a-c_b)_+,\qquad
+\sup(F_a-F_b)=2c_{ab}\quad(a<b).
+\end{equation}
+Indeed, $F_b-F_a$ decreases to its minimum $-2c_{ab}$ at
+$z_{ab}$ and is nondecreasing thereafter, eventually becoming constant.
+Its endpoint values are $0$ and $2(c_a-c_b)$.
+
+For $\lambda\ge\Lambda_\M$, put $L=\lambda/2$, $t_0=0$, and
+$t_b=\max\{0,\max_{a<b}(t_a+c_{ab}-L)\}$.
+By induction, every nonnegative potential satisfying the increasing-edge
+inequalities with $p_0=0$ dominates $2t$ componentwise.
+This longest-path recursion takes the maximum of zero and
+$\sum c-KL$ over increasing paths of $K$ edges ending at $b$.
+A path starting later can replace its first edge by an anchor edge
+without decreasing its weight, since $c_{ab}\le c_{0b}$.
+Equation~\eqref{eq:Lambda} consequently gives
+\[
+0\le t_b\le L,\qquad c_b-L\le t_b\le c_b.
+\]
+For the last upper bound, $t_a\le L$ gives
+$t_a+c_{ab}-L\le c_{ab}\le c_b$ for every $a<b$.
+Thus $p_b=2t_b$ satisfies the dual inequalities on the increasing
+edges by recursion and on the return edges by $t_b\le L$.
+Set $U_b=-\ell_0^2x/2+F_b+p_b$. By \eqref{eq:oscillation},
+$t_b-t_a\ge c_{ab}-L$ gives $U_a-U_b\le\lambda$ for $a<b$.
+For $U_b-U_a\le\lambda$, use $t_b\le L,t_a\ge0$ if $c_a\le c_b$,
+and $t_b\le c_b,t_a\ge c_a-L$ otherwise. Verification and permanent
+holding give $g_\M=B_{\ell_0}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}: an improving cycle below the threshold]
+If $\lambda<\Lambda_\M$, choose an increasing path with
+$2\sum_s c_{v_{s-1},v_s}>(K+1)\lambda$. Its zeros are ordered
+$z_{v_{K-1},v_K}<\cdots<z_{v_0,v_1}$. At a small state $a>0$,
+switch from $\ell_0$ directly into $\ell_{v_K}$. Switch down the
+path at its ordered zeros, then hold $\ell_0$ until returning to $a$.
+This cycle has $K+1$ switches and mean duration
+$J(a,z_{v_0,v_1})$. Applying the Green formulas and telescoping the edge
+functions $h_{ab}$ gives the excess gain over permanent holding
+\begin{equation}\label{eq:cycle}
+\frac{\displaystyle\sum_{s=1}^K
+\int_a^{z_{v_{s-1},v_s}}h_{v_{s-1},v_s}(x)\dd x-(K+1)\lambda}
+{J(a,z_{v_0,v_1})}.
+\end{equation}
+As $a\downarrow0$ its numerator tends to the strictly positive quantity
+$2\sum_s c_{v_{s-1},v_s}-(K+1)\lambda$. It is therefore positive
+for some strictly positive $a$, where the denominator is finite. The
+cycle is admissible and regenerative, proving strict activity.
+\end{proof}
+
+\begin{example}[Inactive pairs, active menu]\label{ex:cycle}
+Let $F=2$, $\eta=61/50$, and $\M=\{1,3/2,3\}$. Subscripts in this example denote leverage levels. The critical costs have outward enclosures
+\[
+\begin{array}{ll}
+c_{1,3/2}\in[0.8432391963,0.8432391964],&
+c_{1,3}\in[0.8631674206,0.8631674207],\\
+c_{3/2,3}\in[0.5370017684,0.5370017685].&
+\end{array}
+\]
+In the graph, the cycle through all three levels attains the inactivity threshold
+\[
+\Lambda_\M=\tfrac23(c_{1,3/2}+c_{3/2,3})
+\in[0.9201606431,0.9201606432].
+\]
+At each $\lambda\in[\max_{i<j}c_{ij},\Lambda_\M)$ all pairs are
+inactive, and Theorem~\ref{thm:threshold} gives an improving three-level
+cycle by choosing a sufficiently small entry state for that cost.
+At $\lambda=0.89$, the fixed cycle with entry $a=10^{-4}$ and downward
+switches at $z=497477/500000$ and $w=3455291/10^6$ earns more than
+$1.7897\times10^{-5}$ above $B_1$ (Supplement, Section S6.2).
+\end{example}
+
+The menu value is not submodular. With $V(S)=g_{\{1\}\cup S}-B_1$ for
+$S\subseteq\{3/2,3\}$, the example gives $V(\{3/2\})=V(\{3\})=0<V(\{3/2,3\})$. A rule retaining only individually valuable levels would discard both.
+
+For three ordered levels $r<i<j$ the inactivity threshold is
+$\max\{c_{ri},c_{rj},\tfrac23(c_{ri}+c_{ij})\}$.
+For $n+1$ levels the recursion above tests $t_b\le\lambda/2$ in $O(n^2)$
+operations at a fixed cost. Given the critical costs, maximizing path weight
+by endpoint and length computes $\Lambda_\M$ in $O(n^3)$ operations,
+as in the cycle-mean algorithm of Karp~\cite{karp} with negated weights.
+
+The low-premium restriction is substantive. If
+$\eta\ge(\ell_0+\ell_1)/2$, choose a level $\ell_b>\ell_0$
+of maximal mean reward. Then $\eta\ge(\ell_0+\ell_b)/2$,
+so its pair with $\ell_0$ has infinite critical cost and exceeds
+$\max_iB_i$ at every finite $\lambda$. There is no finite inactivity
+threshold in this complementary regime.
+
+
+\subsection{How long can the decisive path be?}\label{sec:length}
+Example~\ref{ex:cycle} needs a path of two edges. One might hope that
+paths of bounded length, and hence submenus of bounded size, always
+suffice. They do not. A single function determines the critical costs
+and places a ceiling on every edge after the first.
+
+Keep the hypotheses of Theorem~\ref{thm:threshold}, write
+$\Theta=P/q$ and set
+\[
+\sigma(m)=\int_0^\infty\bigl(m-(m-\eta)\Theta(x)\bigr)_+\dd x
+\quad(m>\eta),\qquad
+W=\Bigl(1+\frac1F\Bigr)\eta^2,\qquad
+\bar c=\max_{1\le b\le n}c_{0b}.
+\]
+\begin{proposition}[One function and an edge ceiling]\label{prop:ceiling}
+For $a<b$, $2c_{ab}=(\ell_b-\ell_a)\,\sigma(m_{ab})$. The function
+$\sigma$ is strictly decreasing and strictly convex on $(\eta,\infty)$,
+\begin{equation}\label{eq:sigmabound}
+\sigma(m)<\frac{W}{2(m-\eta)},\qquad
+\lim_{m\to\infty}2(m-\eta)\sigma(m)=W .
+\end{equation}
+Consequently $2c_{ab}<W$ whenever $\ell_a\ge\eta$. This holds for
+every edge of an increasing path except possibly its first.
+\end{proposition}
+\begin{proof}
+Every midpoint is at least $m_{01}>\eta$, so $B_{\ell_b}<B_{\ell_a}$ and
+the integrand defining $c_{ab}$ is $(h_{ab})_+$ with $h_{ab}$ as in the
+proof of Theorem~\ref{thm:threshold}; taking out the factor
+$\ell_b-\ell_a$ gives the representation. The ratio $\Theta$ is the
+Kummer function ${}_1F_1(1;F+1;Fx)$~\cite[8.5.1, 13.2]{dlmf}, so
+$\Theta(0)=1$, $\Theta'(0)=F/(F+1)$, all its derivatives are positive and
+$\Theta(x)>1+Fx/(F+1)$ for $x>0$. With $\mathcal K(z)=\int_0^z(\Theta-1)$,
+\[
+\sigma(m)=\max_{z\ge0}\{\eta z-(m-\eta)\mathcal K(z)\}
+<\max_{z\ge0}\Bigl\{\eta z-(m-\eta)\frac{Fz^2}{2(F+1)}\Bigr\}=\frac{W}{2(m-\eta)} .
+\]
+Choosing $z$ of order $1/(m-\eta)$ gives the limit, and the envelope
+formula $\sigma'(m)=-\mathcal K(z(m))$, with maximizer $z(m)$ decreasing in $m$,
+gives monotonicity and convexity. If $\ell_a\ge\eta$, then
+$m_{ab}-\eta\ge(\ell_b-\ell_a)/2$, and \eqref{eq:sigmabound} gives
+$2c_{ab}<W$. Edges after the first start at $\ell_{v_1}\ge\ell_1>m_{01}>\eta$.
+Supplement, Section S2, gives the details.
+\end{proof}
+
+\begin{theorem}[Sharp size bound]\label{thm:size}
+For a menu with $n+1$ levels,
+\begin{equation}\label{eq:size}
+\bar c\ \le\ \Lambda_\M\ \le\ \bar c+\frac{n-1}{n+1}\,(W-\bar c)_+ ,
+\end{equation}
+and the upper inequality is strict when $n\ge2$ and $\bar c<W$. In particular
+$\Lambda_\M=\bar c$ when $\bar c\ge W$, and $\lambda\ge\max\{\bar c,W\}$
+implies inactivity. The constant $(n-1)/(n+1)$ is best possible and is attained
+asymptotically: for
+$\M_R=\{\eta,\eta+R,\eta+R^2,\dots,\eta+R^n\}$ and $R\to\infty$,
+\[
+\Lambda_{\M_R}\to\frac{n}{n+1}W,\qquad \bar c\to\frac W2 ,
+\]
+and for all large $R$ only the path through all $n+1$ levels attains
+$\Lambda_{\M_R}$.
+\end{theorem}
+\begin{proof}
+A path with $K$ edges has first weight at most $2\bar c$ and, by
+Proposition~\ref{prop:ceiling}, other weights below $W$. Its value is at
+most $\phi(K)=\{2\bar c+(K-1)W\}/(K+1)=W-2(W-\bar c)/(K+1)$, strictly
+less if $K\ge2$. If $\bar c<W$, $\phi$ increases and one-edge paths
+have value at most $\bar c<\phi(n)$ for $n\ge2$; finitely many paths give
+the strict bound. If $\bar c\ge W$, $\phi(K)\le\bar c$.
+
+For $\M_R$, $\ell_0=\eta$ satisfies $\eta<m_{01}=\eta+R/2$. All
+lower endpoints are at least $\eta$, so every edge weighs less than $W$
+and a $K$-edge path has value below $KW/(K+1)$. For consecutive levels,
+$(\ell_s-\ell_{s-1})/\{2(m-\eta)\}$ equals $1$ for $s=1$ and
+$(R-1)/(R+1)$ otherwise, while $m-\eta\to\infty$. By
+\eqref{eq:sigmabound}, every consecutive weight tends to $W$. The full
+path has value tending to $nW/(n+1)$, above the bound $(n-1)W/n$ for all
+shorter paths. Since $2c_{01}\to W$ and every $2c_{0b}<W$, $\bar c\to W/2$.
+\end{proof}
+
+\begin{corollary}[Every level indispensable]\label{cor:indisp}
+Fix $F>1$, $\eta>0$ and $n\ge2$. For all large $R$ there is $\lambda>0$
+at which every nonempty proper submenu of $\M_R$ is inactive and
+\[
+g_{\mathcal N}(\lambda)<g_{\M_R}(\lambda)
+\qquad\text{for every nonempty }\mathcal N\subsetneq\M_R .
+\]
+Thus $\M_R$ is its only value-preserving submenu. The activity of
+submenus of a fixed size does not decide inactivity for all menus.
+Theorem~\ref{thm:threshold} does, from the critical costs.
+\end{corollary}
+\begin{proof}
+A submenu $\mathcal N$ with $|\mathcal N|\ge2$ satisfies the hypotheses of
+Theorem~\ref{thm:threshold}, and all its edges weigh less than $W$, so
+$\Lambda_{\mathcal N}<(1-1/|\mathcal N|)W\le(n-1)W/n$ when it is proper. By
+Theorem~\ref{thm:size}, choose $R$ with $\Lambda_{\M_R}>(n-1)W/n$ and
+$\lambda\in[(n-1)W/n,\Lambda_{\M_R})$. Every proper submenu, including a
+single level, then earns $B_{\min\mathcal N}\le B_\eta$, since
+$B_\ell=\eta^2/2-(\ell-\eta)^2/2$. Permanent holding gives
+$g_{\M_R}\ge B_\eta$, and Theorem~\ref{thm:threshold} excludes equality.
+\end{proof}
+
+\begin{proposition}[Path length in a bounded leverage range]\label{prop:logspread}
+Under the hypotheses of Theorem~\ref{thm:threshold}, let $n\ge2$ and
+$U=\log\{(\ell_n-\eta)/(\ell_1-\eta)\}$.
+Any path of $K\ge2$ increasing edges with value above $\bar c$ satisfies
+$\bar c<W$ and $K<1+U/\{2\operatorname{artanh}(\bar c/W)\}$.
+\end{proposition}
+\begin{proof}
+After the first edge, Proposition~\ref{prop:ceiling} bounds each weight by
+$W\tanh(\Delta u/2)$, where $u=\log(\ell-\eta)$. These increments sum
+to at most $U$. By concavity their weights total less than
+$(K-1)W\tanh\{U/(2(K-1))\}$. A path beating $\bar c$ must gain more than
+$(K-1)\bar c$ on these edges, since the first weighs at most $2\bar c$.
+\end{proof}
+
+In Example~\ref{ex:cycle}, add any finite set of levels in $[3/2,3]$.
+Then $U=\log(89/14)$ and $\bar c\ge c_{1,3}>W/3$, since $W=2.2326$.
+Any path of value above $\bar c$ has
+$K<1+\log_2(89/14)<4$. Hence at most three increasing edges suffice to
+compute $\Lambda_\M$, regardless of how many levels are added.
+
+\section{Small cost: adjacent pairs give the exact value}\label{sec:adjacent}
+If their lower and upper thresholds are each ordered, adjacent switching
+rules can run on one state path even when their bands overlap. For small costs the bands shrink to distinct
+reward crossings. Their separation lets us construct an upper bound
+that covers direct jumps over several levels.
+Index the menu as in Section~\ref{sec:structure},
+$\ell_0<\cdots<\ell_n$. For $0\le a<n$ let
+$x_a=2\eta/(\ell_a+\ell_{a+1})$, $G_a=G_{\ell_a\ell_{a+1}}$ and
+$H_a=H_{\ell_a\ell_{a+1}}$. Write $g_a(\lambda)$ for the optimal
+gain of this pair.
+\begin{theorem}[Adjacent reduction]\label{thm:adjacent}
+For $F>1$, $\eta>0$, distinct nonnegative levels, zero fees, and
+one flat switching cost, there is $\lambda_0>0$ such that for
+$0<\lambda<\lambda_0$,
+\begin{equation}\label{eq:adjacent}
+g_\M=B_{\ell_0}+\sum_{a=0}^{n-1}(g_a-B_{\ell_a}).
+\end{equation}
+The value is attained by an adjacent policy.
+\end{theorem}
+
+\begin{corollary}[Small-cost expansion and switching frequency]\label{cor:adjacent}
+Under the hypotheses of Theorem~\ref{thm:adjacent}, as $\lambda\downarrow0$,
+\begin{align}
+g_\M&=\int\max_iR_i f-\sum_a C_a\lambda^{2/3}
++O(\lambda^{4/3}),\label{eq:asymptotic}\\
+C_a&=\tfrac32q(x_a)^{2/3}(|G_a''(x_a)|/3)^{1/3},\qquad
+-\partial_\lambda g_\M=\sum_a\frac2{J_a},\notag
+\end{align}
+where $J_a=J(u_a,w_a)$ for the optimal band of pair $a$. Throughout the cost interval in
+Theorem~\ref{thm:adjacent}, the attaining adjacent policy has expected switching rate
+$\lim_{T\to\infty}\E[N_T]/T=\sum_a2/J_a$.
+Supplement, Section S1, gives the almost-sure limit for the same policy.
+\end{corollary}
+A narrow band $(u,w)$ containing its reward crossing has running reward loss of
+order $(w-u)^2$ and intervention cost of order $\lambda/(w-u)$ per
+unit time. Balancing the two gives $w-u\asymp\lambda^{1/3}$ and a
+loss of order $\lambda^{2/3}$. The adjacent reward crossings remain positive when the
+lowest level is zero, since every adjacent midpoint is positive.
+
+\begin{proof}[Proof of Theorem~\ref{thm:adjacent}: pair asymptotics and the attaining policy]
+At crossing $x_a$ put $A_a=-G_a''(x_a)>0$ and define $s_a>0$ by
+$g_a=G_a(x_a)-A_as_a^2/2$. The roots of $G_a=g_a$ are
+$x_a\pm s_a+O(s_a^2)$, so $s_a$ is the leading term of the half-width.
+Expanding the area equation symmetrically gives
+\[
+H_a(g_a)=\frac{2A_a}{3q(x_a)}s_a^3\{1+O(s_a^2)\}=2\lambda.
+\]
+The odd terms cancel; CIR primitives are smooth near every positive
+crossing. Hence $s_a=(3\lambda q(x_a)/A_a)^{1/3}
+\{1+O(\lambda^{2/3})\}$, giving the coefficient in
+\eqref{eq:asymptotic}. The distinct crossings satisfy
+$x_{n-1}<\cdots<x_0$, so the pair bands are disjoint for small cost.
+
+Let $(u_a,w_a)$ denote band $a$ and let $Y_a(t)$ be the indicator that
+pair $a$ holds its higher level at time $t$. Start below all bands on
+the common state path with $Y_a(0)=1$ for every $a$.
+The order $u_{a+1}<u_a$ and $w_{a+1}<w_a$ preserves nesting. On the way down, pair $a$ is already on when $a+1$ turns on, and on
+the way up $a+1$ is already off when $a$ turns off. These strict
+endpoint orders hold for the separated small-cost bands and also
+allow overlap. Thus the indicators satisfy $Y_{a+1}\le Y_a$.
+They encode one label, and
+\[
+R_\alpha=R_{\ell_0}+\sum_a(R_{\ell_{a+1}}-R_{\ell_a})Y_a,
+\qquad N_\alpha=\sum_aN_{Y_a}.
+\]
+The pair renewal formula gives \eqref{eq:adjacent} as the policy gain.
+A prescribed initial label can enter this rule at a fixed state below all
+bands, after an integrable entry phase. The reverse inequality is the
+multi-label part of the proof and is established next.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:adjacent}: a certificate for all jumps]
+Let $U_+^{(a)},U_-^{(a)}$ be the extended pair biases, with
+$d_a=U_+^{(a)}-U_-^{(a)}$. It decreases from $\lambda$ to
+$-\lambda$ across its band, and $d_a'=(g_a-G_a)/q$ there.
+Put $\chi_a=-\ell_a^2x/2$, $g_*=B_{\ell_0}+\sum_a(g_a-B_{\ell_a})$,
+and
+\[
+\bar U_b=\chi_0+\sum_{a<b}(U_+^{(a)}-\chi_a)
+                      +\sum_{a\ge b}(U_-^{(a)}-\chi_a).
+\]
+Then $\bar U_{b+1}-\bar U_b=d_b$. Choose disjoint compact
+intervals $I_a$ about the crossings and constants $\delta_a>0$ so that
+\[
+\min(R_{\ell_a},R_{\ell_{a+1}})-R_{\ell_b}\ge\delta_a
+\quad\hbox{on }I_a,\quad b\notin\{a,a+1\}.
+\]
+Such gaps exist because at $x_a$ the two adjacent labels strictly
+dominate every other label. For small cost their bands lie inside $I_a$.
+Outside all bands the unique best label $j$ satisfies
+$\Lgen\bar U_j+R_{\ell_j}=g_*$ by telescoping; on band $a$ this
+identity holds for both labels $a,a+1$.
+
+The active pair biases solve the required equations.
+A label outside the active pair should follow their maximum minus
+$\lambda$, which keeps it inside the common strip. The maximum has a
+corner where the active biases meet; smoothing that corner gives
+the required regularity.
+Let $\varepsilon=\lambda/2$ and use the $C^1$ smoothing
+\[
+\psi(t)=\begin{cases}0&t\le-\varepsilon,\\
+(t+\varepsilon)^2/(4\varepsilon)&|t|<\varepsilon,\\
+t&t\ge\varepsilon.\end{cases}
+\]
+It obeys $0\le\psi'\le1$, $0\le\psi''\le1/\lambda$ a.e., and
+$0\le\psi-t_+\le\varepsilon/4$. On band $a$, keep
+$h_a=\bar U_a,h_{a+1}=\bar U_{a+1}$, and set
+$h_b=\bar U_a+\psi(d_a)-\lambda$ for all other labels.
+Outside the bands set $h_j=\bar U_j$ for the best label and
+$h_b=\bar U_j-\lambda$ for every other label.
+At band endpoints $d_a=\pm\lambda,d_a'=0$, so all pieces fit in $C^1$.
+They have bounded derivatives.
+
+Writing $H=\max(\bar U_a,\bar U_{a+1})$, every constructed bias
+lies in $[H-\lambda,H]$. Thus every direct switching inequality holds.
+For a label outside the active pair on band $a$, the generator residual is at most
+\begin{equation}\label{eq:smoothing}
+\Lgen h_b+R_{\ell_b}-g_*
+\le-\delta_a+\frac{\sup_{I_a}(x/F)}{\lambda}
+\left(\frac{G_a(x_a)-g_a}{\min_{I_a}q}\right)^2.
+\end{equation}
+This follows by the chain rule: the reward contribution is the gap from
+the convex combination with weights $1-\psi',\psi'$, and the only
+positive error is $(x/F)\psi''(d_a)(d_a')^2$.
+The error is $O(\lambda^{1/3})$ and is eventually below $\delta_a$.
+Outside the bands the reward ordering gives the inequality directly.
+Lemma~\ref{lem:verify} proves $g_\M\le g_*$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:adjacent}]
+At each crossing,
+$G_a(x_a)-B_{\ell_a}=\int(R_{\ell_{a+1}}-R_{\ell_a})_+ f$.
+Since the crossings are ordered, adding these increments to $B_{\ell_0}$
+gives $\int\max_i R_i f$. Summing the pair expansions in \eqref{eq:adjacent}
+gives \eqref{eq:asymptotic}. Differentiate the finite sum and apply
+Proposition~\ref{prop:pair}. The adjacent policy's total count is its bounded initial adjustment count
+plus the subsequent pair counts, so the expected pair rates add.
+\end{proof}
+For the zero-fee menu $\{1,2,3\}$ with $\eta=3/2$, write
+$g_N=g_{12}+g_{23}-B_2$. At $F=124/45$, the variance law in
+\eqref{eq:numericalparameters}, the smoothing bound proves $g_{123}=g_N$
+throughout $0<\lambda\le0.00233$ (about $0.3$ basis points of wealth
+per switch at the upper endpoint). At $18$ basis points the dimensionless
+difference $g_{123}-g_N$ exceeds $0.0019207$ (Supplement, Section S6.3).
+The $b=0.060$ row of Table~\ref{tab:deletion-examples} tests deletion
+at the same premium and switching cost. At $F=2$ one can locate the
+first loss of adjacent optimality.
+
+\begin{proposition}[Endpoint of adjacent optimality]\label{prop:firstnn}
+Let $\M=\{1,2,3\}$, $F=2$, $\eta=3/2$, with zero fees. The initial cost
+interval on which $g_{123}=g_N$, with the value attained by an adjacent
+policy, is $(0,\lambda_{\rm NN}]$, where
+\[
+0.0607725779352778027476<\lambda_{\rm NN}<0.0607725779352778027477 .
+\]
+The adjacent bands first touch at $\lambda\simeq0.0141682$.
+At $\lambda_{\rm NN}$ a four-threshold policy using $1\to3$ in each cycle also attains
+$g_N$. For $\lambda_{\rm NN}<\lambda\le0.085$ the four-threshold policy
+calibrated at that cost attains $g_{123}>g_N$, so every adjacent policy
+is strictly suboptimal.
+\end{proposition}
+\begin{proof}
+The sum of the pair biases bounds all adjacent policies by $g_N$.
+Supplement, Section S6.3, verifies the full switching bounds up to
+$\lambda_{\rm NN}$ and the four-threshold policy above it.
+\end{proof}
+
+\section{Value-preserving submenus}\label{sec:submenus}
+In Figure~\ref{fig:opening} the investor skips $3/2$ on the way up and
+holds it on the way down. Removing $3/2$ would leave the inactive outer
+pair $\{1,3\}$ and eliminate the gain from switching. Deletion thus
+restricts the choice of levels available to hold, which the adjacency
+restriction of Section~\ref{sec:adjacent} leaves intact.
+For three leverage levels $0\le r<i<j$, the resulting loss is
+$\Delta_i=g_{\{r,i,j\}}-g_{rj}$. If the outer pair is inactive, its
+gain is a permanent holding reward and the test uses only critical costs.
+For an active pair we ask whether its certificate extends to $i$.
+If this extension fails, a policy that visits $i$ on one part of each
+cycle strictly improves on the pair.
+
+Assume zero fees, $F>1$, $\eta>0$ and one flat cost $\lambda>0$.
+Write $m_{ab}=(a+b)/2$. First compare $\lambda$ with $c_{rj}$.
+
+\paragraph{Inactive outer pair.}
+If $\lambda\ge c_{rj}$, then $\eta<m_{rj}$ and $g_{rj}=B_r$.
+For $0<\eta<m_{ri}$, Theorem~\ref{thm:threshold} gives
+\[
+\Delta_i=0 \quad\Longleftrightarrow\quad
+\lambda\ge\max\{c_{ri},c_{rj},\tfrac23(c_{ri}+c_{ij})\}.
+\]
+For $m_{ri}\le\eta<m_{rj}$, one has $c_{ri}=\infty$, so
+$g_\M\ge g_{ri}>B_i\ge B_r$ and $\Delta_i>0$.
+For $\eta\ge m_{rj}$, $c_{rj}=\infty$ and the outer pair is active at
+every finite cost.
+
+\paragraph{Active outer pair.}
+Suppose $0<\lambda<c_{rj}$. Put $g=g_{rj}$ and $D=g_{ri}-g$.
+If $D>0$, menu inclusion gives $\Delta_i\ge D>0$. For $D\le0$ let
+$(a,b_o)$ be the outer band and $U_r,U_j$ the canonical extensions
+in Proposition~\ref{prop:pair}. The difference $U_j-U_r$ decreases
+from $\lambda$ to $-\lambda$ across the band, vanishing at a unique
+$x_{\mathrm{tie}}\in(a,b_o)$. Set $\underline U=\max(U_r,U_j)-\lambda$ and
+\[
+K_{ij}=G_{ij}-B_i=(j-i)\big[(\eta-m_{ij})P+m_{ij}q\big].
+\]
+Since $G_{ab}-B_a=\int_0^x(R_b-R_a)f$, we have $G_{rj}=G_{ri}+K_{ij}$.
+Choose $P_i^g$ with $q(P_i^g)'=(g-B_i)P-\tfrac12 i^2 q$.
+In the scale coordinate $y=\mathsf{S}(x)$, whose range is $\R$,
+\[
+(z-P_i^g)_{yy}=qf(\Lgen z+R_i-g).
+\]
+Thus a middle supersolution above $\underline U$ gives a concave majorant
+of $v(y)=\underline U(x)-P_i^g(x)$. Write $\widehat U_i$ for the least such majorant
+transformed back to $x$ with $P_i^g$ added. This construction uses the
+scale-coordinate majorant of optimal stopping \cite{dk} and its
+superharmonic interpretation for switching \cite{ch}. Put
+$x_L=\min(x_{\mathrm{tie}},\eta/m_{ij})$ and
+$x_R=\max(x_{\mathrm{tie}},\eta/m_{ri})$.
+
+\begin{lemma}[Least middle majorant]\label{lem:majorant}
+If $D\le0$, then $g>B_i$ and $\widehat U_i$ exists.
+It is globally Lipschitz, $C^1$, and piecewise $C^2$. Its noncontact
+set is one interval $(\gamma,\beta)$ with
+\[
+0\le\gamma<x_L,\qquad x_R<\beta<\infty.
+\]
+On this interval $q \widehat U_i'=(g-B_i)P-\tfrac12 i^2 q-k$, where
+$k=K_{ij}(\gamma)$ and $G_{ri}(\beta)=g-k$.
+At $\gamma=0$, take $k=0$. Off it, $\widehat U_i=\underline U$.
+\end{lemma}
+Supplement, Section S3, derives the shape of $v$ and proves the lemma.
+
+\begin{theorem}[Canonical deletion criterion]\label{thm:canonical}
+For an active outer pair, $D>0$ implies $\Delta_i>0$. If $D\le0$, then
+\begin{equation}\label{eq:canonical}
+\Delta_i=0\quad\Longleftrightarrow\quad
+\widehat U_i\le\min(U_r,U_j)+\lambda\quad\hbox{everywhere}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $D\le0$, the upper bound makes $(U_r,\widehat U_i,U_j)$ a
+certificate at $g$, which the outer pair attains. Conversely, suppose
+the bound fails. The tail inequalities in Supplement, Section S4, show
+it must fail somewhere in $[a,b_o]$. Since the violation is strict
+and $\widehat U_i=\max(U_r,U_j)-\lambda$ on the contact set, choose
+$z\in(a,b_o)\cap(\gamma,\beta)$ and $s\in\arg\min_{d\in\{r,j\}}U_d(z)$
+such that $\delta=\widehat U_i(z)-\lambda-U_s(z)>0$.
+
+On hitting $z$ in label $s$, switch to $i$ and hold until exit from
+$(\gamma,\beta)$. Switch to $j$ at a positive lower exit or to $r$
+at the upper exit, and follow the outer-pair rule until the next
+visit to $(z,s)$. If $\gamma=0$, the only exit is $\beta$.
+The exit switch is calibrated because
+$\widehat U_i=\max(U_r,U_j)-\lambda$ there. Every subsequent pair
+switch is also calibrated. Dynkin's formula on the holding legs thus
+gives expected net reward $g\,\E T+\delta$ over a cycle of duration $T$:
+the entry switch contributes the sole excess $\delta$.
+Section S4 verifies the return paths and integrability at both
+boundaries. Repeating the cycle earns $g+\delta/\E T>g$.
+\end{proof}
+
+\begin{proposition}[Finite contact test]\label{prop:contacts}
+For an active outer pair with $D\le0$, put $C_s=\widehat U_i+\lambda-U_s$ for $s\in\{r,j\}$.
+Let $\mathcal C$ consist of $\gamma,\beta$, the points $a,b_o$ inside
+$[\gamma,\beta]$, and the roots there of $K_{ij}=k$ and $G_{ri}=g-k$.
+Use entrance limits if $\gamma=0$. Then
+\[
+\Delta_i=0\quad\Longleftrightarrow\quad
+C_s(z)\le2\lambda\quad(s\in\{r,j\},\ z\in\mathcal C).
+\]
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:canonical} requires $C_s\le2\lambda$ everywhere.
+Off the noncontact interval both quantities lie in $[0,\lambda]$.
+Inside, their derivatives are $(K_{ij}-k)/q$ or $(g-k-G_{ri})/q$,
+changing formula at $a,b_o$. Each level equation has at most two
+positive roots. The listed points therefore capture both maxima on
+$[\gamma,\beta]$, with a right limit at zero when $\gamma=0$.
+\end{proof}
+\paragraph{Computing the active-pair test.}
+Compute $g_{ri}$ and $g=g_{rj}$ by Proposition~\ref{prop:pair}.
+If $g_{ri}>g$, deletion loses value. Otherwise find $x_{\mathrm{tie}}$
+from the outer biases and form $v$ as above.
+\begin{enumerate}[leftmargin=*]
+\item Seek a root $\beta_0>x_R$ of $G_{ri}(\beta_0)=g$.
+If it exists and $v(\mathsf{S}(\beta_0))\ge\lim_{x\downarrow0}v(\mathsf{S}(x))$, take
+$(\gamma,\beta,k)=(0,\beta_0,0)$.
+\item Otherwise choose the unique $k>0$ solving
+\[
+v(\mathsf{S}(\beta))-v(\mathsf{S}(\gamma))+k\,[\mathsf{S}(\beta)-\mathsf{S}(\gamma)]=0,
+\]
+where $\gamma\in(0,x_L)$ solves $K_{ij}(\gamma)=k$ and $\beta>x_R$
+solves $G_{ri}(\beta)=g-k$. The left side increases strictly with $k$.
+Supplement, Section S3, gives the search interval and proves both rules.
+\end{enumerate}
+For $\gamma<x\le\beta$ use
+$\widehat U_i(x)=P_i^g(x)+v(\mathsf{S}(\beta))-k[\mathsf{S}(x)-\mathsf{S}(\beta)]$.
+At a positive $\gamma$ use $\widehat U_i(\gamma)=\underline U(\gamma)$.
+At $\gamma=0$ take the right limit with $k=0$.
+Evaluate $m=\max_{s\in\{r,j\},\,z\in\mathcal C}(C_s(z)-2\lambda)$.
+Deletion preserves the gain if $m\le0$ and lowers it if $m>0$.
+An enclosure of $m$ that excludes zero certifies its sign, while the defining
+equations give $m=0$ at the boundary in Section~\ref{sec:boundary}.
+
+\paragraph{Two premiums at the same cost.}
+Table~\ref{tab:deletion-examples} specializes to $(r,i,j)=(1,2,3)$ with the variance law and cost in
+\eqref{eq:numericalparameters}. Both premiums give $D<0$ and an interior tangent.
+\begin{table}[H]
+\centering
+\caption{Middle-level deletion at two physical premiums $b$. The values
+are rounded. The margin $m$ is the largest excess over an upper switching bound
+among the candidate points. A positive margin means that deleting the middle
+level lowers growth.}
+\label{tab:deletion-examples}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$b$ & $D$ & $\gamma$ & $\beta$ & $k$ & $m$\\
+\midrule
+$0.038$ & $-0.009345$ & $0.059770$ & $0.998177$ & $0.001163$ & $-0.053247$\\
+$0.060$ & $-0.049329$ & $0.242018$ & $1.565393$ & $0.048868$ & $+0.015323$\\
+\bottomrule
+\end{tabular}
+\end{table}
+At $b=0.038$ both bounds hold and deletion costs no growth.
+At $b=0.060$ the bound for $C_3$ fails at $x\simeq0.923598$, the
+descending root of $K_{23}=k$. The improving cycle (Supplement, Section S4) earns about
+$1.6739$ basis points more per unit of physical time than the optimal outer-pair policy.
+The full-menu optimum exceeds the same benchmark by $\theta(g_{123}-g_{13})$,
+about $1.6952$ basis points per unit of physical time (Supplement, Section S6.3).
+
+\section{When the middle level becomes valuable}\label{sec:boundary}
+Take $\M=\{1,2,3\}$ with zero fees and fix $F,\lambda$.
+A fixed regenerative rule earns an affine function of $\eta$: its
+cycle occupations and switch count do not change with the premium,
+and its slope is its mean leverage. Where the rule is optimal, this
+line touches the value from below. We identify the two rules on
+opposite sides of a deletion boundary and compute their slopes at
+contact.
+For trial values of $g$ and $k$, write the middle holding equation as
+$qU_2'= (g-B_2)P-2q-k$, with the sign convention of Lemma~\ref{lem:majorant}.
+Suppose the simple roots satisfy
+\begin{equation}\label{eq:order}
+0<\gamma<a<u<\zeta<b_o<\beta,\qquad
+\gamma<2\eta/5,\quad\beta>2\eta/3,
+\end{equation}
+where $G_{13}(a)=G_{13}(b_o)=g$,
+$G_{12}(u)=G_{12}(\beta)=g-k$, and
+$K_{23}(\gamma)=K_{23}(\zeta)=k$.
+
+\Needspace{5\baselineskip}
+Using oriented integrals, define
+\begin{align}\label{eq:areas}
+\mathcal A_{13}&=\int_a^{b_o}\frac{G_{13}-g}{q},&
+\mathcal A_{12}&=\int_u^\beta\frac{G_{12}-g+k}{q},\notag\\
+\mathcal A_{23}&=\int_\gamma^\zeta\frac{K_{23}-k}{q},&
+Q&=\int_a^\beta\frac{G_{12}-g+k}{q}
+ +\int_a^\gamma\frac{K_{23}-k}{q}.
+\end{align}
+With the normalization used below, $Q=U_3(a)-U_1(a)$, so $Q=\lambda$
+means that the increase in relative value from switching directly from level~1
+to level~3 at $a$ exactly covers the switching cost.
+
+\begin{lemma}[Compatible full certificate]\label{lem:compatible}
+Under \eqref{eq:order}, a full upper certificate at $g$ exists if
+\begin{equation}\label{eq:fourbounds}
+0\le Q\le\lambda,\quad 0\le \mathcal A_{13}-Q\le\lambda,\quad
+0\le \mathcal A_{12}\le2\lambda,\quad 0\le \mathcal A_{23}\le2\lambda.
+\end{equation}
+If $Q=\lambda,\mathcal A_{23}=2\lambda$, the policy switching
+$1\to3$ at $a$, $3\to2$ at $\zeta$, $2\to3$ at $\gamma$,
+and $2\to1$ at $\beta$ attains $g$.
+If $\mathcal A_{12}=\mathcal A_{23}=2\lambda$, the adjacent policy replaces $1\to3$ at $a$
+by $1\to2$ at $u$ and also attains $g$.
+\end{lemma}
+Between $\gamma$ and $\beta$ the middle bias solves its generator
+equation and joins smoothly to the outer biases. The four area bounds
+control all six switching inequalities (Supplement, Section S5).
+To locate the deletion boundary, we use the four-threshold policy from
+the lemma and the outer-pair policy, which switches from $1$ to $3$ at
+its lower threshold and back to $1$ at its upper threshold.
+
+Write $g_{ij}(\eta)$ for the optimal pair gain at fixed $F,\lambda$.
+All quantities in the following hypotheses are dimensionless.
+
+\begin{theorem}[Transverse contact]\label{thm:boundary}
+Fix $F>1$, $\lambda>0$ and zero fees. At a premium
+$\eta_*>0$, assume the following.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Pairs $13$ and $23$ are active. Set
+$g=g_{13}$ and $k=k_{23}:=g_{23}-B_2$.
+The function $G_{12}-(g-k)$ has two simple positive roots $u<\beta$.
+Together with the two roots of each of $G_{13}-g$ and $K_{23}-k$,
+they satisfy the strict order and crossing inequalities \eqref{eq:order}.
+\item $Q(g_{13},k_{23};\eta_*)=\lambda$ and $\mathcal A_{12}<2\lambda$.
+\item Let $J=J(a,\beta)=\mathsf{S}(\beta)-\mathsf{S}(a)$, $\bar\ell_{ij}=\partial_\eta g_{ij}$,
+and define
+\begin{equation}\label{eq:ellQ}
+\bar\ell_Q=1+\frac{A(\beta)+A(\gamma)-2A(a)
+ +(\bar\ell_{23}-2)[\mathsf{S}(\beta)-\mathsf{S}(\gamma)]}{J}.
+\end{equation}
+The slope difference $\Delta\bar\ell=\bar\ell_Q-\bar\ell_{13}$ is strictly positive.
+\end{enumerate}
+The pair equations give $\mathcal A_{13}=\mathcal A_{23}=2\lambda$ at $\eta_*$.
+Then $\eta_*$ is a locally unique boundary point of the zero-deletion set
+$\{\eta:\Delta_2(\eta)=0\}$ at the fixed $F$ and $\lambda$.
+For $\eta$ sufficiently close to $\eta_*$ on the left, $g_{123}=g_{13}$.
+For $\eta$ sufficiently close on the right,
+\[
+g_{123}=g_Q>g_{13},\qquad Q(g_Q,k_{23};\eta)=\lambda,
+\]
+where $g_Q$ is smooth and is attained by the four-threshold policy in
+Lemma~\ref{lem:compatible}. At $\eta_*$ both that policy and the outer
+pair attain the full value. Their mean leverages are respectively
+$\bar\ell_Q$ and $\bar\ell_{13}$.
+\end{theorem}
+
+\begin{proof}
+Let $\Phi(\eta)=Q(g_{13}(\eta),k_{23}(\eta);\eta)-\lambda$.
+The area derivatives give $Q_g=-J<0$, $Q_k>0$ and
+$\Phi'=J(\bar\ell_Q-\bar\ell_{13})>0$ at the contact.
+Thus $\Phi$ changes sign there. On the right, the implicit equation
+$Q(g_Q,k_{23};\eta)=\lambda$ has a smooth solution $g_Q>g_{13}$.
+Increasing $g$ decreases $\mathcal A_{13}$ below $2\lambda$,
+while $\mathcal A_{23}=2\lambda$ and the other strict bounds persist.
+Lemma~\ref{lem:compatible} therefore verifies the four-threshold
+policy at gain $g_Q$.
+
+On the left, solve $Q(g_{13},k_L;\eta)=\lambda$.
+Since $Q_k>0$ and $\Phi<0$, one has $k_L>k_{23}$, which decreases
+$\mathcal A_{23}$ below $2\lambda$. Now $\mathcal A_{13}=2\lambda$
+and the other strict bounds again persist. The same lemma gives a
+full-menu upper bound $g_{13}$, attained by the outer pair.
+At the contact both policies are calibrated. Supplement, Section S5.2,
+computes their mean leverages directly from the cycle occupation
+integrals, obtaining $\bar\ell_{13}$ for the outer pair and $\bar\ell_Q$
+for the four-threshold policy. It also gives the area derivatives and
+the certificate bounds used above.
+\end{proof}
+
+For each premium $\eta_0$ in the neighborhood of Theorem~\ref{thm:boundary},
+freeze the thresholds of a rule attaining $g_{123}(\eta_0)$. Its affine
+gain line lies below $g_{123}$ everywhere and meets it at $\eta_0$. The
+supremum of these lines therefore equals $g_{123}$ on the neighborhood,
+so the value is convex there. The two distinct contact slopes give the kink.
+
+\begin{corollary}[Kink and one-sided loss]\label{cor:boundaryregret}
+Under the hypotheses of Theorem~\ref{thm:boundary}, the premium
+derivative of $g_{123}$ jumps by $\Delta\bar\ell$ at $\eta_*$. For a physical variance scale
+$\theta>0$, set $b_*=\theta\eta_*$ and deploy the fixed outer-pair policy optimal there. Its physical regret
+$\mathcal R(b)$, the optimal full-menu growth at premium $b$ minus the
+growth of this fixed policy, obeys, for $h\downarrow0$,
+\begin{equation}\label{eq:boundaryregret}
+\mathcal R(b_*+h)=\Delta\bar\ell\, h+O(h^2),\qquad
+\mathcal R(b_*-h)=O(h^2).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The outer-pair policy fixed at $b_*$ has the same cycle times, occupation
+and switch count at every premium because the variance law and
+thresholds are fixed. Its physical gain is therefore affine in $b$,
+with slope $\bar\ell_{13}$. Subtracting that gain from the Taylor
+expansions of the two branches in Theorem~\ref{thm:boundary} gives
+\eqref{eq:boundaryregret}, since
+$\frac{\dd}{\dd b}\{\theta g(b/\theta)\}=g'(b/\theta)$.
+\end{proof}
+
+\paragraph{A concrete transition.}
+At the variance law and cost in \eqref{eq:numericalparameters}, a
+transverse deletion boundary lies at $\eta_*\in[1.39631804,1.39631806]$, or
+$b_*=\theta\eta_*\in[0.0558527216,0.0558527224]$ in physical units.
+The limiting mean leverage rises from $\bar\ell_{13}\simeq1.65927$ on
+the left to $\bar\ell_Q\simeq1.69725$ on the right. Interval arithmetic
+gives $0.037978<\Delta\bar\ell<0.037990$ and verifies the root order,
+pair activity and remaining area inequality in Theorem~\ref{thm:boundary}
+(Supplement, Section S6). Figure~\ref{fig:branches} shows how the
+difference in slopes changes which policy attains the full value.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.84\linewidth,height=5.8cm,
+ xlabel={$\eta$},ylabel={$10^4[g(\eta)-g_*-\bar\ell_{13,*}(\eta-\eta_*)]$},
+ scaled x ticks=false,xtick={1.3955,1.39631805,1.397},
+ xticklabels={$1.3955$,$\eta_*$,$1.3970$},
+ tick label style={font=\small},label style={font=\small},
+ xmin=1.39531804,xmax=1.39731806,ymin=-.44,ymax=.46,
+ grid=major,grid style={gray!15},legend style={at={(.03,.96)},anchor=north west,
+ draw=none,fill=white,font=\small},legend cell align=left]
+\addplot[blue!70!black,very thick] coordinates {(1.395318046754,0.0049045521) (1.395368046754,0.0044263427) (1.395418046754,0.0039726593) (1.395468046754,0.0035435016) (1.395518046754,0.0031388693) (1.395568046754,0.0027587621) (1.395618046754,0.0024031799) (1.395668046754,0.0020721224) (1.395718046754,0.0017655892) (1.395768046754,0.0014835801) (1.395818046754,0.0012260950) (1.395868046754,0.0009931335) (1.395918046754,0.0007846953) (1.395968046754,0.0006007802) (1.396018046754,0.0004413880) (1.396068046754,0.0003065184) (1.396118046754,0.0001961711) (1.396168046754,0.0001103458) (1.396218046754,0.0000490424) (1.396268046754,0.0000122606) (1.396318046754,0.0000000000)};
+\addlegendentry{Outer pair $g_{13}$}
+\addplot[orange!85!black,very thick] coordinates {(1.396318046754,0.0000000000) (1.396368046754,0.0190049075) (1.396418046754,0.0380359217) (1.396468046754,0.0570930422) (1.396518046754,0.0761762685) (1.396568046754,0.0952855999) (1.396618046754,0.1144210359) (1.396668046754,0.1335825760) (1.396718046754,0.1527702197) (1.396768046754,0.1719839664) (1.396818046754,0.1912238156) (1.396868046754,0.2104897667) (1.396918046754,0.2297818192) (1.396968046754,0.2490999725) (1.397018046754,0.2684442262) (1.397068046754,0.2878145796) (1.397118046754,0.3072110323) (1.397168046754,0.3266335837) (1.397218046754,0.3460822332) (1.397268046754,0.3655569803) (1.397318046754,0.3850578245)};
+\addlegendentry{Four thresholds $g_Q$}
+\addplot[blue!70!black,dashed,forget plot] coordinates {(1.396318046754,0.0000000000) (1.396368046754,0.0000122605) (1.396418046754,0.0000490417) (1.396468046754,0.0001103435) (1.396518046754,0.0001961655) (1.396568046754,0.0003065076) (1.396618046754,0.0004413694) (1.396668046754,0.0006007506) (1.396718046754,0.0007846511) (1.396768046754,0.0009930706) (1.396818046754,0.0012260088) (1.396868046754,0.0014834654) (1.396918046754,0.0017654402) (1.396968046754,0.0020719329) (1.397018046754,0.0024029433) (1.397068046754,0.0027584711) (1.397118046754,0.0031385161) (1.397168046754,0.0035430779) (1.397218046754,0.0039721564) (1.397268046754,0.0044257513) (1.397318046754,0.0049038622)};
+\addplot[orange!85!black,dashed,forget plot] coordinates {(1.395318046754,-0.3746148925) (1.395368046754,-0.3561322340) (1.395418046754,-0.3376234581) (1.395468046754,-0.3190885651) (1.395518046754,-0.3005275556) (1.395568046754,-0.2819404301) (1.395618046754,-0.2633271893) (1.395668046754,-0.2446878335) (1.395718046754,-0.2260223634) (1.395768046754,-0.2073307795) (1.395818046754,-0.1886130824) (1.395868046754,-0.1698692725) (1.395918046754,-0.1510993504) (1.395968046754,-0.1323033167) (1.396018046754,-0.1134811719) (1.396068046754,-0.0946329166) (1.396118046754,-0.0757585511) (1.396168046754,-0.0568580762) (1.396218046754,-0.0379314924) (1.396268046754,-0.0189788001) (1.396318046754,0.0000000000)};
+\draw[gray,densely dotted] (axis cs:1.396318046754,-.44)--(axis cs:1.396318046754,.46);
+\end{axis}
+\end{tikzpicture}
+\caption{Optimal gain near the deletion boundary for the parameters in
+\eqref{eq:numericalparameters}. The vertical axis subtracts the
+outer-pair tangent with $g_*=g_{13}(\eta_*)$ and
+$\bar\ell_{13,*}=g_{13}'(\eta_*)$, then multiplies the difference by
+$10^4$. Solid curves show numerical samples on the side where each
+branch is locally optimal by Theorem~\ref{thm:boundary}. Dashed curves
+continue the defining equations across the contact. The plot range is
+illustrative. The interval calculation certifies the contact and the
+slope jump there.}
+\label{fig:branches}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}\label{sec:discussion}
+Suppose a change from $\ell_i$ to $\ell_j$ costs
+$\lambda+\rho|\ell_i-\ell_j|$, with $\rho\ge0$. A cycle in
+Theorem~\ref{thm:threshold} rises from $\ell_0$ to $\ell_{v_K}$ in
+one jump and covers the same distance on its way down. The total
+charge for distance is $2\rho(\ell_{v_K}-\ell_0)$, regardless of the
+number of intermediate levels. The cycle family improves on permanent
+holding whenever $2\sum_{s=1}^K c_{v_{s-1},v_s}$ exceeds
+$(K+1)\lambda+2\rho(\ell_{v_K}-\ell_0)$ (Supplement, Section S2).
+An exact inactivity threshold for the mixed cost would also require an
+upper bound over all switching strategies.
+
+For a recurrent diffusion with drift $1-x$, stationary density $f$ and
+$q$ equal to $f$ times the second-order coefficient, zero stationary
+current and $q(0+)=0$ give $P/q=1/(1-M)$, where
+$M(x)=\E_f[X\mid X\le x]$ increases to the finite invariant mean $\mu$.
+The pair zeros are therefore ordered for $0<\eta<\mu m_{01}$, while
+extending the formula for the inactivity threshold also requires finite pair areas and a
+valid localization argument at the boundaries. The GARCH diffusion $\dd X=(1-X)\dd t+\sigma X\dd W$ has
+an inverse-gamma stationary law with $\mu=1$ and $q(\infty)=0$
+\cite{nelson}.
+
+For more than three levels, a finite test for deleting several levels
+at once remains to be found. For $\M=\{1,2,3\}$ at $F=2$ and $\eta=3/2$,
+Proposition~\ref{prop:firstnn} identifies the endpoint of the initial
+cost interval of adjacent optimality. Its dependence on the variance law
+and premium remains to be determined.
+
+\paragraph{Supplementary material and computation.}
+Sections S1--S5 contain the supporting proofs. Section S6 gives the
+numerical certificates for the opening cycle, the adjacent-pair cost
+interval, the endpoint of adjacent optimality and the deletion boundary,
+with a guide to the calculations. On GitHub, the \href{https://github.com/Sselrats/leverage-switching-replication/releases/tag/v6.3.1}{numerical release v6.3.1} contains the code and eight reference records.
+The \href{https://github.com/Sselrats/leverage-switching-replication/tree/3ee6bb4f7a8cae226589ea7d9543be8d22f189cf/lean}{Lean archive for manuscript v6.4.3} provides machine-checked proofs of the principal CIR results and selected numerical bounds.
+
+\paragraph{Declaration of AI Assistance.}
+The author used Claude (Anthropic) and Codex (OpenAI) to help review and
+revise the manuscript, including its mathematical arguments, and to develop
+and test the code used for the numerical certificates. The ideas and results
+presented in this thesis are the author's original intellectual contributions.
+The author takes responsibility for the final manuscript and the accompanying code.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}
+\bibitem{cir} J. C. Cox, J. E. Ingersoll, Jr. and S. A. Ross,
+A theory of the term structure of interest rates,
+\emph{Econometrica} 53(2) (1985), 385--407.
+\href{https://doi.org/10.2307/1911242}{doi:10.2307/1911242}.
+\bibitem{nelson} D. B. Nelson, ARCH models as diffusion approximations,
+\emph{Journal of Econometrics} 45(1--2) (1990), 7--38.
+\href{https://doi.org/10.1016/0304-4076(90)90092-8}{doi:10.1016/0304-4076(90)90092-8}.
+\bibitem{az} M. Avellaneda and S. Zhang, Path-dependence of leveraged ETF returns,
+\emph{SIAM J. Financial Math.} 1(1) (2010), 586--603.
+\href{https://doi.org/10.1137/090760805}{doi:10.1137/090760805}.
+\bibitem{lp} T. Leung and H. Park, Long-term growth rate of expected
+utility for leveraged ETFs: Martingale extraction approach,
+\emph{Int. J. Theor. Appl. Finance} 20(6) (2017), 1750037.
+\href{https://doi.org/10.1142/S0219024917500376}{doi:10.1142/S0219024917500376}.
+\bibitem{mp} A. J. Morton and S. R. Pliska,
+Optimal portfolio management with fixed transaction costs,
+\emph{Math. Finance} 5(4) (1995), 337--356.
+\href{https://doi.org/10.1111/j.1467-9965.1995.tb00071.x}{doi:10.1111/j.1467-9965.1995.tb00071.x}.
+\bibitem{aw} C. Atkinson and P. Wilmott,
+Portfolio management with transaction costs: An asymptotic analysis
+of the Morton and Pliska model,
+\emph{Math. Finance} 5(4) (1995), 357--367.
+\href{https://doi.org/10.1111/j.1467-9965.1995.tb00072.x}{doi:10.1111/j.1467-9965.1995.tb00072.x}.
+\bibitem{doshi} B. T. Doshi, Controlled one dimensional diffusions with
+switching costs---average cost criterion,
+\emph{Stochastic Process. Appl.} 8(2) (1978), 211--227.
+\href{https://doi.org/10.1016/0304-4149(78)90009-1}{doi:10.1016/0304-4149(78)90009-1}.
+\bibitem{cp} H. Chernoff and A. J. Petkau, Optimal control of a
+Brownian motion, \emph{SIAM J. Appl. Math.} 34(4) (1978), 717--731.
+\href{https://doi.org/10.1137/0134061}{doi:10.1137/0134061}.
+\bibitem{sheng} D. D. Sheng, A class of problems in the optimal control
+of diffusions with finitely many controls, in: W. H. Fleming and
+L. G. Gorostiza (eds.), \emph{Advances in Filtering and Optimal
+Stochastic Control}, Lecture Notes in Control and Inform. Sci. 42,
+Springer, Berlin, 1982, 353--375.
+\href{https://doi.org/10.1007/BFb0004552}{doi:10.1007/BFb0004552}.
+\bibitem{ak} F. Avram and F. Karaesmen, A method for computing double
+band policies for switching between two diffusions,
+\emph{Probab. Eng. Inform. Sci.} 10(4) (1996), 569--590.
+\href{https://doi.org/10.1017/S0269964800004575}{doi:10.1017/S0269964800004575}.
+\bibitem{pvz} H. Pham, V. Ly Vath and X. Y. Zhou, Optimal switching over
+multiple regimes, \emph{SIAM J. Control Optim.} 48(4) (2009), 2217--2253.
+\href{https://doi.org/10.1137/070709372}{doi:10.1137/070709372}.
+\bibitem{be} E. Bayraktar and M. Egami, On the one-dimensional optimal
+switching problem, \emph{Math. Oper. Res.} 35(1) (2010), 140--159.
+\href{https://doi.org/10.1287/moor.1090.0432}{doi:10.1287/moor.1090.0432}.
+\bibitem{llw} T. Leung, X. Li and Z. Wang, Optimal starting-stopping and
+switching of a CIR process with fixed costs, \emph{Risk Decis. Anal.}
+5(2--3) (2014), 149--161. \href{https://doi.org/10.3233/RDA-140107}{doi:10.3233/RDA-140107}.
+\bibitem{su16} K. Suzuki, Optimal switching strategy of a mean-reverting
+asset over multiple regimes, \emph{Automatica} 67 (2016), 33--45.
+\href{https://doi.org/10.1016/j.automatica.2015.12.023}{doi:10.1016/j.automatica.2015.12.023}.
+\bibitem{su21} K. Suzuki, Infinite-horizon optimal switching regions for
+a pair-trading strategy with quadratic risk aversion considering
+simultaneous multiple switchings: A viscosity solution approach,
+\emph{Math. Oper. Res.} 46(1) (2021), 336--360.
+\href{https://doi.org/10.1287/moor.2020.1059}{doi:10.1287/moor.2020.1059}.
+\bibitem{mpr} J. L. Menaldi, B. Perthame and M. Robin,
+Ergodic problem for optimal stochastic switching,
+\emph{J. Math. Anal. Appl.} 147(2) (1990), 512--530.
+\href{https://doi.org/10.1016/0022-247X(90)90367-O}{doi:10.1016/0022-247X(90)90367-O}.
+\bibitem{mr23} J. L. Menaldi and M. Robin,
+Ergodic switching control for diffusion-type processes,
+\emph{Probab. Uncertain. Quant. Risk} 8(1) (2023), 53--74.
+\href{https://doi.org/10.3934/puqr.2023003}{doi:10.3934/puqr.2023003}.
+\bibitem{eov} E. Ekstr\"om, M. Olofsson and M. Vannest\aa l,
+A renewal theory approach to two-state switching problems with infinite
+values, \emph{J. Appl. Probab.} 57(1) (2020), 1--18.
+\href{https://doi.org/10.1017/jpr.2019.74}{doi:10.1017/jpr.2019.74}.
+\bibitem{vv} J. H. Vande Vate, Average cost Brownian drift control with
+proportional changeover costs, \emph{Stoch. Syst.} 11(3) (2021),
+218--263.
+\href{https://doi.org/10.1287/stsy.2021.0071}{doi:10.1287/stsy.2021.0071}.
+\bibitem{omvv} M. Ormeci Matoglu and J. H. Vande Vate, On the optimality
+of stepwise policies for managing capacity, inventory and backorders,
+\emph{Stochastics} 96(6) (2024), 1700--1734.
+\href{https://doi.org/10.1080/17442508.2024.2351148}{doi:10.1080/17442508.2024.2351148}.
+\bibitem{dlmf} F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of
+Mathematical Functions}, \url{https://dlmf.nist.gov}, accessed 29 September 2026.
+\bibitem{karp} R. M. Karp, A characterization of the minimum cycle mean
+in a digraph, \emph{Discrete Math.} 23(3) (1978), 309--311.
+\href{https://doi.org/10.1016/0012-365X(78)90011-0}{doi:10.1016/0012-365X(78)90011-0}.
+\bibitem{gt} X. Guo and P. Tomecek, Connections between singular control
+and optimal switching, \emph{SIAM J. Control Optim.} 47(1) (2008),
+421--443.
+\href{https://doi.org/10.1137/060669024}{doi:10.1137/060669024}.
+\bibitem{dk} S. Dayanik and I. Karatzas, On the optimal stopping problem
+for one-dimensional diffusions, \emph{Stochastic Process. Appl.} 107(2)
+(2003), 173--212. \href{https://doi.org/10.1016/S0304-4149(03)00076-0}{doi:10.1016/S0304-4149(03)00076-0}.
+\bibitem{ch} S. Christensen, On the solution of general impulse control
+problems using superharmonic functions,
+\emph{Stochastic Process. Appl.} 124(1) (2014), 709--729.
+\href{https://doi.org/10.1016/j.spa.2013.09.008}{doi:10.1016/j.spa.2013.09.008}.
+\bibitem{ams} A. Altarovici, J. Muhle-Karbe and H. M. Soner,
+Asymptotics for fixed transaction costs, \emph{Finance Stoch.} 19(2)
+(2015), 363--414. \href{https://doi.org/10.1007/s00780-015-0261-3}{doi:10.1007/s00780-015-0261-3}.
+\end{thebibliography}
+\endgroup
+\end{document}
