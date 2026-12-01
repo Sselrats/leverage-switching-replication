@@ -7,7 +7,7 @@ This folder accompanies *Optimal Switching among Leverage Levels: From Pairs to 
 | Optimal pair | At each positive cost below the extended critical cost, the expected and almost-sure rates both equal $2/J(u,w)$, where $J(u,w)$ is the mean round-trip time. | [Pair theorem](formalization/frequency_v644/FrequencyV644/OptimalPair.lean) |
 | Optimal adjacent policy | At each cost in Theorem 4.1’s small-cost interval, both rates equal the sum of the individual band rates. The full count includes the finite initial adjustment. | [Adjacent theorem](formalization/frequency_v644/FrequencyV644/AdjacentAlmostSureFrequency.lean) · [Pathwise count identity](formalization/frequency_v644/FrequencyV644/AdjacentPathCount.lean) |
 
-Each probability-one assertion fixes the cost, positive initial variance and initial label. The proofs apply to the constructed CIR process over all real time horizons. The extension adds nine modules including its aggregate, with 77 declarations and 52 theorem declarations. [Extension guide](formalization/frequency_v644/README.md) · [Source provenance](PROVENANCE_V644.json)
+Each probability-one assertion fixes the cost, positive initial variance and initial label. The proofs apply to the constructed CIR process over all real time horizons. The extension adds nine modules including its aggregate, with 77 declarations and 52 theorem declarations. [Extension guide](formalization/frequency_v644/README.md) · [Source provenance](PROVENANCE_V644.json) · [Public verification report](reference/frequency-v644-public-validation.json)
 
 ## Reproduce
 
